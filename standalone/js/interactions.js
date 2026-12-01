@@ -70,6 +70,7 @@ function renderChoice(activity, initialAnswer, isLocked, isRevealed, correctAnsw
       <div class="interactive-option ${isSelected ? 'interactive-option--selected' : ''}
                   ${revealClass}"
            data-option-id="${opt.id}"
+           tabindex="${isLocked ? '-1' : '0'}"
            role="${isMultiple ? 'checkbox' : 'radio'}"
            aria-checked="${isSelected}">
         <span class="interactive-option__indicator">
@@ -279,6 +280,129 @@ function renderReflection(activity, initialAnswer, isLocked) {
   `;
 }
 
+function renderHotspot(activity, initialAnswer, isLocked, isRevealed, correctAnswer) {
+  const regions = activity.regions || [];
+  const selectedId = initialAnswer !== undefined && initialAnswer !== null
+    ? String(initialAnswer)
+    : null;
+
+  const regionsHtml = regions.map(reg => {
+    const isSelected = selectedId === String(reg.id);
+    let revealCls = '';
+    let markIcon = '';
+    if (isRevealed && correctAnswer !== undefined) {
+      if (String(correctAnswer) === String(reg.id)) {
+        revealCls = 'hotspot-region--correct';
+        markIcon = ' ✓';
+      } else if (isSelected) {
+        revealCls = 'hotspot-region--wrong';
+        markIcon = ' ✗';
+      }
+    }
+    const style = `left:${reg.x || 10}%;top:${reg.y || 10}%;` +
+      `width:${reg.width || 24}%;height:${reg.height || 18}%;`;
+
+    return `
+      <button type="button"
+              class="hotspot-region ${isSelected ? 'hotspot-region--selected' : ''} ${revealCls}"
+              data-region-id="${escapeHtml(reg.id)}"
+              style="${style}"
+              aria-pressed="${isSelected}"
+              ${isLocked ? 'disabled' : ''}>
+        <span class="hotspot-region__badge">${escapeHtml(reg.label || reg.id)}${markIcon}</span>
+      </button>
+    `;
+  }).join('');
+
+  const imgSrc = activity.image || '';
+  const bgHtml = imgSrc
+    ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(activity.prompt || 'Vùng chọn')}" />`
+    : `<div class="hotspot-diagram-hint">${escapeHtml(activity.diagramTitle || '')}</div>`;
+
+  return `
+    <div class="interactive-hotspot ${isLocked ? 'interactive--locked' : ''}">
+      <p class="interactive-prompt">${activity.prompt || 'Chọn đúng vị trí trên hình:'}</p>
+      <div class="hotspot-stage">
+        ${bgHtml}
+        ${regionsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderChecklist(activity, initialAnswer, isLocked) {
+  const items = activity.items || [];
+  const checkedIds = Array.isArray(initialAnswer) ? initialAnswer : [];
+
+  const listHtml = items.map(item => {
+    const id = typeof item === 'string' ? item : item.id;
+    const text = typeof item === 'string' ? item : item.text;
+    const isChecked = checkedIds.includes(id);
+
+    return `
+      <button type="button"
+              class="checklist-item ${isChecked ? 'checklist-item--checked' : ''}"
+              data-check-id="${escapeHtml(id)}"
+              role="checkbox"
+              aria-checked="${isChecked}"
+              ${isLocked ? 'disabled' : ''}>
+        <span class="checklist-item__box">${isChecked ? '☑' : '☐'}</span>
+        <span class="checklist-item__text">${escapeHtml(text)}</span>
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <div class="interactive-checklist ${isLocked ? 'interactive--locked' : ''}">
+      <p class="interactive-prompt">${activity.prompt || 'Đánh dấu các bước đã hoàn thành:'}</p>
+      <div class="checklist-list">${listHtml}</div>
+      <p class="checklist-notice">
+        ⓘ Mục tự xác nhận hoàn thành thực hành (không thay thế kết quả kiểm tra của giáo viên).
+      </p>
+    </div>
+  `;
+}
+
+function renderExitTicket(activity, initialAnswer, isLocked) {
+  const data = (initialAnswer && typeof initialAnswer === 'object')
+    ? initialAnswer
+    : { mood: '', text: typeof initialAnswer === 'string' ? initialAnswer : '' };
+  const moods = activity.moods || [
+    { id: 'clear', label: '😊 Hiểu rõ bài' },
+    { id: 'practice', label: '🤔 Cần thêm ví dụ' },
+    { id: 'help', label: '🙋 Cần cô/thầy hỗ trợ' }
+  ];
+
+  const moodsHtml = moods.map(m => {
+    const isSel = data.mood === m.id;
+    return `
+      <button type="button"
+              class="exit-mood-btn ${isSel ? 'exit-mood-btn--selected' : ''}"
+              data-mood-id="${escapeHtml(m.id)}"
+              aria-pressed="${isSel}"
+              ${isLocked ? 'disabled' : ''}>
+        ${escapeHtml(m.label)}
+      </button>
+    `;
+  }).join('');
+
+  const placeholder = isLocked
+    ? 'Hoạt động đã kết thúc...'
+    : (activity.placeholder || 'Viết 1 điều em nhớ nhất hoặc câu hỏi còn băn khoăn...');
+
+  const defaultPrompt = 'Phiếu tổng kết cuối giờ (Exit Ticket):';
+  return `
+    <div class="interactive-exit-ticket ${isLocked ? 'interactive--locked' : ''}">
+      <p class="interactive-prompt">${activity.prompt || defaultPrompt}</p>
+      <div class="exit-mood-row">${moodsHtml}</div>
+      <textarea class="interactive-textarea exit-ticket-textarea"
+                rows="3"
+                placeholder="${escapeHtml(placeholder)}"
+                ${isLocked ? 'disabled' : ''}>${escapeHtml(data.text || '')}</textarea>
+    </div>
+  `;
+}
+
 // ===== 3. Thong ke phan bo an danh cho May chieu & Giao vien =====
 
 function renderStatsChart(stats, activity, correctAnswer) {
@@ -325,6 +449,7 @@ function getActivityHtml(activity, options = {}) {
 
   const {
     initialAnswer,
+    isOpened = true,
     isSubmitted = false,
     isLocked = false,
     isRevealed = false,
@@ -335,44 +460,86 @@ function getActivityHtml(activity, options = {}) {
   } = options;
 
   const type = activity.type || 'choice';
+  const effectiveLocked = !isOpened || isLocked || isSubmitted;
 
   let activityHtml = '';
   switch (type) {
     case 'choice':
       activityHtml = renderChoice(
-        activity, initialAnswer, isLocked || isSubmitted, isRevealed, correctAnswer
+        activity, initialAnswer, effectiveLocked, isRevealed, correctAnswer
       );
       break;
     case 'short-text':
       activityHtml = renderShortText(
-        activity, initialAnswer, isLocked || isSubmitted, isRevealed, correctAnswer
+        activity, initialAnswer, effectiveLocked, isRevealed, correctAnswer
       );
       break;
     case 'fill-blank':
-      activityHtml = renderFillBlank(activity, initialAnswer, isLocked || isSubmitted);
+      activityHtml = renderFillBlank(activity, initialAnswer, effectiveLocked);
       break;
     case 'matching':
-      activityHtml = renderMatching(activity, initialAnswer, isLocked || isSubmitted);
+      activityHtml = renderMatching(activity, initialAnswer, effectiveLocked);
       break;
     case 'ordering':
-      activityHtml = renderOrdering(activity, initialAnswer, isLocked || isSubmitted);
+      activityHtml = renderOrdering(activity, initialAnswer, effectiveLocked);
       break;
     case 'poll':
-      activityHtml = renderPoll(activity, initialAnswer, isLocked || isSubmitted);
+      activityHtml = renderPoll(activity, initialAnswer, effectiveLocked);
       break;
     case 'reflection':
-      activityHtml = renderReflection(activity, initialAnswer, isLocked || isSubmitted);
+      activityHtml = renderReflection(activity, initialAnswer, effectiveLocked);
+      break;
+    case 'hotspot':
+      activityHtml = renderHotspot(
+        activity, initialAnswer, effectiveLocked, isRevealed, correctAnswer
+      );
+      break;
+    case 'checklist':
+      activityHtml = renderChecklist(activity, initialAnswer, effectiveLocked);
+      break;
+    case 'exit-ticket':
+      activityHtml = renderExitTicket(activity, initialAnswer, effectiveLocked);
       break;
     default:
       activityHtml = `<p>Loại bài tập "${type}" chưa hỗ trợ.</p>`;
   }
 
+  let notOpenedHtml = '';
+  if (!isOpened) {
+    notOpenedHtml = `
+      <div class="activity-not-opened-box">
+        ⏳ Chưa mở trả lời — Đọc kỹ câu hỏi và chờ hiệu lệnh của giáo viên.
+      </div>
+    `;
+  }
+
   let revealBoxHtml = '';
   if (isRevealed) {
     const statsHtml = stats ? renderStatsChart(stats, activity, correctAnswer) : '';
-    const ansText = typeof correctAnswer === 'object'
-      ? JSON.stringify(correctAnswer)
-      : String(correctAnswer || '');
+    let ansText = '';
+    if (type === 'matching' && correctAnswer && typeof correctAnswer === 'object') {
+      const pairs = activity.pairs || [];
+      ansText = pairs.map(p => {
+        const targetId = correctAnswer[p.id];
+        const target = pairs.find(x => (x.rightId || x.id) === targetId) || p;
+        return `${p.left} -> ${target.right}`;
+      }).join(' | ');
+    } else if (type === 'ordering' && Array.isArray(correctAnswer)) {
+      const items = activity.items || [];
+      ansText = correctAnswer.map((id, i) => {
+        const found = items.find(it => it.id === id);
+        return `${i + 1}. ${found ? found.text : id}`;
+      }).join(' -> ');
+    } else if (type === 'hotspot') {
+      const reg = (activity.regions || []).find(r => String(r.id) === String(correctAnswer));
+      ansText = reg ? (reg.label || reg.id) : String(correctAnswer || '');
+    } else if (Array.isArray(correctAnswer)) {
+      ansText = correctAnswer.join(', ');
+    } else if (typeof correctAnswer === 'object' && correctAnswer !== null) {
+      ansText = JSON.stringify(correctAnswer);
+    } else {
+      ansText = String(correctAnswer || '');
+    }
 
     revealBoxHtml = `
       <div class="activity-reveal-box">
@@ -387,35 +554,49 @@ function getActivityHtml(activity, options = {}) {
   }
 
   let statusText = '○ Chưa làm';
-  if (isLocked) {
+  let statusCls = 'status--draft';
+  if (!isOpened) {
+    statusText = '⏳ Chưa mở';
+    statusCls = 'status--locked';
+  } else if (isLocked) {
     statusText = '🔒 Đã khóa bài nộp';
+    statusCls = 'status--locked';
   } else if (isSubmitted) {
-    statusText = '● Đã nộp bài';
+    statusText = type === 'checklist' ? '✓ Đã xác nhận xong' : '● Đã nộp bài';
+    statusCls = 'status--submitted';
   } else if (initialAnswer) {
     statusText = '○ Đã lưu nháp';
   }
 
+  const submitLabel = !isOpened
+    ? 'Chờ mở'
+    : (isSubmitted
+      ? (type === 'checklist' ? 'Đã hoàn thành ✓' : 'Đã nộp bài ✓')
+      : (isLocked
+        ? 'Đã khóa'
+        : (type === 'checklist' ? 'Xác nhận xong ->' : 'Nộp bài ->')));
+
   const controlsHtml = !readOnly ? `
     <footer class="interactive-footer">
       <div class="interactive-status">
-        <span class="status-indicator ${isLocked ? 'status--locked' :
-                     (isSubmitted ? 'status--submitted' : 'status--draft')}">
+        <span class="status-indicator ${statusCls}">
           ${statusText}
         </span>
       </div>
       <button type="button"
               class="btn-submit-activity ${isSubmitted ? 'btn--done' : 'btn--submit'}"
-              ${isLocked || isSubmitted ? 'disabled' : ''}>
-        ${isSubmitted ? 'Đã nộp bài ✓' : (isLocked ? 'Đã khóa' : 'Nộp bài &rarr;')}
+              ${effectiveLocked ? 'disabled' : ''}>
+        ${submitLabel}
       </button>
     </footer>
   ` : '';
 
   return `
-    <section class="interactive-card ${isLocked ? 'interactive-card--locked' : ''}"
+    <section class="interactive-card ${effectiveLocked ? 'interactive-card--locked' : ''}"
              data-activity-id="${activity.id}"
              data-type="${type}">
       ${activityHtml}
+      ${notOpenedHtml}
       ${revealBoxHtml}
       ${controlsHtml}
     </section>
@@ -437,6 +618,7 @@ function renderInteractiveActivity(activity, container, options = {}) {
 
   const {
     initialAnswer,
+    isOpened = true,
     isSubmitted = false,
     isLocked = false,
     isRevealed = false,
@@ -448,7 +630,7 @@ function renderInteractiveActivity(activity, container, options = {}) {
     interactive = true
   } = options;
 
-  if (interactive === false || isLocked || isSubmitted) return;
+  if (interactive === false || !isOpened || isLocked || isSubmitted) return;
 
   let currentAnswer = initialAnswer !== undefined ? initialAnswer : null;
   const debouncedSave = debounce(ans => {
@@ -474,17 +656,19 @@ function renderInteractiveActivity(activity, container, options = {}) {
 
     container.querySelectorAll('.interactive-option').forEach(optEl => {
       optEl.style.cursor = 'pointer';
-      optEl.addEventListener('click', () => {
+      const handleSelect = () => {
         const optId = optEl.getAttribute('data-option-id');
         if (isMultiple) {
           if (selectedList.includes(optId)) {
             selectedList = selectedList.filter(id => id !== optId);
             optEl.classList.remove('interactive-option--selected');
+            optEl.setAttribute('aria-checked', 'false');
             const ind = optEl.querySelector('.interactive-option__indicator');
             if (ind) ind.textContent = '☐';
           } else {
             selectedList.push(optId);
             optEl.classList.add('interactive-option--selected');
+            optEl.setAttribute('aria-checked', 'true');
             const ind = optEl.querySelector('.interactive-option__indicator');
             if (ind) ind.textContent = '☑';
           }
@@ -492,13 +676,22 @@ function renderInteractiveActivity(activity, container, options = {}) {
         } else {
           container.querySelectorAll('.interactive-option').forEach(el => {
             el.classList.remove('interactive-option--selected');
+            el.setAttribute('aria-checked', 'false');
             const ind = el.querySelector('.interactive-option__indicator');
             if (ind) ind.textContent = '○';
           });
           optEl.classList.add('interactive-option--selected');
+          optEl.setAttribute('aria-checked', 'true');
           const ind = optEl.querySelector('.interactive-option__indicator');
           if (ind) ind.textContent = '●';
           notifyChange(optId);
+        }
+      };
+      optEl.addEventListener('click', handleSelect);
+      optEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleSelect();
         }
       });
     });
@@ -755,7 +948,72 @@ function renderInteractiveActivity(activity, container, options = {}) {
     }
   }
 
-  // 8. Nut Nop bai
+  // 8. Gan su kien HOTSPOT
+  if (type === 'hotspot') {
+    container.querySelectorAll('.hotspot-region').forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('.hotspot-region').forEach(b => {
+          b.classList.remove('hotspot-region--selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('hotspot-region--selected');
+        btn.setAttribute('aria-pressed', 'true');
+        notifyChange(btn.getAttribute('data-region-id'));
+      });
+    });
+  }
+
+  // 9. Gan su kien CHECKLIST
+  if (type === 'checklist') {
+    let checkedList = Array.isArray(initialAnswer) ? [...initialAnswer] : [];
+    container.querySelectorAll('.checklist-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cid = btn.getAttribute('data-check-id');
+        if (checkedList.includes(cid)) {
+          checkedList = checkedList.filter(id => id !== cid);
+          btn.classList.remove('checklist-item--checked');
+          btn.setAttribute('aria-checked', 'false');
+          const box = btn.querySelector('.checklist-item__box');
+          if (box) box.textContent = '☐';
+        } else {
+          checkedList.push(cid);
+          btn.classList.add('checklist-item--checked');
+          btn.setAttribute('aria-checked', 'true');
+          const box = btn.querySelector('.checklist-item__box');
+          if (box) box.textContent = '☑';
+        }
+        notifyChange(checkedList);
+      });
+    });
+  }
+
+  // 10. Gan su kien EXIT-TICKET
+  if (type === 'exit-ticket') {
+    let exitState = (initialAnswer && typeof initialAnswer === 'object')
+      ? { ...initialAnswer }
+      : { mood: '', text: typeof initialAnswer === 'string' ? initialAnswer : '' };
+    container.querySelectorAll('.exit-mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('.exit-mood-btn').forEach(b => {
+          b.classList.remove('exit-mood-btn--selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('exit-mood-btn--selected');
+        btn.setAttribute('aria-pressed', 'true');
+        exitState.mood = btn.getAttribute('data-mood-id');
+        notifyChange({ ...exitState });
+      });
+    });
+    const ta = container.querySelector('.exit-ticket-textarea');
+    if (ta) {
+      ta.addEventListener('input', () => {
+        exitState.text = ta.value;
+        notifyChange({ ...exitState });
+      });
+    }
+  }
+
+  // 11. Nut Nop bai
   const submitBtn = container.querySelector('.btn-submit-activity');
   if (submitBtn) {
     submitBtn.addEventListener('click', () => {

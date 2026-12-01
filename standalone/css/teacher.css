@@ -1,7 +1,7 @@
 /**
  * public/teacher/teacher.css
- * Muc dich: Dinh kieu ban dieu khien giao vien voi bo cuc 3 cot, thanh dong ho server,
- * thanh tac vu khoa/cong bo dap an va bieu do tien do realtime.
+ * Muc dich: Dinh kieu ban dieu khien giao vien voi bo cuc 3 cot, thanh tac vu
+ * khoa/cong bo dap an, xem truoc slide tiep theo va bieu do tien do realtime.
  * Thu tu: reset, layout chung, topbar, 3 cot (thumbs, preview, notes/progress), responsive.
  */
 
@@ -16,7 +16,7 @@ body.teacher-dashboard {
   flex-direction: column;
 }
 
-/* ===== 2. Thanh Top Bar & Dong ho Server ===== */
+/* ===== 2. Thanh Top Bar ===== */
 .teacher-topbar {
   height: 68px;
   background-color: var(--color-navy);
@@ -49,59 +49,6 @@ body.teacher-dashboard {
   text-transform: uppercase;
 }
 
-/* Dong ho dem nguoc */
-.teacher-timer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background-color: rgba(251, 246, 228, 0.12);
-  padding: 4px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(251, 246, 228, 0.2);
-}
-
-.timer-display {
-  font-family: var(--font-title);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-cream);
-  min-width: 65px;
-}
-
-.timer-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.timer-btn {
-  background-color: rgba(251, 246, 228, 0.2);
-  border: none;
-  color: var(--color-cream);
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--transition-fast);
-}
-
-.timer-btn:hover {
-  background-color: rgba(251, 246, 228, 0.35);
-}
-
-.timer-select {
-  background-color: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(251, 246, 228, 0.2);
-  color: var(--color-cream);
-  border-radius: var(--radius-sm);
-  padding: 3px 6px;
-  font-size: 13px;
-  outline: none;
-}
-
 .teacher-topbar__room-info {
   display: flex;
   align-items: center;
@@ -109,7 +56,7 @@ body.teacher-dashboard {
 }
 
 .room-badge {
-  background-color: rgba(251, 246, 228, 0.15);
+  background-color: rgba(255, 249, 230, 0.15);
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   display: flex;
@@ -147,32 +94,96 @@ body.teacher-dashboard {
 .btn-icon {
   width: 18px;
   height: 18px;
-  margin-right: 6px;
   display: inline-block;
-  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  border-color: var(--color-navy);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-navy-dark);
+  border-color: var(--color-navy-dark);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-navy-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-navy-tint);
+  border-color: var(--color-navy);
+}
+
+.teacher-topbar .btn--secondary,
+.deck-modal__header .btn--secondary {
+  background-color: rgba(255, 249, 230, 0.14);
+  color: var(--color-cream);
+  border-color: rgba(255, 249, 230, 0.42);
+}
+
+.teacher-topbar .btn--secondary:hover:not(:disabled),
+.deck-modal__header .btn--secondary:hover:not(:disabled) {
+  background-color: rgba(255, 249, 230, 0.24);
+  border-color: var(--color-cream);
 }
 
 .btn--projector {
   background-color: var(--color-cream);
   color: var(--color-navy);
-  font-weight: 700;
-  font-size: 14px;
-  padding: 8px 14px;
+  border-color: var(--color-cream);
 }
 
-.btn--projector:hover {
-  background-color: #EDE7D3;
+.btn--projector:hover:not(:disabled) {
+  background-color: var(--color-cream-dark);
+  border-color: var(--color-cream-dark);
 }
 
 .btn--danger {
   background-color: var(--color-error);
   color: var(--color-cream);
-  font-weight: 600;
-  border: none;
+  border-color: var(--color-error);
 }
 
-.btn--danger:hover {
+.btn--danger:hover:not(:disabled) {
   background-color: #B93838;
+  border-color: #B93838;
 }
 
 /* ===== 3. Bo cuc 3 cot ===== */
@@ -201,7 +212,8 @@ body.teacher-dashboard {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: rgba(43, 58, 140, 0.04);
+  background-color: rgba(46, 61, 135, 0.04);
+  flex-shrink: 0;
 }
 
 .col-header h2 {
@@ -217,13 +229,26 @@ body.teacher-dashboard {
   font-weight: 600;
 }
 
-/* Cot 1: Danh sach Thumbnails */
+/* Cot 1: Danh sach Thumbnails & Slide tiep theo */
 .teacher-col--thumbs {
   min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.thumbs-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .thumb-list {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 10px;
   display: flex;
@@ -312,35 +337,77 @@ body.teacher-dashboard {
   gap: 10px;
 }
 
-.btn-action {
+.btn-action,
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
   background-color: var(--color-navy);
   color: var(--color-cream);
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 6px 14px;
   font-family: var(--font-body);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  transition: opacity var(--transition-fast);
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
-.btn-action:hover {
-  opacity: 0.9;
+.btn-action:hover:not(:disabled),
+.nav-btn:hover:not(:disabled) {
+  background-color: var(--color-navy-dark);
+  border-color: var(--color-navy-dark);
+}
+
+.btn-action:disabled,
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-action:focus-visible,
+.nav-btn:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+.btn-action--reveal {
+  background-color: var(--color-cream);
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.btn-action--reveal:hover:not(:disabled) {
+  background-color: var(--color-navy-tint);
+  border-color: var(--color-navy);
 }
 
 .btn-action--active {
   background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-cream);
 }
 
-.btn-action--reveal {
-  background-color: #374BAE;
+.btn-action--active:hover:not(:disabled) {
+  background-color: #B93838;
+  border-color: #B93838;
 }
 
 .btn-action--revealed {
   background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-cream);
+}
+
+.btn-action--revealed:hover:not(:disabled) {
+  background-color: #16795A;
+  border-color: #16795A;
 }
 
 .current-activity-status {
@@ -378,18 +445,6 @@ body.teacher-dashboard {
   padding: 0 16px;
 }
 
-.nav-btn {
-  background-color: var(--color-navy);
-  color: var(--color-cream);
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 8px 18px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .nav-counter {
   font-family: var(--font-title);
   font-size: 20px;
@@ -406,13 +461,56 @@ body.teacher-dashboard {
   box-shadow: none;
 }
 
-.notes-panel, .progress-panel, .students-panel {
+.thumbs-panel,
+.notes-panel,
+.progress-panel,
+.students-panel,
+.next-slide-panel {
   background-color: var(--color-cream);
   border: var(--border-width-hairline) solid var(--color-navy-border);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-card);
+}
+
+.next-slide-panel {
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.next-slide-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-navy-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.next-slide-stage .slide-viewport {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.next-slide-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 249, 230, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notes-structured-item {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  line-height: 1.42;
+}
+
+.notes-structured-item:last-child {
+  margin-bottom: 0;
 }
 
 .notes-panel {
@@ -433,11 +531,19 @@ body.teacher-dashboard {
 .notes-content {
   flex: 1;
   overflow-y: auto;
-  padding: 14px 16px;
-  font-size: 15px;
-  line-height: 1.5;
-  white-space: pre-wrap;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: normal;
   color: var(--color-navy);
+}
+
+.notes-content p {
+  margin: 0 0 6px 0;
+}
+
+.notes-content p:last-child {
+  margin-bottom: 0;
 }
 
 /* Panel Tien do realtime */
@@ -607,12 +713,10 @@ body.teacher-dashboard {
 }
 
 .btn--sm {
-  padding: 6px 12px;
+  height: 32px;
+  padding: 0 12px;
   font-size: 13px;
   font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .reload-icon {
@@ -774,13 +878,17 @@ body.teacher-dashboard {
 }
 
 .deck-modal__footer {
-  background-color: rgba(43, 58, 140, 0.04);
-  border-top: 1px solid rgba(43, 58, 140, 0.15);
+  background-color: rgba(46, 61, 135, 0.04);
+  border-top: 1px solid var(--color-navy-border);
   padding: 12px 20px;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.deck-modal__footer .btn:focus-visible {
+  outline-color: var(--color-navy);
 }
 
 /* ===== 12. Tuong tac cong bo dap an tren slide Giao vien ===== */

@@ -35,49 +35,17 @@ body.projector-page {
   to { transform: rotate(360deg); }
 }
 
-/* ===== 2. Dong ho dem nguoc may chieu ===== */
-.projector-timer {
-  position: fixed;
-  top: 24px;
-  right: 28px;
-  background-color: rgba(43, 58, 140, 0.94);
-  color: var(--color-cream);
-  padding: 8px 18px;
-  border-radius: var(--radius-pill);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-title);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  border: var(--border-width-hairline) solid rgba(251, 246, 228, 0.3);
-  z-index: 1000;
-  backdrop-filter: blur(8px);
-  transition: transform 0.3s ease, background-color 0.3s ease;
-}
-
-.projector-timer--urgent {
-  background-color: var(--color-error);
-  animation: pulse-proj-urgent 1s infinite alternate;
-}
-
-@keyframes pulse-proj-urgent {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
-}
-
-/* ===== 3. HUD dieu huong kin dao ===== */
+/* ===== 2. HUD dieu huong kin dao ===== */
 .projector-hud {
   position: fixed;
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgba(43, 58, 140, 0.92);
+  background-color: rgba(46, 61, 135, 0.94);
   color: var(--color-cream);
   padding: 8px 18px;
   border-radius: var(--radius-pill);
+  border: var(--border-width-hairline) solid rgba(255, 249, 230, 0.28);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -96,7 +64,7 @@ body.projector-page {
 
 .hud-btn {
   background: transparent;
-  border: none;
+  border: 2px solid transparent;
   color: var(--color-cream);
   font-size: 20px;
   width: 36px;
@@ -106,11 +74,16 @@ body.projector-page {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .hud-btn:hover {
-  background-color: rgba(251, 246, 228, 0.2);
+  background-color: rgba(255, 249, 230, 0.2);
+}
+
+.hud-btn:focus-visible {
+  outline: none;
+  border-color: var(--color-cream);
 }
 
 .hud-counter {

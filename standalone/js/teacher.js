@@ -17,14 +17,7 @@ const revealedActivities = new Map();
 
 // Luu tru cau tra loi dang tuong tac theo activityId
 const activityAnswers = new Map();
-
-// Trang thai dong ho dem nguoc
-let timerState = {
-  remaining: 180,
-  duration: 180,
-  isRunning: false
-};
-let timerInterval = null;
+const closedActivities = new Set();
 
 // ===== 2. Khoi tao giao dien va bieu tuong SVG =====
 
@@ -171,11 +164,14 @@ function displayCurrentSlide() {
   window.SlideRenderer.fitSlideToViewport(viewport, currentFrameEl);
 
   const act = slideData.activity;
+  const openBtn = document.getElementById('btn-open-activity');
+  const openBtnText = document.getElementById('open-btn-text');
   const revealBtn = document.getElementById('btn-reveal-answer');
   const statusEl = document.getElementById('current-activity-status');
 
   if (act && window.SlideInteractions) {
     const slot = currentFrameEl.querySelector(`[data-activity-id="${act.id}"]`);
+    const isOpened = !closedActivities.has(act.id);
     const isRevealed = revealedActivities.has(act.id);
     const revData = revealedActivities.get(act.id) || {};
 
@@ -187,6 +183,7 @@ function displayCurrentSlide() {
       window.SlideInteractions.renderInteractiveActivity(act, slot, {
         readOnly: true,
         interactive: true,
+        isOpened,
         initialAnswer: currentAns,
         isRevealed,
         correctAnswer: revData.answer !== undefined ? revData.answer : act.answer,
@@ -205,6 +202,10 @@ function displayCurrentSlide() {
       });
     }
 
+    if (openBtn) openBtn.disabled = false;
+    if (openBtnText) {
+      openBtnText.textContent = isOpened ? 'Tạm đóng (Chưa mở)' : 'Mở câu hỏi ▶';
+    }
     if (revealBtn) {
       revealBtn.disabled = false;
       const textSpan = document.getElementById('reveal-btn-text');
@@ -216,11 +217,14 @@ function displayCurrentSlide() {
     if (statusEl) {
       const typeLabel = act.type || 'choice';
       const pts = act.points ? ` (${act.points}đ)` : '';
-      statusEl.textContent = `Bài tập [${typeLabel}]${pts}${isRevealed ? ' - ĐÃ CÔNG BỐ' : ''}`;
+      const openState = isOpened ? '' : ' • CHƯA MỞ';
+      statusEl.textContent =
+        `Bài tập [${typeLabel}]${pts}${openState}${isRevealed ? ' - ĐÃ CÔNG BỐ' : ''}`;
     }
 
     renderActivityDetails(act, isRevealed);
   } else {
+    if (openBtn) openBtn.disabled = true;
     if (revealBtn) {
       revealBtn.disabled = true;
       const textSpan = document.getElementById('reveal-btn-text');
@@ -258,6 +262,36 @@ function displayCurrentSlide() {
   }
 
   updateActiveThumbnail();
+  renderNextSlidePreview();
+}
+
+function renderNextSlidePreview() {
+  const nextViewport = document.getElementById('teacher-next-viewport');
+  const nextLabel = document.getElementById('next-slide-label');
+  if (!nextViewport || !currentDeck || !currentDeck.slides || !window.SlideRenderer) return;
+
+  const nextIdx = currentSlideIndex + 1;
+  if (nextIdx >= currentDeck.slides.length) {
+    if (nextLabel) nextLabel.textContent = 'Cuối bài';
+    nextViewport.innerHTML = '<div class="next-slide-empty">Đã đến slide cuối cùng</div>';
+    return;
+  }
+
+  const nextSlide = currentDeck.slides[nextIdx];
+  nextSlide.deckTitle = currentDeck.title;
+  if (nextLabel) nextLabel.textContent = `Slide ${nextIdx + 1}`;
+
+  const nextFrame = window.SlideRenderer.renderSlide(nextSlide, nextViewport);
+  if (nextSlide.activity && window.SlideInteractions) {
+    const slot = nextFrame.querySelector(`[data-activity-id="${nextSlide.activity.id}"]`);
+    if (slot) {
+      window.SlideInteractions.renderInteractiveActivity(nextSlide.activity, slot, {
+        readOnly: true,
+        interactive: false
+      });
+    }
+  }
+  window.SlideRenderer.fitSlideToViewport(nextViewport, nextFrame);
 }
 
 function toggleActivityReveal(activity) {
@@ -328,13 +362,35 @@ function updateSpeakerNotes(slideData) {
   const notesEl = document.getElementById('speaker-notes-content');
   if (!notesEl) return;
 
-  const notes = slideData.speakerNotes || '';
+  const escapeHtml = window.SlideRenderer ? window.SlideRenderer.escapeHtml : String;
+  const sn = slideData.speakerNotes;
+  if (sn && typeof sn === 'object') {
+    const fields = [
+      ['Lời dẫn', sn.lead],
+      ['Mục tiêu & Trọng tâm', sn.goal],
+      ['Thời gian', sn.duration],
+      ['Câu hỏi & Đáp án dự kiến', sn.prompts],
+      ['Tổ chức hoạt động', sn.organization],
+      ['Lỗi thường gặp / Hỗ trợ', sn.commonIssues],
+      ['Chuyển tiếp', sn.transition]
+    ];
+    const html = fields
+      .filter(([, val]) => Boolean(val))
+      .map(([lbl, val]) => (
+        `<div class="notes-structured-item">` +
+          `<strong>• ${escapeHtml(lbl)}:</strong> ${escapeHtml(val)}` +
+        `</div>`
+      )).join('');
+    notesEl.innerHTML = html || '<p class="notes-empty">Không có ghi chú riêng.</p>';
+    return;
+  }
+
+  const notes = (typeof sn === 'string' ? sn : '') || slideData.notes || '';
   if (!notes.trim()) {
     notesEl.innerHTML = '<p class="notes-empty">Không có ghi chú riêng cho slide này.</p>';
     return;
   }
 
-  const escapeHtml = window.SlideRenderer ? window.SlideRenderer.escapeHtml : String;
   const formatted = notes
     .split('\n')
     .filter((line) => line.trim().length > 0)
@@ -384,98 +440,7 @@ function renderActivityDetails(activity, isRevealed) {
   `;
 }
 
-// ===== 6. Dong ho dem nguoc Doc lap =====
-
-function formatTime(totalSeconds) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-}
-
-function updateTimerDisplay() {
-  const displayEl = document.getElementById('teacher-timer-display');
-  const toggleBtn = document.getElementById('btn-timer-toggle');
-  if (displayEl) {
-    displayEl.textContent = formatTime(timerState.remaining);
-  }
-  if (toggleBtn) {
-    toggleBtn.textContent = timerState.isRunning ? '❚❚ Tạm dừng' : '▶ Bắt đầu';
-  }
-}
-
-function broadcastTimer() {
-  if (channel) {
-    try {
-      channel.post('timer:sync', {
-        remaining: timerState.remaining,
-        duration: timerState.duration,
-        isRunning: timerState.isRunning
-      });
-    } catch (err) {}
-  }
-}
-
-function tickTimer() {
-  if (!timerState.isRunning) return;
-
-  if (timerState.remaining > 0) {
-    timerState.remaining--;
-    updateTimerDisplay();
-    broadcastTimer();
-  } else {
-    timerState.isRunning = false;
-    clearInterval(timerInterval);
-    timerInterval = null;
-    updateTimerDisplay();
-    broadcastTimer();
-  }
-}
-
-function setupTimerControls() {
-  const toggleBtn = document.getElementById('btn-timer-toggle');
-  const resetBtn = document.getElementById('btn-timer-reset');
-  const durationSelect = document.getElementById('timer-duration-select');
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      timerState.isRunning = !timerState.isRunning;
-      if (timerState.isRunning) {
-        if (!timerInterval) timerInterval = setInterval(tickTimer, 1000);
-      } else {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      updateTimerDisplay();
-      broadcastTimer();
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      timerState.isRunning = false;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerState.remaining = timerState.duration;
-      updateTimerDisplay();
-      broadcastTimer();
-    });
-  }
-
-  if (durationSelect) {
-    durationSelect.addEventListener('change', (e) => {
-      const dur = parseInt(e.target.value, 10) || 180;
-      timerState.duration = dur;
-      timerState.remaining = dur;
-      timerState.isRunning = false;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      updateTimerDisplay();
-      broadcastTimer();
-    });
-  }
-}
-
-// ===== 7. Dong bo qua StandaloneChannel =====
+// ===== 6. Dong bo qua StandaloneChannel =====
 
 function setupChannel() {
   if (!window.StandaloneChannel) return;
@@ -491,9 +456,9 @@ function setupChannel() {
         deckIndex: currentDeckIndex,
         fileName: currentDeck ? currentDeck.fileName : '',
         slideIndex: currentSlideIndex,
-        timerState,
         revealedList: Array.from(revealedActivities.entries()),
-        activityAnswers: Array.from(activityAnswers.entries())
+        activityAnswers: Array.from(activityAnswers.entries()),
+        closedList: Array.from(closedActivities)
       });
     } catch (err) {}
   });
@@ -539,8 +504,32 @@ function updateProjectorStatus(connected) {
 function setupNavigation() {
   const prevBtn = document.getElementById('btn-prev-slide');
   const nextBtn = document.getElementById('btn-next-slide');
+  const openActBtn = document.getElementById('btn-open-activity');
   const revealBtn = document.getElementById('btn-reveal-answer');
   const openProjectorBtn = document.getElementById('btn-open-projector');
+
+  if (openActBtn) {
+    openActBtn.addEventListener('click', () => {
+      if (!currentDeck || !currentDeck.slides[currentSlideIndex]) return;
+      const act = currentDeck.slides[currentSlideIndex].activity;
+      if (!act) return;
+      const isCurrentlyClosed = closedActivities.has(act.id);
+      if (isCurrentlyClosed) {
+        closedActivities.delete(act.id);
+      } else {
+        closedActivities.add(act.id);
+      }
+      if (channel) {
+        try {
+          channel.post('activity:open', {
+            activityId: act.id,
+            opened: isCurrentlyClosed
+          });
+        } catch (err) {}
+      }
+      displayCurrentSlide();
+    });
+  }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
@@ -589,10 +578,6 @@ function setupNavigation() {
         const act = currentDeck.slides[currentSlideIndex].activity;
         if (act) toggleActivityReveal(act);
       }
-    } else if (e.key === 't' || e.key === 'T') {
-      e.preventDefault();
-      const toggleBtn = document.getElementById('btn-timer-toggle');
-      if (toggleBtn) toggleBtn.click();
     }
   });
 
@@ -602,17 +587,21 @@ function setupNavigation() {
     if (viewport && currentFrameEl && window.SlideRenderer) {
       window.SlideRenderer.fitSlideToViewport(viewport, currentFrameEl);
     }
+    const nextViewport = document.getElementById('teacher-next-viewport');
+    const nextFrame = nextViewport ? nextViewport.querySelector('.slide-frame') : null;
+    if (nextViewport && nextFrame && window.SlideRenderer) {
+      window.SlideRenderer.fitSlideToViewport(nextViewport, nextFrame);
+    }
   });
 }
 
-// ===== 9. Khoi chay ung dung =====
+// ===== 8. Khoi chay ung dung =====
 
 document.addEventListener('DOMContentLoaded', () => {
   loadSvgSprite();
   restoreSavedState();
   initDeckSelector();
   setupChannel();
-  setupTimerControls();
   setupNavigation();
 
   // Hien thi slide hien tai

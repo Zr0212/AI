@@ -201,18 +201,20 @@
    2. BIEN THIET KE TOAN CUC (:root)
    ========================================================================== */
 :root {
-  /* Bang mau chinh theo phong cach editorial */
-  --color-navy: #2B3A8C;
-  --color-cream: #FBF6E4;
-  --color-outer-bg: #C3C8E0;
+  /* Bang mau chinh theo phong cach editorial: Kem #FFF9E6 <-> Cobalt #2E3D87 */
+  --color-navy: #2E3D87;
+  --color-cream: #FFF9E6;
+  --color-outer-bg: #D5DCEF;
   --color-success: #2E9E6B;
   --color-error: #D64545;
 
-  /* Mau bo tro tuong phan */
-  --color-navy-tint: rgba(43, 58, 140, 0.08);
-  --color-navy-border: rgba(43, 58, 140, 0.25);
-  --color-cream-tint: rgba(251, 246, 228, 0.12);
-  --color-cream-border: rgba(251, 246, 228, 0.3);
+  /* Mau bo tro tuong phan (strictly 2-color editorial tints) */
+  --color-navy-tint: rgba(46, 61, 135, 0.08);
+  --color-navy-border: rgba(46, 61, 135, 0.28);
+  --color-cream-tint: rgba(255, 249, 230, 0.14);
+  --color-cream-border: rgba(255, 249, 230, 0.34);
+  --color-dashed-light: #B4BCD6;
+  --color-dashed-dark: rgba(255, 249, 230, 0.28);
 
   /* Typography */
   --font-title: 'Barlow Condensed', sans-serif;

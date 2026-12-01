@@ -17,13 +17,7 @@ const revealedActivities = new Map();
 
 // Luu tru cau tra loi dang tuong tac theo activityId
 const activityAnswers = new Map();
-
-// Trang thai dong ho dem nguoc tu Giao vien
-let timerState = {
-  remaining: 180,
-  duration: 180,
-  isRunning: false
-};
+const closedActivities = new Set();
 
 // Timeout tu dong an HUD dieu huong
 let hudHideTimeout = null;
@@ -67,34 +61,6 @@ function restoreProjectorState() {
   } catch (e) {}
 }
 
-function formatTime(totalSeconds) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-}
-
-function updateTimerDisplay() {
-  const timerBox = document.getElementById('projector-timer');
-  const timerVal = document.getElementById('projector-timer-val');
-  if (!timerBox || !timerVal) return;
-
-  const hasActiveTime = timerState.remaining > 0 &&
-    timerState.remaining < timerState.duration;
-
-  if (timerState.isRunning || hasActiveTime) {
-    timerBox.style.display = 'flex';
-    timerVal.textContent = formatTime(timerState.remaining);
-
-    if (timerState.remaining <= 10 && timerState.isRunning) {
-      timerBox.classList.add('projector-timer--urgent');
-    } else {
-      timerBox.classList.remove('projector-timer--urgent');
-    }
-  } else {
-    timerBox.style.display = 'none';
-  }
-}
-
 // ===== 3. Trinh chieu Slide & Cong bo Dap an =====
 
 function displaySlide(index) {
@@ -117,6 +83,7 @@ function displaySlide(index) {
   if (act && window.SlideInteractions) {
     const slot = currentFrameEl.querySelector(`[data-activity-id="${act.id}"]`);
     if (slot) {
+      const isOpened = !closedActivities.has(act.id);
       const isRevealed = revealedActivities.has(act.id);
       const revData = revealedActivities.get(act.id) || {};
       const currentAns = activityAnswers.has(act.id)
@@ -126,6 +93,7 @@ function displaySlide(index) {
       window.SlideInteractions.renderInteractiveActivity(act, slot, {
         readOnly: true,
         interactive: true,
+        isOpened,
         initialAnswer: currentAns,
         isRevealed,
         correctAnswer: revData.answer !== undefined ? revData.answer : act.answer,
@@ -188,9 +156,9 @@ function setupChannel() {
       });
     }
 
-    if (data.timerState) {
-      timerState = data.timerState;
-      updateTimerDisplay();
+    closedActivities.clear();
+    if (Array.isArray(data.closedList)) {
+      data.closedList.forEach((actId) => closedActivities.add(actId));
     }
 
     if (typeof data.slideIndex === 'number') {
@@ -249,18 +217,26 @@ function setupChannel() {
     }
   });
 
-  // 5. Dong ho dem nguoc
-  channel.on('timer:sync', (data) => {
-    timerState.remaining = data.remaining;
-    timerState.duration = data.duration;
-    timerState.isRunning = data.isRunning;
-    updateTimerDisplay();
-  });
-
-  // 6. Nhan cau tra loi tu giao vien hoac thiet bi khac
+  // 5. Nhan cau tra loi tu giao vien hoac thiet bi khac
   channel.on('activity:answer', (data) => {
     if (!data || !data.activityId) return;
     activityAnswers.set(data.activityId, data.answer);
+    if (currentDeck && currentDeck.slides[currentSlideIndex]) {
+      const act = currentDeck.slides[currentSlideIndex].activity;
+      if (act && act.id === data.activityId) {
+        displaySlide(currentSlideIndex);
+      }
+    }
+  });
+
+  // 7. Trang thai mo / chua mo cau hoi
+  channel.on('activity:open', (data) => {
+    if (!data || !data.activityId) return;
+    if (data.opened) {
+      closedActivities.delete(data.activityId);
+    } else {
+      closedActivities.add(data.activityId);
+    }
     if (currentDeck && currentDeck.slides[currentSlideIndex]) {
       const act = currentDeck.slides[currentSlideIndex].activity;
       if (act && act.id === data.activityId) {
