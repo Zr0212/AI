@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="25 slide giao dự án cuối môn AI lớp 6, kèm ghi chú giáo viên và đồng hồ hoạt động.">
+<title>Trợ lí AI trong cuộc sống của em · AI lớp 6</title>
+<style>:root {
+  --paper:#FFFBEF; --canvas:#DAEAF9; --ink:#171611; --muted:#575247; --line:#D8CEB9;
+  --pink:#FFC5D9; --coral:#F77065; --blue:#76AAD4; --lime:#B5C341; --yellow:#FFE59C;
+  --focus:#235B88; --white:#FFFEF8; --r:1.6cqw; --pad:4.5cqw;
+  font-family:system-ui,sans-serif; color:var(--ink); background:var(--canvas);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+button{font:inherit;color:inherit;border:1px solid #827A6B;background:var(--paper);border-radius:999px;min-height:40px;padding:6px 14px;font-weight:700;cursor:pointer}
+button:hover:not(:disabled){background:var(--yellow)}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.toolbar,.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px clamp(12px,4vw,56px);background:var(--paper)}
+.toolbar{border-bottom:1px solid var(--line)}
+.controls{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr}
+.wordmark,.tools,.navigation,.timer-controls{display:flex;align-items:center;gap:8px}
+.wordmark{font-weight:850;letter-spacing:-.025em}
+.logo{display:grid;place-items:center;background:var(--coral);border-radius:50%;width:31px;height:31px}
+.toolbar button,.controls button{font-size:.87rem}
+#viewport{display:grid;place-items:center;min-width:0;padding:12px}
+#deck{width:min(100%, calc((100dvh - 150px) * 16 / 9),1460px);container-type:inline-size}
+.slide{aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #2b3d521c;padding:3.35cqw var(--pad) 3.5cqw;display:flex;flex-direction:column;font-size:2.12cqw;line-height:1.27}
+.slide::after{content:"";position:absolute;inset:auto 0 0;height:.53cqw;background:linear-gradient(90deg,var(--pink) 0 20%,var(--coral) 20% 40%,var(--blue) 40% 60%,var(--lime) 60% 80%,var(--yellow) 80%)}
+.meta{font-size:1.22cqw;font-weight:820;text-transform:uppercase;letter-spacing:.105em;color:var(--muted);display:flex;align-items:center;gap:.6cqw;margin-bottom:.7cqw}
+.meta::before{content:"";width:.78cqw;aspect-ratio:1;border-radius:50%;background:var(--coral)}
+.slide h1{font-size:4.5cqw;line-height:1.02;letter-spacing:-.067em;font-weight:900;text-wrap:balance}
+.slide h2,.slide h3{font-size:2.24cqw;line-height:1.12;letter-spacing:-.035em;font-weight:850}
+.slide-content{display:flex;flex:1;min-height:0;justify-content:center;flex-direction:column;gap:1.45cqw}
+.slide:not(.cover):not(.divider) .slide-content{padding-top:1.5cqw}
+.slide-foot{position:absolute;bottom:1.25cqw;right:var(--pad);font-size:1.23cqw;line-height:1;color:var(--muted);font-weight:750}
+.grid{display:grid;gap:1.1cqw}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:.92fr 1.08fr;gap:1.45cqw;align-items:center}
+.card{border:1px solid var(--line);background:var(--white);padding:1.38cqw;border-radius:var(--r);min-width:0}
+.card p{margin-top:.55cqw}
+.pink{background:var(--pink)}.coral{background:var(--coral)}.blue{background:var(--blue)}.sky{background:var(--canvas)}.lime{background:var(--lime)}.yellow{background:var(--yellow)}
+.tag{display:inline-flex;align-items:center;gap:.35em;background:var(--ink);color:var(--paper);border-radius:999px;padding:.34em .78em;font-size:1.45cqw;line-height:1.1;font-weight:800}
+.tag.light{background:var(--yellow);color:var(--ink)}
+.context{font-weight:800;font-size:2.33cqw}
+.subtle,.caption{color:var(--muted)}
+.caption{font-size:1.52cqw}
+.callout{background:var(--yellow);border-radius:1.15cqw;padding:.85cqw 1.2cqw;font-weight:750}
+.card .symbol{display:grid;place-items:center;width:3.15cqw;height:3.15cqw;background:var(--ink);color:var(--paper);border-radius:50%;margin-bottom:.7cqw;font-weight:830;font-size:1.73cqw}
+.video{min-height:12.5cqw;display:flex;flex-direction:column;justify-content:space-between}
+.video-screen{height:5.9cqw;display:grid;place-items:center;background:#fff8;border-radius:1cqw;margin-bottom:.8cqw}
+.play{display:grid;place-items:center;width:3.22cqw;aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--paper);font-size:1.38cqw}
+.video.correct{outline:.36cqw solid #526215;outline-offset:.25cqw;background:var(--lime)}
+.flow .card{position:relative}
+.flow .card:not(:last-child)::after{content:"→";position:absolute;right:-1.16cqw;top:46%;line-height:1;font-weight:900;z-index:1}
+.flow{gap:1.45cqw}
+.timer-badge{position:absolute;top:3.5cqw;right:var(--pad);font-size:2cqw;font-weight:850;background:var(--yellow);border-radius:999px;padding:.48cqw 1.12cqw;font-variant-numeric:tabular-nums}
+.timer-badge.finished{background:var(--coral)}
+.timed h1{padding-right:10cqw}
+.cover,.divider{justify-content:center}
+.cover .slide-content,.divider .slide-content{flex:0}
+.cover h1,.divider h1{font-size:6.6cqw;line-height:.98;text-wrap:initial}
+.cover p,.divider p{margin-top:1.3cqw;font-size:2.28cqw}
+.cover .split,.divider .split{grid-template-columns:1.27fr .73fr}
+.cover .meta{margin-bottom:1.45cqw}
+.cover-art{height:31cqw;position:relative;display:grid;place-items:center}
+.mascot{display:block;width:12cqw;aspect-ratio:1;background:var(--coral);border-radius:50%;position:relative;rotate:-8deg}
+.mascot::before{content:"";position:absolute;width:75%;height:55%;bottom:88%;left:15%;background:var(--pink);clip-path:polygon(50% 0%,100% 100%,0 100%)}
+.mascot em{position:absolute;top:38%;left:28%;width:11%;height:17%;background:var(--ink);border-radius:50%;box-shadow:-.1cqw .14cqw var(--paper)}
+.mascot em+em{left:61%}
+.mascot b{position:absolute;left:43%;top:48%;width:23%;height:16%;border-bottom:.2cqw solid var(--ink);border-radius:50%}
+.mascot-block{position:absolute;background:var(--lime);width:18.7cqw;height:4.7cqw;left:6cqw;top:21cqw}
+.mascot-pill{position:absolute;background:var(--blue);width:15.5cqw;height:5.4cqw;left:1cqw;top:25.5cqw;border-radius:999px;display:grid;place-items:center;color:var(--paper);font-size:3cqw}
+.cover-video{position:absolute;right:.1cqw;bottom:1.5cqw;width:9.2cqw;height:6.1cqw;border:.15cqw solid var(--ink);border-radius:1cqw;background:var(--yellow);display:grid;place-items:center;rotate:7deg}
+.cover-video span{display:grid;place-items:center;width:2.5cqw;aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--paper);font-size:1.16cqw}
+.spark{position:absolute;font-size:4cqw;line-height:1;color:#A84242;top:5cqw;left:2cqw}
+.spark.alt{top:16cqw;left:auto;right:0;color:#596D13;font-size:2.9cqw}
+.divider{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.divider .meta,.divider .slide-foot{color:var(--yellow)}
+.divider .slide-content{gap:0}
+.divider-art{display:grid;place-items:center}
+.big11{background:var(--lime);color:var(--ink);width:22cqw;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:950;font-size:13cqw;letter-spacing:-.09em;padding-right:1cqw;rotate:-7deg}
+.tile-stack{display:grid;grid-template-columns:repeat(2,10cqw);gap:.85cqw;rotate:-8deg}
+.tile-stack span,.doc-stack span{display:grid;place-items:center;height:8cqw;border-radius:1.1cqw;color:var(--ink);font-weight:900;font-size:3cqw}
+.doc-stack{display:flex;gap:1cqw;align-items:center;rotate:-7deg}
+.doc-stack span{width:10cqw;height:14cqw}
+.table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:1.88cqw;line-height:1.17}
+.table th,.table td{border-bottom:1px solid var(--line);padding:.72cqw 1cqw;vertical-align:middle}
+.table thead th{background:var(--ink);color:var(--paper)}
+.table tbody th{font-weight:800}
+.table tr:nth-child(even){background:#F2ECDF}
+.poster{background:var(--white);border:1px solid var(--line);border-radius:.65cqw;padding:.95cqw;width:74%;margin:auto;box-shadow:.55cqw .6cqw var(--pink);font-size:1.46cqw}
+.poster strong{font-size:1.9cqw;display:block;margin-bottom:.3cqw}
+.poster span{display:block;padding:.49cqw .69cqw;margin-top:.43cqw;border-radius:.45cqw;font-weight:720}
+.scenes .card{padding:1cqw;min-height:8cqw}
+.scene-mark{display:inline-grid;place-items:center;width:2.5cqw;aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--paper);font-size:1.4cqw;font-weight:850;margin-right:.35cqw}
+.scene-icon{font-size:2cqw;font-weight:850}
+.scenes p{font-size:1.96cqw}
+.mind{display:grid;grid-template-columns:1fr .88fr 1fr;gap:.9cqw;align-items:stretch}
+.mind .card{padding:.8cqw;font-size:1.72cqw}
+.mind .card h3{font-size:1.88cqw}
+.mind-center{grid-column:2;grid-row:1/4;align-self:center;text-align:center;font-size:2.22cqw;font-weight:900;border-radius:4cqw;position:relative}
+.mind-left{grid-column:1}.mind-right{grid-column:3}
+.mind-1{grid-row:1}.mind-2{grid-row:2}.mind-3{grid-row:3}
+.mind-left,.mind-right{position:relative}
+.mind-left::after,.mind-right::before{content:"";position:absolute;width:1cqw;top:50%;height:2px;background:var(--ink)}
+.mind-left::after{right:-1cqw}.mind-right::before{left:-1cqw}
+.list{display:grid;gap:.65cqw;list-style:none;padding:0}
+.list li{display:flex;align-items:flex-start;gap:.8cqw}
+.list li::before{content:"";flex:none;width:1.03cqw;height:1.03cqw;border:1px solid var(--ink);border-radius:.2cqw;margin-top:.34em}
+.list.tight{gap:.45cqw}
+.compact .card{padding:1.05cqw}
+.compact .card h3{font-size:2.02cqw}
+.compact .card p{font-size:1.83cqw}
+.outline-card{border:1px dashed #827A6B}
+.reveal{align-self:flex-start;font-size:1.62cqw;min-height:0;padding:.55cqw 1cqw;margin-top:.1cqw}
+.answer{border:.16cqw solid #596D13;background:#E8EFB5;border-radius:1cqw;padding:.8cqw 1.1cqw;font-weight:700}
+.timeline{position:relative}
+.timeline::before{content:"";height:.19cqw;background:var(--ink);position:absolute;left:5%;right:5%;top:1.55cqw}
+.timeline .card{margin-top:3.4cqw;position:relative}
+.timeline .card::before{content:"";position:absolute;left:calc(50% - .7cqw);top:-2.6cqw;width:1.4cqw;aspect-ratio:1;border-radius:50%;border:.19cqw solid var(--ink);background:var(--yellow)}
+.timeline h3{margin:.6cqw 0 .5cqw}
+.timeline p{font-size:1.83cqw}
+.lesson-position{font-size:.8rem;font-weight:750;max-width:230px;display:grid;gap:3px}
+progress{appearance:none;width:100%;height:5px;border:0;border-radius:999px;background:#E6DECE;overflow:hidden}
+progress::-webkit-progress-bar{background:#E6DECE}progress::-webkit-progress-value{background:#516315}progress::-moz-progress-bar{background:#516315}
+.navigation button{min-width:44px}
+#counter{min-width:65px;text-align:center;font-variant-numeric:tabular-nums;font-weight:850}
+.timer-controls{justify-self:end}
+dialog{width:min(92vw,650px);max-height:84dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:20px;box-shadow:0 20px 60px #17161140}
+dialog::backdrop{background:#17161174}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dialog-head h2{line-height:1.05;font-size:1.35rem}
+#index-list{display:grid;gap:5px}
+#index-list h3{font-size:.84rem;text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+#index-list button{text-align:left;border-radius:8px;min-height:38px}
+#index-list button[aria-current=true]{background:var(--lime);border-color:#596D13}
+#notes-content p{margin-top:10px;line-height:1.54}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:630px){
+  #deck{width:100%}
+  .toolbar,.controls{padding:7px 9px}
+  .toolbar{flex-wrap:wrap}
+  .wordmark{font-size:.93rem}
+  .tools{flex-wrap:wrap}
+  .toolbar button,.controls button{padding:4px 8px;min-height:36px;font-size:.74rem}
+  .navigation{gap:4px}
+  #counter{min-width:46px;font-size:.82rem}
+  .navigation button{min-width:35px}
+  .lesson-position{font-size:.68rem}
+  .timer-controls{gap:3px;flex-wrap:wrap;justify-content:flex-end}
+  .slide{border-radius:7px}
+}
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  body,#viewport{display:block;padding:0;background:white}
+  .toolbar,.controls,dialog,noscript,.reveal{display:none!important}
+  #deck{width:100%}
+  .slide,.slide[hidden]{display:flex!important;break-after:page;page-break-after:always;border:0;border-radius:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+}
+
+.timed .slide-content { gap: 1.15cqw; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+.resource-row { display:flex; flex-wrap:wrap; gap:.6cqw; }
+.slide .slide-action {
+  min-height:0; padding:.48cqw .94cqw; font-size:1.46cqw; line-height:1.1;
+  background:var(--ink); color:var(--paper); border:1px solid var(--ink);
+}
+.slide .slide-action.secondary { background:var(--paper); color:var(--ink); }
+.slide .slide-action:hover { background:var(--yellow); color:var(--ink); }
+.resource-dialog { width:min(94vw,980px); max-height:89dvh; }
+.resource-dialog .dialog-head { margin-bottom:10px; }
+.resource-pane { line-height:1.42; }
+.resource-pane h3 { margin:12px 0 6px; }
+.resource-pane p { margin:6px 0; }
+.resource-pane .editing-hint { color:var(--muted); font-size:.91rem; }
+.document-actions { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.document-actions button, .resource-menu button, .demo-screen button, .demo-evidence button {
+  border-radius:10px;
+}
+.resource-menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:7px; }
+.resource-menu button { text-align:left; }
+.resource-pane.worksheet { padding:14px; border:1px solid var(--line); background:var(--white); border-radius:10px; }
+.worksheet-title { font-size:1.35rem; }
+.form-blank {
+  display:inline-block; vertical-align:baseline; min-height:1.3em; min-width:6em; max-width:100%;
+  border-bottom:1px dashed #81796A; overflow-wrap:anywhere; padding-inline:4px; background:#EEF3F8;
+}
+.worksheet input[type=checkbox] { accent-color:var(--focus); }
+.worksheet-table { overflow-x:auto; margin:8px 0; }
+.appendix-grid { border-collapse:collapse; width:100%; font-size:.94rem; }
+.appendix-grid th,.appendix-grid td {
+  border:1px solid #A89D88; padding:6px 8px; text-align:left; vertical-align:top;
+}
+.appendix-grid thead th { background:var(--canvas); }
+.appendix-grid tbody th { background:#F3EDDF; font-weight:650; }
+.appendix-grid [contenteditable] { background:#F7FBFF; min-width:70px; min-height:1.25em; overflow-wrap:anywhere; }
+[contenteditable]:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
+.sample-tag { display:inline-flex; padding:4px 10px; border-radius:999px; background:var(--yellow); font-weight:780; font-size:.87rem; }
+.specimen h2 { letter-spacing:-.045em; font-size:clamp(1.6rem,5vw,2.65rem); line-height:1.08; margin:6px 0 14px; }
+.finished-poster,.finished-map,.finished-story {
+  padding:clamp(12px,3vw,28px); border:1px solid var(--line); border-radius:18px;
+  background:var(--white);
+}
+.finished-poster { max-width:730px; margin-inline:auto; }
+.poster-ribbon { display:flex; gap:14px; align-items:center; background:var(--canvas); border-radius:12px; padding:12px; }
+.poster-ribbon h3 { margin:0; }
+.sample-play { display:inline-grid; place-items:center; width:44px; aspect-ratio:1; flex:none; border-radius:50%; background:var(--ink); color:var(--paper); }
+.sample-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.sample-card { padding:10px; border:1px solid #17161120; border-radius:10px; }
+.sample-card h3 { font-size:1rem; margin:0; }
+.sample-card p { margin:5px 0 0; }
+.sample-sources { border-top:1px solid var(--line); margin-top:12px; padding-top:5px; font-size:.88rem; }
+.sample-sources ul { padding-left:20px; }
+.sample-sources li + li { margin-top:4px; }
+.sample-sources a { color:#204865; text-underline-offset:2px; }
+.sample-sources li span { display:block; }
+.finished-map .sample-grid { grid-template-columns: 1fr .65fr 1fr; align-items:stretch; gap:10px 16px; }
+.finished-map .sample-card { position:relative; }
+.finished-map .sample-card:nth-child(2),.finished-map .sample-card:nth-child(4),.finished-map .sample-card:nth-child(6) { grid-column:1; }
+.finished-map .sample-card:nth-child(3),.finished-map .sample-card:nth-child(5),.finished-map .sample-card:nth-child(7) { grid-column:3; }
+.finished-map .sample-card:nth-child(2)::after,.finished-map .sample-card:nth-child(4)::after,.finished-map .sample-card:nth-child(6)::after,
+.finished-map .sample-card:nth-child(3)::before,.finished-map .sample-card:nth-child(5)::before,.finished-map .sample-card:nth-child(7)::before {
+  content:""; position:absolute; top:50%; width:16px; border-top:1px solid var(--ink);
+}
+.finished-map .sample-card:nth-child(2n)::after { right:-17px; }
+.finished-map .sample-card:nth-child(2n+1)::before { left:-17px; }
+.map-hub {
+  grid-column:2; grid-row:1/4; align-self:center; display:grid; gap:8px; place-items:center; text-align:center;
+  padding:18px 10px; border-radius:24px; background:var(--yellow);
+}
+.finished-scenes { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0; margin-top:12px; }
+.finished-scenes li { border:1px solid var(--line); border-radius:10px; padding:8px; }
+.finished-scenes h3 { font-size:1rem; }
+.finished-scene-art { display:grid; place-items:center; position:relative; border-radius:7px; min-height:76px; font-size:2.1rem; font-weight:850; }
+.scene-count { position:absolute; top:5px; left:5px; display:grid; place-items:center; font-size:.78rem; width:23px; height:23px; background:var(--ink); color:var(--paper); border-radius:50%; }
+.demo-screen { background:var(--canvas); padding:16px; border:1px solid var(--line); border-radius:16px; }
+.demo-screen form label { font-weight:760; display:block; }
+.demo-edit { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:4px; }
+.demo-edit input { flex:1 1 190px; min-width:0; min-height:42px; font:inherit; border-radius:9px; color:var(--ink); background:var(--white); border:1px solid #81796A; padding:6px 12px; }
+#topic-hint { color:var(--muted); font-size:.88rem; }
+.presets { margin-top:9px; }
+.demo-results-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr)); gap:7px; }
+.result-tile { padding:9px; border-radius:9px; background:var(--paper); }
+.result-tile button { margin-top:4px; }
+#demo-decision { font-weight:750; }
+.demo-screen details { margin-top:10px; }
+.demo-screen summary { cursor:pointer; font-weight:750; }
+.demo-screen ul,.demo-evidence ol { padding-left:22px; margin-bottom:10px; }
+.demo-evidence { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-top:12px; }
+.app-about { margin-top:18px; }
+@media(max-width:560px) {
+  .finished-scenes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .finished-map .sample-grid { grid-template-columns:1fr 1fr; }
+  .finished-map .map-hub { grid-column:1/-1; grid-row:auto; }
+  .finished-map .sample-card:nth-child(n) { grid-column:auto; }
+  .finished-map .sample-card:nth-child(n)::before,.finished-map .sample-card:nth-child(n)::after { display:none; }
+  .toolbar,.controls { flex-wrap:wrap; }
+}
+@media print {
+  @page worksheet { size:A4 portrait; margin:12mm; }
+  body.print-resource,#resource-dialog .resource-pane { page:worksheet; }
+  body.print-resource > :not(#resource-dialog) { display:none!important; }
+  body.print-resource #resource-dialog {
+    display:block!important; position:static; inset:auto; width:100%; max-width:none; max-height:none;
+    overflow:visible; margin:0; padding:0; border:0; border-radius:0; box-shadow:none;
+    print-color-adjust:exact; -webkit-print-color-adjust:exact;
+  }
+  body.print-resource #resource-dialog::backdrop { background:transparent; }
+  body.print-resource #resource-dialog .dialog-head,body.print-resource #resource-tools,.editing-hint { display:none!important; }
+  .resource-pane { font-size:10.5pt; }
+  .resource-pane .worksheet-table { overflow:visible; }
+  .resource-pane .sample-card,.finished-scenes li,.appendix-grid tr { break-inside:avoid; }
+  .appendix-grid th,.appendix-grid td { padding:4px; }
+  .worksheet [contenteditable] { background:white; }
+  .finished-poster,.finished-map,.finished-story { padding:0; border:0; }
+  .finished-map .sample-grid { grid-template-columns:1fr .65fr 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div class="wordmark"><span class="logo" aria-hidden="true">✦</span><span>Dự án AI lớp 6</span></div>
+  <div class="tools">
+    <button id="index-open" type="button" title="Mục lục (M)">Mục lục</button>
+    <button id="resources-open" type="button">Mẫu &amp; phiếu</button>
+    <button id="notes-open" type="button" title="Ghi chú (N)">Ghi chú GV</button>
+    <button id="fullscreen" type="button" title="Toàn màn hình (F)">Toàn màn hình</button>
+  </div>
+</header>
+<main id="viewport" aria-label="Bộ trình chiếu"><div id="deck"></div></main>
+<footer class="controls">
+  <div class="lesson-position"><span id="part-label"></span><progress max="25" value="1" id="position" aria-label="Tiến độ trình chiếu"></progress></div>
+  <div class="navigation"><button id="previous" type="button" aria-label="Slide trước" title="Slide trước (mũi tên trái)">←</button><span id="counter" aria-live="polite"></span><button id="next" type="button" aria-label="Slide sau" title="Slide sau (mũi tên phải)">→</button></div>
+  <div class="timer-controls" id="timer-controls" hidden><button id="timer-toggle" type="button">Bắt đầu</button><button id="timer-reset" type="button" title="Đặt lại đồng hồ">Đặt lại</button></div>
+</footer>
+<dialog id="index-dialog" aria-labelledby="index-title"><div class="dialog-head"><h2 id="index-title">Mục lục</h2><form method="dialog"><button type="submit" aria-label="Đóng mục lục">Đóng</button></form></div><div id="index-list"></div></dialog>
+<dialog id="notes-dialog" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">Ghi chú giáo viên</h2><form method="dialog"><button type="submit" aria-label="Đóng ghi chú">Đóng</button></form></div><div id="notes-content"></div></dialog>
+<div class="sr-only" id="announcement" role="status"></div>
+<dialog id="resource-dialog" class="resource-dialog" aria-labelledby="resource-title">
+  <div class="dialog-head"><h2 id="resource-title">Tài liệu</h2><form method="dialog"><button type="submit">Đóng</button></form></div>
+  <div id="resource-tools" class="document-actions"><button id="resource-print" type="button">In hoặc lưu PDF</button></div>
+  <div id="resource-content"></div>
+</dialog>
+<noscript>Bật JavaScript để xem bộ trình chiếu.</noscript>
+<script>const parts = [
+  ["Hiểu nhiệm vụ", 6], ["Chọn hình thức", 9], ["Rà 11 nội dung", 8],
+  ["Nộp bài và cách chấm", 7], ["Khởi động trên lớp", 15],
+];
+const grid = (columns, content, extra = "") => '<div class="grid ' + columns + ' ' + extra + '">' + content + '</div>';
+const card = (title, text = "", tone = "", symbol = "") => '<div class="card ' + tone + '">' +
+  (symbol ? '<span class="symbol" aria-hidden="true">' + symbol + '</span>' : '') +
+  '<h3>' + title + '</h3>' + (text ? '<p>' + text + '</p>' : '') + '</div>';
+const list = (items) => '<ul class="list">' + items.map((item) => '<li>' + item + '</li>').join('') + '</ul>';
+const table = (headers, rows) => '<table class="table"><thead><tr>' + headers.map((h) => '<th scope="col">' + h + '</th>').join('') +
+  '</tr></thead><tbody>' + rows.map(([row, ...values]) => '<tr><th scope="row">' + row + '</th>' +
+  values.map((value) => '<td>' + value + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+const flow = (texts) => grid("four", [
+  card("Đầu vào", texts[0], "pink", "1"),
+  card("AI xử lí", texts[1], "blue", "2"),
+  card("Đầu ra", texts[2], "yellow", "3"),
+  card("Con người", texts[3], "lime", "4"),
+].join(""), "flow");
+const video = (letter, text, tone, correct = false) =>
+  '<div class="card video ' + tone + '"' + (correct ? ' data-correct' : '') + '>' +
+  '<div class="video-screen" aria-hidden="true"><span class="play">▶</span></div><h3>' + letter + '. ' + text + '</h3></div>';
+const reveal = (label, answer) =>
+  '<button type="button" class="reveal" aria-expanded="false">' + label + '</button><p class="answer" hidden>' + answer + '</p>';
+const art = '<div class="cover-art" aria-hidden="true"><span class="mascot"><em></em><em></em><b></b></span><span class="mascot-block"></span><span class="mascot-pill">✦</span><span class="cover-video"><span>▶</span></span><span class="spark">✷</span><span class="spark alt">✦</span></div>';
+const slide = (part, title, body, duration, notes, options = {}) => ({part,title,body,duration,notes,...options});
+const slides = [
+  slide(0, "Trợ lí AI trong cuộc sống của em", '<p>Dự án cuối môn AI lớp 6<br>Sản phẩm làm theo nhóm</p>', 30,
+    "Mở lời: “Hôm nay mỗi nhóm sẽ tìm một việc gần gũi mà AI có thể hỗ trợ, rồi thiết kế cách dùng trợ lí đó.” Có thể chỉ thẻ phát video và hỏi học sinh đã từng chọn nhầm video ôn tập chưa.",
+    {kind:"cover",art}),
+  slide(0, "Em sẽ chọn video nào?", '<p class="context">Chủ đề cần ôn · Phân số</p>' +
+    grid("two", video("A","Cộng hai phân số","sky",true) + video("B","Cài trò chơi mới","pink")) +
+    '<p class="context">Em dựa vào đâu để chọn?</p>' + reveal("Hiện đáp án","A phù hợp hơn vì tiêu đề liên quan đến phân số. Đọc mô tả hoặc xem đoạn mở đầu trước khi dùng."),
+    120,"Cho học sinh chọn A hoặc B bằng cách giơ tay. Mời một bạn nêu căn cứ. Sau đó hiện đáp án và hỏi các em cần xem thêm gì ngoài tiêu đề."),
+  slide(0, "Nhóm em có bốn việc", grid("four",
+    card("Chọn", "Vấn đề và người dùng", "pink", "1") + card("Thiết kế", "Cách trợ lí hoạt động", "blue", "2") +
+    card("Làm bản 1", "Thử hai tình huống", "yellow", "3") + card("Sửa và nộp", "Nhận góp ý, làm bản cuối", "lime", "4")),
+    60,"Nêu ví dụ vấn đề đủ nhỏ: học sinh lớp 6 khó chọn video đúng chủ đề trong một danh sách. Nếu nhóm đề xuất “AI giúp học mọi môn”, gợi nhóm thu hẹp còn một việc cụ thể."),
+  slide(0, "Trợ lí AI hoạt động ra sao?", flow([
+    "Chủ đề + danh sách video mẫu","Xếp video theo độ phù hợp","Tối đa ba gợi ý","Kiểm tra và quyết định",
+  ]) + '<p class="callout">Ai kiểm tra? Dựa vào gì? Quyết định ra sao?</p>',
+    90,"Chỉ từng bước rồi hỏi: “Ở bước nào em biết gợi ý có đáng dùng?” Chốt cần nêu ai kiểm tra, kiểm tra bằng gì và quyết định thế nào. “Xếp video” là chức năng dự kiến của ví dụ."),
+  slide(0, "Khi AI gợi ý sai hoặc thiếu", grid("two",
+    card("Gợi ý lệch chủ đề", "<strong>Chủ đề</strong> · An toàn mạng<br><strong>Gợi ý</strong> · Cài trò chơi mới","coral") +
+    card("Em kiểm tra và quyết định", "So tiêu đề và mô tả với chủ đề. Nếu lệch, bỏ gợi ý. Nếu thiếu, thử lại hoặc hỏi GV.","lime")) +
+    '<p class="caption">Tình huống giả định</p>',
+    60,"Hỏi: “Nếu danh sách không có video an toàn mạng thì em làm gì?” Chấp nhận câu trả lời có lí do như hỏi GV hoặc đổi cách tìm. Nhắc đây là tình huống giả định."),
+  slide(1, "Chọn cách trình bày", '<p>Cùng một ý tưởng, nhiều cách thể hiện.</p>', 30,
+    "Giới thiệu: “Các em sắp xem cùng một trợ lí gợi ý video được trình bày theo nhiều cách. Hãy để ý cách nào nhóm mình làm được với thiết bị đang có.”",
+    {kind:"divider",art:'<div class="divider-art" aria-hidden="true"><div class="tile-stack"><span class="pink">▤</span><span class="blue">▦</span><span class="yellow">✣</span><span class="lime">▶</span></div></div>'}),
+  slide(1, "Nhóm em nên chọn hình thức nào?", table(["Hình thức","Nên chọn khi"],[
+    ["Poster A4","Muốn xem toàn bộ ý tưởng trên một trang"],
+    ["Storyboard","Muốn kể tình huống qua sáu khung"],
+    ["Mind map","Muốn nối các phần bằng nhánh"],
+    ["Bản chạy thử","Có thể cho xem AI chạy với dữ liệu mẫu"],
+    ["Hình thức khác","Ví dụ bộ slide. Trao đổi với GV ở P8.3"],
+  ]) + '<p class="caption">Poster, storyboard và mind map có thể làm bằng giấy.</p>',
+    60,"Hỏi nhóm muốn người xem đọc nhanh, theo một câu chuyện hay quan sát thao tác thật. Xác nhận bản giấy là lựa chọn phù hợp khi thiếu thiết bị. Hình thức khác có thể là 3–5 slide, tờ gấp hoặc mô hình giấy."),
+  slide(1, "Mẫu poster A4", '<div class="split"><div class="poster" aria-label="Mẫu bố cục poster A4">' +
+    '<strong>Trợ lí gợi ý video</strong>Ý tưởng minh họa<span class="pink">Vấn đề và người dùng</span>' +
+    '<span class="blue">Sơ đồ hoạt động</span><span class="lime">Ví dụ và cách kiểm tra</span>' +
+    '<span class="yellow">Giới hạn và an toàn</span><span class="sky">Chân trang · Nguồn N1, N2</span></div>' +
+    '<div class="grid">' + card("Phân số → Giữ", "“Cộng hai phân số” có tiêu đề và mô tả phù hợp.","lime") +
+    card("An toàn mạng → Bỏ", "“Cài trò chơi mới” lệch chủ đề.","pink") + '</div></div>',
+    60,"Chỉ vị trí đặt từng mục ngay trên poster. Gợi ý ghi “Ý tưởng minh họa” dưới tiêu đề. Ở ô ví dụ, chỉ rõ gợi ý nào được giữ, gợi ý nào bị bỏ và vì sao."),
+  slide(1, "Mẫu storyboard 6 khung", grid("three", [
+    ["◉","Cần video ôn tập","sky"],["▤","Nhập “Phân số”","pink"],["≋","AI xếp video","blue"],
+    ["✓","Em đọc mô tả và chọn","lime"],["!","Lượt khác có gợi ý lệch","coral"],["?","Em bỏ gợi ý hoặc hỏi GV","yellow"],
+  ].map(([icon,text,tone],i) => '<div class="card ' + tone + '"><span class="scene-mark">' + (i+1) +
+    '</span><span class="scene-icon" aria-hidden="true">' + icon + '</span><p>' + text + '</p></div>').join(''),"scenes") +
+    '<p class="caption">Trợ lí gợi ý video ôn tập · Ý tưởng minh họa · Nguồn ở chân trang</p>',
+    90,"Đọc từ trái sang phải, hết hàng trên rồi xuống hàng dưới. Khung 5 là lượt “An toàn mạng”, gợi ý lệch là “Cài trò chơi mới”. Nhắc ghi tên và loại sản phẩm ở đầu trang, nguồn ở chân trang."),
+  slide(1, "Mẫu sơ đồ tư duy", '<div class="mind"><div class="card mind-center yellow">Trợ lí gợi ý video</div>' + [
+    ["Nhu cầu","HS lớp 6 tìm video ôn tập","pink","left",1],
+    ["Cách hoạt động","Đầu vào → AI → Đầu ra → Người dùng","blue","left",2],
+    ["Hai tình huống","Phân số · Giữ<br>An toàn mạng · Bỏ","sky","left",3],
+    ["Kiểm tra và quyết định","So chủ đề với tiêu đề, mô tả","lime","right",1],
+    ["Giới hạn và an toàn","Danh sách có thể thiếu. Dùng dữ liệu mẫu.","yellow","right",2],
+    ["Nguồn","N1, N2 · Phụ lục H","pink","right",3],
+  ].map(([title,text,tone,side,row]) => '<div class="card '+tone+' mind-'+side+' mind-'+row+'"><h3>'+title+'</h3><p>'+text+'</p></div>').join('') +
+    '</div><p class="caption">Ý tưởng minh họa</p>',
+    90,"Chỉ mũi tên trong nhánh Cách hoạt động. Hỏi một bạn tìm nhánh giải thích vì sao người dùng bỏ gợi ý. Nhắc ghi giới hạn và an toàn thành một nhánh riêng để dễ rà."),
+  slide(1, "Mẫu bản chạy thử", grid("two",
+    card("Màn nhập", '<span class="tag">Đầu vào</span> Phân số<br>+ danh sách video mẫu',"sky") +
+    card("Màn kết quả", '<span class="tag">Gợi ý</span> Cộng hai phân số<br>Em đọc mô tả và giữ video.',"lime")) +
+    '<p class="callout">Thử hai đầu vào khác nhau. Ghi kết quả thật và quyết định, rồi lưu ảnh hoặc đoạn quay.</p>' +
+    '<p class="caption">Mẫu bố cục · Dùng công cụ GV cho phép</p>',
+    90,"Nói rõ hình trên slide chỉ minh họa bố cục. Nhóm nộp tên công cụ, cách mở hoặc minh chứng chạy thật, đầu vào và đầu ra quan sát được, kèm trang mô tả. Nếu hai lượt đều phù hợp, có thể thêm một lỗi và ghi rõ là giả định."),
+  slide(1, "Chọn hình thức sơ bộ", grid("three",
+    card("Chọn cách làm", "Nhóm em chọn hình thức nào?","pink","1") +
+    card("Xem điều kiện", "Nhóm có đủ giấy hoặc thiết bị không?","blue","2") +
+    card("Chỉ vị trí", "Người xem sẽ thấy bước kiểm tra ở đâu?","lime","3")) +
+    '<p class="callout">Nhóm em chọn … vì …</p>',
+    120,"Cho nhóm thống nhất tạm một hình thức. Mời một nhóm giải thích lựa chọn trong một câu. Quyết định cuối cùng ghi ở P8.3 sau khi phác thảo.",{timer:true}),
+  slide(2, "Sản phẩm cần có những gì?", '<p>11 nội dung cần kiểm tra</p>', 30,
+    "Nói rằng các hình thức có thể khác nhau và tất cả dùng chung bảng kiểm. Dẫn học sinh qua ba cụm: nhu cầu, hoạt động, rồi ví dụ và kiểm tra.",
+    {kind:"divider",art:'<div class="divider-art" aria-hidden="true"><span class="big11">11</span></div>'}),
+  slide(2, "Người dùng và vấn đề", grid("two",
+    card("Tên dự án và loại sản phẩm","","pink","1") + card("Vấn đề cần giải quyết","","sky","2") +
+    card("Người sử dụng","","yellow","3") + card("Mục tiêu và dấu hiệu hoàn thành","","lime","4")) +
+    '<p class="callout">Dấu hiệu hoàn thành · Chọn được video phù hợp và giải thích căn cứ.</p>',
+    90,"Điều kiện của ví dụ là danh sách có video phù hợp. Chỉ chỗ đặt cụm này: đầu trang và ô Nhu cầu của poster, đầu trang và khung 1 của storyboard, ô trung tâm và nhánh Nhu cầu của mind map hoặc trang mô tả bản chạy thử."),
+  slide(2, "Đầu vào, xử lí và đầu ra", grid("three",
+    card("Dữ liệu đầu vào","Chủ đề “Phân số” + danh sách mẫu","pink","5") +
+    card("Việc AI thực hiện","Xếp video theo độ phù hợp","blue","6") +
+    card("Kết quả đầu ra","Tối đa ba gợi ý","yellow","7"),"flow") +
+    '<p class="callout">Sau đầu ra, người dùng kiểm tra và quyết định.</p>',
+    90,"Hỏi “Chủ đề ‘Phân số’ và danh sách gợi ý nằm ở hai ô nào?” Đáp án là đầu vào và đầu ra. Chỉ vị trí trong sơ đồ poster, khung 2–4, nhánh Cách hoạt động hoặc màn nhập và màn kết quả."),
+  slide(2, "Ví dụ, kiểm tra, an toàn và nguồn", '<div class="split compact"><div class="grid">' +
+    card("Phân số · Giữ","Gợi ý “Cộng hai phân số”","lime") + card("An toàn mạng · Bỏ","Gợi ý “Cài trò chơi mới”","coral") +
+    '</div><div class="card">' + list([
+      "8. Hai tình huống hoặc lượt thử","9. Ai kiểm tra, dựa vào gì, xử lí ra sao",
+      "10. Giới hạn và dữ liệu cần bảo vệ","11. Nguồn thông tin và tư liệu",
+    ]) + '</div></div><p class="caption">N1, N2 là mã của nguồn nhóm thực sự đã đọc.</p>',
+    120,"Dùng hai lượt “Phân số” và “An toàn mạng”. Nhắc ghi đầu vào, đầu ra và quyết định của cả hai lượt. Nêu giới hạn danh sách có thể thiếu video phù hợp. Đặt N1, N2 cạnh nội dung đã dùng và ghi thông tin tra cứu ở phụ lục H."),
+  slide(2, "Tìm chỗ còn thiếu", grid("two",
+    card("Tình huống", "Đầu vào · “An toàn mạng”<br>Gợi ý · “Cài trò chơi mới”","coral") +
+    card("Nhóm viết", "“Em sẽ kiểm tra lại.”","sky")) +
+    '<p class="context">Câu này cần bổ sung điều gì?</p>' +
+    reveal("Hiện câu trả lời mẫu","Em so tiêu đề và mô tả với chủ đề. Nếu video lệch, em bỏ gợi ý. Nếu danh sách thiếu video phù hợp, em hỏi GV."),
+    150,"Cho các cặp viết lại câu trong 1 phút rồi mời hai bạn đọc. Dùng thời gian còn lại để chỉ ra hai phần quan trọng: căn cứ đối chiếu và cách xử lí. Sau đó hiện câu mẫu.",{timer:true}),
+  slide(3, "Từ bản nháp đến bản nộp", '<p>Bốn mốc thực hiện dự án</p>', 30,
+    "Các em khởi động ở tiết 8. Bốn mốc sau làm tại nhà theo lịch lớp. Chỉ hai phiên bản minh họa để chuẩn bị cho yêu cầu giữ bản 1.",
+    {kind:"divider",art:'<div class="divider-art" aria-hidden="true"><div class="doc-stack"><span class="pink">▤</span><b>→</b><span class="lime">✓</span></div></div>'}),
+  slide(3, "Bốn mốc, bốn lần bàn giao", grid("four", [
+    ["Tiết 9","Kế hoạch","Minh chứng nhu cầu · P9","pink"],
+    ["Tiết 10","Thiết kế","Hai nguồn, sơ đồ, phác thảo · P10","blue"],
+    ["Tiết 11","Bản 1","Bản 1 và góp ý · P11","yellow"],
+    ["Tiết 12","Bản cuối","Hồ sơ và tự chấm · P12","lime"],
+  ].map(([period,title,text,tone]) => '<div class="card '+tone+'"><span class="tag">'+period+'</span><h3>'+title+'</h3><p>'+text+'</p></div>').join(""),"timeline") +
+    '<p class="callout">Tự làm ở nhà · Khoảng 45 phút mỗi mốc</p>',
+    120,"Có thể chia mỗi mốc thành nhiều phiên. Dùng hạn thực tế do GV xác nhận ở P8.3. Nhắc mỗi phiếu ghi trạng thái và vị trí minh chứng, ví dụ “Bản 1, khung 5”. P9, P10, P11, P12 nằm lần lượt ở phụ lục C, D, E, F."),
+  slide(3, "Hồ sơ cuối gồm những gì?", grid("three",
+    card("Bản cuối", "P12 có tự chấm","lime") + card("Bản 1 và góp ý", "Minh chứng đã sửa","pink") +
+    card("Nhật kí", "Đóng góp của từng bạn","sky") + card("Danh sách nguồn","Ít nhất hai nguồn đã đọc","yellow") +
+    card("Phiếu rà dữ liệu","Kiểm tra quyền truy cập","sky") + card("Minh chứng lượt thử","Nếu chọn bản chạy thử","pink"),"compact") +
+    '<p class="caption">Video giới thiệu 2–3 phút theo yêu cầu GV ghi ở P8.3.</p>',
+    90,"Ví dụ chỉnh sửa: bản 1 chỉ ghi “bỏ”; bản cuối thêm thao tác đối chiếu tiêu đề. Nhắc lưu P8.2, P8.3 và P9–P11 theo từng mốc. Nhật kí và minh chứng sửa dùng phụ lục G. Danh sách nguồn và phiếu rà dữ liệu dùng phụ lục H."),
+  slide(3, "Năm tiêu chí, tối đa 10 điểm", '<div class="split compact">' + table(["Tiêu chí","Điểm"],[
+    ["Vấn đề và tính khả thi","0–2"],["Chức năng và tính chính xác","0–2"],["Con người và an toàn","0–2"],
+    ["Sản phẩm, nguồn và quá trình","0–2"],["Hợp tác và chỉnh sửa","0–2"],
+  ]) + '<div class="card lime"><h3>Con người và an toàn</h3><p><strong>0</strong> · Thiếu bước kiểm tra hoặc lộ dữ liệu</p><p><strong>1</strong> · Cách đối chiếu còn chung</p><p><strong>2</strong> · Có căn cứ, cách xử lí và bảo vệ dữ liệu</p></div></div>',
+    120,"Giải thích ba mức bằng ví dụ kiểm tra video. Chỉ mục 7 có đủ mô tả của năm tiêu chí. Nhóm ghi điểm tự chấm và vị trí minh chứng ở P12, phụ lục F."),
+  slide(3, "Rà nhanh trước khi nộp", '<div class="card">' + list([
+    "Người xem tìm được căn cứ kiểm tra","Nguồn ghi đủ để tra lại","Có ít nhất một chỉnh sửa kèm lí do",
+    "Tệp mở được với đúng người nhận",
+  ]) + '</div><p class="callout">Thiếu thiết bị có thể nộp bản giấy.</p>',
+    60,"Nhắc dùng dữ liệu mẫu và che thông tin cá nhân hoặc thông báo không cần thiết. Với bản số, thử lại quyền xem. Với bản giấy, đánh số trang hoặc khung để GV dễ tìm minh chứng."),
+  slide(4, "Phác thảo ý tưởng nhóm", '<p><span class="tag">P8.2 · Phụ lục A</span></p>' + grid("three",
+    card("2 phút","Chốt vấn đề, người dùng và mục tiêu.","pink") +
+    card("3 phút","Vẽ sơ đồ bốn bước.","blue") +
+    card("2 phút","Ghi cách xử lí lỗi, dữ liệu không thu thập và hình thức dự kiến.","lime"),"compact") +
+    flow(["Nhập gì?","AI làm gì?","Nhận gì?","Kiểm tra thế nào?"]),
+    420,"Dành 2 phút chốt nhu cầu và người dùng, 3 phút vẽ luồng, 2 phút ghi cách xử lí lỗi và chọn hình thức. Nhắc ghi dữ liệu không cần thu thập. Khi hỗ trợ, hỏi “Ở bước nào người dùng có thể phát hiện AI sai?”",{timer:true}),
+  slide(4, "Bàn giao việc trong nhóm", '<p><span class="tag">P8.3 · Phụ lục B</span></p>' + grid("two",
+    '<div class="card pink"><h3>Cá nhân · 2 phút</h3>' + list([
+      "Người dùng là ai?","AI nhận gì, tạo kết quả gì?","Con người kiểm tra và quyết định gì?",
+    ]) + '</div><div class="card sky"><h3>Nhóm · 3 phút</h3>' + list([
+      "Thống nhất hình thức và thiết bị","Ghi người phụ trách và việc đầu tiên","Ghi hạn và kênh nộp theo hướng dẫn GV",
+    ]) + '</div>'),
+    300,"Mỗi bạn điền một bản phần A. Cả nhóm điền chung phần B. Công bố hạn, kênh nộp, cách nhận phản hồi và yêu cầu video của lớp. Giúp nhóm thiếu thiết bị ghi phương án giấy hoặc cách được hỗ trợ.",{timer:true}),
+  slide(4, "Trước khi rời lớp", grid("three",
+    card("Nhóm em giúp ai?","Giúp người đó làm việc gì?","pink","1") +
+    card("Ai kiểm tra?","Người đó kiểm tra gợi ý của AI bằng gì?","lime","2") +
+    card("Nộp ở đâu, khi nào?","Xem hạn và kênh nộp đã ghi ở P8.3.","sky","3")) +
+    '<p class="callout">Mốc 1 · Kế hoạch + minh chứng nhu cầu + P9 (Phụ lục C)</p>',
+    180,"Dành 1 phút rà P8.2 và P8.3, 1 phút mời một nhóm nói ý tưởng và bước kiểm tra, 1 phút xác nhận đầu ra mốc 1, hạn và kênh nộp. Nhắc nơi tìm P9 ở phụ lục C.",{timer:true}),
+];
+</script>
+<script>const worksheets = {"A": {"title": "P8.2 · Phiếu ý tưởng dự án", "html": "<p>Nhóm điền ở tiết 8. Dùng cụm từ ngắn và sửa lại sau khi nhận góp ý.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><p>Loại sản phẩm dự kiến   <input type=\"checkbox\" aria-label=\"Ý tưởng minh họa\"> Ý tưởng minh họa   <input type=\"checkbox\" aria-label=\"Bản chạy thử có minh chứng\"> Bản chạy thử có minh chứng</p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Trường cần làm rõ</th><th scope=\"col\">Nội dung nhóm</th></tr></thead><tbody><tr><th scope=\"row\">1. Vấn đề cụ thể</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 1. Vấn đề cụ thể\"></td></tr><tr><th scope=\"row\">2. Người sử dụng</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 2. Người sử dụng\"></td></tr><tr><th scope=\"row\">3. Mục tiêu và dấu hiệu hoàn thành</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 3. Mục tiêu và dấu hiệu hoàn thành\"></td></tr><tr><th scope=\"row\">4. Dữ liệu đầu vào</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 4. Dữ liệu đầu vào\"></td></tr><tr><th scope=\"row\">5. Chức năng AI dự kiến</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 5. Chức năng AI dự kiến\"></td></tr><tr><th scope=\"row\">6. Đầu ra</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 6. Đầu ra\"></td></tr><tr><th scope=\"row\">7. Việc con người thực hiện</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 7. Việc con người thực hiện\"></td></tr><tr><th scope=\"row\">8. Cách kiểm tra và xử lí khi sai hoặc thiếu</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 8. Cách kiểm tra và xử lí khi sai hoặc thiếu\"></td></tr><tr><th scope=\"row\">9. Dữ liệu không thu thập</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 9. Dữ liệu không thu thập\"></td></tr><tr><th scope=\"row\">10. Hình thức sản phẩm</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Nội dung nhóm · 10. Hình thức sản phẩm\"></td></tr></tbody></table></div><h3>Sơ đồ bốn bước</h3><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Đầu vào →</th><th scope=\"col\">AI xử lí →</th><th scope=\"col\">Đầu ra →</th><th scope=\"col\">Con người kiểm tra và quyết định</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Đầu vào → · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"AI xử lí → · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Đầu ra → · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Con người kiểm tra và quyết định · Dòng 1\"></td></tr></tbody></table></div><p>Bản nháp đính kèm, tên tệp hoặc trang <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản nháp đính kèm, tên tệp hoặc trang\"></span></p><p>Trong bản nháp, đánh dấu vị trí vấn đề, chức năng, ví dụ, kiểm tra, hạn chế và nguồn.</p>"}, "B": {"title": "P8.3 · Hiểu ý tưởng và bàn giao", "html": "<p>Phần A mỗi bạn điền một bản. Phần B dùng chung cho cả nhóm.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><h3>A. Câu trả lời cá nhân</h3><p>Tên học sinh <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên học sinh\"></span></p><p>1. Người dùng của dự án nhóm em là ai?</p><p><span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ghi câu trả lời\"></span></p><p>2. AI nhận gì và tạo kết quả gì?</p><p><span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ghi câu trả lời\"></span></p><p>3. Con người kiểm tra ở bước nào và đưa ra quyết định gì?</p><p><span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ghi câu trả lời\"></span></p><h3>B. Thống nhất của nhóm</h3><p>Hình thức đã chọn <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Hình thức đã chọn\"></span>   Người liên hệ nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người liên hệ nhóm\"></span></p><p>Thiết bị đang có và người hỗ trợ nếu thiếu <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Thiết bị đang có và người hỗ trợ nếu thiếu\"></span></p><p>Câu hỏi gửi GV <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Câu hỏi gửi GV\"></span>   Đầu ra mốc 1 <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Đầu ra mốc 1\"></span></p><p>Kênh nộp và cách nhận phản hồi do GV thống nhất <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Kênh nộp và cách nhận phản hồi do GV thống nhất\"></span></p><p>Video 2–3 phút   <input type=\"checkbox\" aria-label=\"Có yêu cầu\"> Có yêu cầu   <input type=\"checkbox\" aria-label=\"Tùy chọn   Lịch/cách hỗ trợ\"> Tùy chọn   Lịch/cách hỗ trợ <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tùy chọn   Lịch/cách hỗ trợ\"></span></p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Mốc</th><th scope=\"col\">Hạn do GV điền</th></tr></thead><tbody><tr><th scope=\"row\">1. Kế hoạch</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn do GV điền · 1. Kế hoạch\"></td></tr><tr><th scope=\"row\">2. Nguồn và thiết kế</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn do GV điền · 2. Nguồn và thiết kế\"></td></tr><tr><th scope=\"row\">3. Bản 1</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn do GV điền · 3. Bản 1\"></td></tr><tr><th scope=\"row\">4. Hoàn thiện và nộp</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn do GV điền · 4. Hoàn thiện và nộp\"></td></tr></tbody></table></div><h3>Việc đầu tiên của từng bạn</h3><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tên thành viên</th><th scope=\"col\">Việc đầu tiên</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đầu tiên · Dòng 1\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đầu tiên · Dòng 2\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đầu tiên · Dòng 3\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đầu tiên · Dòng 4\"></td></tr></tbody></table></div>"}, "C": {"title": "P9 · Nghiệm thu mốc 1", "html": "<p>Ghi Đã xong, Đang làm hoặc Chưa làm. Chỉ rõ tệp, trang, ô, khung, nhánh hoặc thời điểm làm minh chứng.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tiêu chí của mốc</th><th scope=\"col\">Trạng thái</th><th scope=\"col\">Minh chứng hoặc phần còn thiếu</th></tr></thead><tbody><tr><th scope=\"row\">Vấn đề cụ thể, người dùng rõ, có một dẫn chứng về nhu cầu.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Vấn đề cụ thể, người dùng rõ, có một dẫn chứng về nhu cầu.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Vấn đề cụ thể, người dùng rõ, có một dẫn chứng về nhu cầu.\"></td></tr><tr><th scope=\"row\">Mục tiêu nhỏ, có dấu hiệu biết khi nào đã hoàn thành.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Mục tiêu nhỏ, có dấu hiệu biết khi nào đã hoàn thành.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Mục tiêu nhỏ, có dấu hiệu biết khi nào đã hoàn thành.\"></td></tr><tr><th scope=\"row\">Nêu rõ AI hỗ trợ việc gì và ai kiểm tra kết quả.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Nêu rõ AI hỗ trợ việc gì và ai kiểm tra kết quả.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Nêu rõ AI hỗ trợ việc gì và ai kiểm tra kết quả.\"></td></tr><tr><th scope=\"row\">Có phân công, thời hạn và phương án nếu thiếu thiết bị.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Có phân công, thời hạn và phương án nếu thiếu thiết bị.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Có phân công, thời hạn và phương án nếu thiếu thiết bị.\"></td></tr></tbody></table></div><p>Việc còn thiếu <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc còn thiếu\"></span></p><p>Người phụ trách <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người phụ trách\"></span>   Hạn bổ sung <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn bổ sung\"></span></p><h3>Đóng góp cá nhân</h3><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tên thành viên</th><th scope=\"col\">Phần việc và vị trí minh chứng</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 1\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 2\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 3\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 4\"></td></tr></tbody></table></div><h3>Giáo viên xác nhận</h3><p><input type=\"checkbox\" aria-label=\"Đạt mốc\"> Đạt mốc    <input type=\"checkbox\" aria-label=\"Cần bổ sung   Ngày\"> Cần bổ sung   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Cần bổ sung   Ngày\"></span>   Người xác nhận <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người xác nhận\"></span></p><p>Nhận xét <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhận xét\"></span></p><p><span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ghi câu trả lời\"></span></p>"}, "D": {"title": "P10 · Nghiệm thu mốc 2", "html": "<p>Ghi Đã xong, Đang làm hoặc Chưa làm. Chỉ rõ tệp, trang, ô, khung, nhánh hoặc thời điểm làm minh chứng.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tiêu chí của mốc</th><th scope=\"col\">Trạng thái</th><th scope=\"col\">Minh chứng hoặc phần còn thiếu</th></tr></thead><tbody><tr><th scope=\"row\">Hai nguồn đã đọc có tên, tác giả hoặc đơn vị, trang hoặc liên kết tìm lại được.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Hai nguồn đã đọc có tên, tác giả hoặc đơn vị, trang hoặc liên kết tìm lại được.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Hai nguồn đã đọc có tên, tác giả hoặc đơn vị, trang hoặc liên kết tìm lại được.\"></td></tr><tr><th scope=\"row\">Mỗi nguồn gắn với một chi tiết được dùng trong dự án.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Mỗi nguồn gắn với một chi tiết được dùng trong dự án.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Mỗi nguồn gắn với một chi tiết được dùng trong dự án.\"></td></tr><tr><th scope=\"row\">Sơ đồ có đầu vào, AI xử lí, đầu ra và người kiểm tra.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Sơ đồ có đầu vào, AI xử lí, đầu ra và người kiểm tra.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Sơ đồ có đầu vào, AI xử lí, đầu ra và người kiểm tra.\"></td></tr><tr><th scope=\"row\">Có phác thảo và cách xử lí gợi ý sai hoặc thiếu.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Có phác thảo và cách xử lí gợi ý sai hoặc thiếu.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Có phác thảo và cách xử lí gợi ý sai hoặc thiếu.\"></td></tr></tbody></table></div><p>Việc còn thiếu <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc còn thiếu\"></span></p><p>Người phụ trách <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người phụ trách\"></span>   Hạn bổ sung <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn bổ sung\"></span></p><h3>Đóng góp cá nhân</h3><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tên thành viên</th><th scope=\"col\">Phần việc và vị trí minh chứng</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 1\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 2\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 3\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 4\"></td></tr></tbody></table></div><h3>Giáo viên xác nhận</h3><p><input type=\"checkbox\" aria-label=\"Đạt mốc\"> Đạt mốc    <input type=\"checkbox\" aria-label=\"Cần bổ sung   Ngày\"> Cần bổ sung   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Cần bổ sung   Ngày\"></span>   Người xác nhận <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người xác nhận\"></span></p><p>Nhận xét <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhận xét\"></span></p><p><span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ghi câu trả lời\"></span></p>"}, "E": {"title": "P11 · Nghiệm thu mốc 3", "html": "<p>Ghi Đã xong, Đang làm hoặc Chưa làm. Chỉ rõ tệp, trang, ô, khung, nhánh hoặc thời điểm làm minh chứng.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tiêu chí của mốc</th><th scope=\"col\">Trạng thái</th><th scope=\"col\">Minh chứng hoặc phần còn thiếu</th></tr></thead><tbody><tr><th scope=\"row\">Có thể mở hoặc đọc bản 1. Ghi rõ loại minh họa hay chạy thử.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Có thể mở hoặc đọc bản 1. Ghi rõ loại minh họa hay chạy thử.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Có thể mở hoặc đọc bản 1. Ghi rõ loại minh họa hay chạy thử.\"></td></tr><tr><th scope=\"row\">Bản 1 có vấn đề, người dùng, chức năng AI và một ví dụ.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Bản 1 có vấn đề, người dùng, chức năng AI và một ví dụ.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Bản 1 có vấn đề, người dùng, chức năng AI và một ví dụ.\"></td></tr><tr><th scope=\"row\">Chỉ ra người kiểm tra, cách kiểm tra và giới hạn của gợi ý.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Chỉ ra người kiểm tra, cách kiểm tra và giới hạn của gợi ý.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Chỉ ra người kiểm tra, cách kiểm tra và giới hạn của gợi ý.\"></td></tr><tr><th scope=\"row\">Nguồn tìm lại được, có phần việc từng bạn và ít nhất một góp ý cụ thể.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Nguồn tìm lại được, có phần việc từng bạn và ít nhất một góp ý cụ thể.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Nguồn tìm lại được, có phần việc từng bạn và ít nhất một góp ý cụ thể.\"></td></tr></tbody></table></div><p>Việc còn thiếu <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc còn thiếu\"></span></p><p>Người phụ trách <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người phụ trách\"></span>   Hạn bổ sung <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn bổ sung\"></span></p><h3>Đóng góp cá nhân</h3><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tên thành viên</th><th scope=\"col\">Phần việc và vị trí minh chứng</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 1\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 2\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 3\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 4\"></td></tr></tbody></table></div><h3>Giáo viên xác nhận</h3><p><input type=\"checkbox\" aria-label=\"Đạt mốc\"> Đạt mốc    <input type=\"checkbox\" aria-label=\"Cần bổ sung   Ngày\"> Cần bổ sung   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Cần bổ sung   Ngày\"></span>   Người xác nhận <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người xác nhận\"></span></p><p>Nhận xét <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhận xét\"></span></p><p><span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ghi câu trả lời\"></span></p>"}, "F": {"title": "P12 · Nghiệm thu mốc 4 và tự chấm", "html": "<p>Ghi Đã xong, Đang làm hoặc Chưa làm. Chỉ rõ tệp, trang, ô, khung, nhánh hoặc thời điểm làm minh chứng.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tiêu chí của mốc</th><th scope=\"col\">Trạng thái</th><th scope=\"col\">Minh chứng hoặc phần còn thiếu</th></tr></thead><tbody><tr><th scope=\"row\">Mở hoặc đọc được bản cuối. Vấn đề, người dùng và chức năng AI rõ.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Mở hoặc đọc được bản cuối. Vấn đề, người dùng và chức năng AI rõ.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Mở hoặc đọc được bản cuối. Vấn đề, người dùng và chức năng AI rõ.\"></td></tr><tr><th scope=\"row\">Có ví dụ người dùng kiểm tra và xử lí gợi ý sai hoặc thiếu.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Có ví dụ người dùng kiểm tra và xử lí gợi ý sai hoặc thiếu.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Có ví dụ người dùng kiểm tra và xử lí gợi ý sai hoặc thiếu.\"></td></tr><tr><th scope=\"row\">Có ít nhất một thay đổi từ bản 1, kèm góp ý và lí do.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Có ít nhất một thay đổi từ bản 1, kèm góp ý và lí do.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Có ít nhất một thay đổi từ bản 1, kèm góp ý và lí do.\"></td></tr><tr><th scope=\"row\">Tìm lại được nguồn và đóng góp. Đã rà dữ liệu và phạm vi chia sẻ.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trạng thái · Tìm lại được nguồn và đóng góp. Đã rà dữ liệu và phạm vi chia sẻ.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Minh chứng hoặc phần còn thiếu · Tìm lại được nguồn và đóng góp. Đã rà dữ liệu và phạm vi chia sẻ.\"></td></tr></tbody></table></div><p>Việc còn thiếu <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc còn thiếu\"></span></p><p>Người phụ trách <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người phụ trách\"></span>   Hạn bổ sung <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Hạn bổ sung\"></span></p><h3>Đóng góp cá nhân</h3><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tên thành viên</th><th scope=\"col\">Phần việc và vị trí minh chứng</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 1\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 2\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 3\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên thành viên · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Phần việc và vị trí minh chứng · Dòng 4\"></td></tr></tbody></table></div><h3>Nhóm tự chấm theo rubric ở mục 7</h3><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Tiêu chí</th><th scope=\"col\">Điểm (0–2)</th><th scope=\"col\">Vị trí minh chứng</th></tr></thead><tbody><tr><th scope=\"row\">1. Vấn đề và tính khả thi</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Điểm (0–2) · 1. Vấn đề và tính khả thi\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · 1. Vấn đề và tính khả thi\"></td></tr><tr><th scope=\"row\">2. Chức năng và tính chính xác</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Điểm (0–2) · 2. Chức năng và tính chính xác\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · 2. Chức năng và tính chính xác\"></td></tr><tr><th scope=\"row\">3. Con người và an toàn</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Điểm (0–2) · 3. Con người và an toàn\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · 3. Con người và an toàn\"></td></tr><tr><th scope=\"row\">4. Sản phẩm, nguồn và quá trình</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Điểm (0–2) · 4. Sản phẩm, nguồn và quá trình\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · 4. Sản phẩm, nguồn và quá trình\"></td></tr><tr><th scope=\"row\">5. Hợp tác và chỉnh sửa</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Điểm (0–2) · 5. Hợp tác và chỉnh sửa\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · 5. Hợp tác và chỉnh sửa\"></td></tr></tbody></table></div><p>Tổng tự chấm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tổng tự chấm\"></span> /10     Điểm GV theo tiêu chí … / … / … / … / …     Tổng … /10</p><p>GV xác nhận   <input type=\"checkbox\" aria-label=\"Đạt mốc\"> Đạt mốc    <input type=\"checkbox\" aria-label=\"Cần bổ sung   Ngày\"> Cần bổ sung   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Cần bổ sung   Ngày\"></span>   Người xác nhận <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Người xác nhận\"></span></p><p>Nhận xét <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhận xét\"></span></p>"}, "G": {"title": "Nhật kí đóng góp và minh chứng chỉnh sửa", "html": "<p>Ghi một dòng cho mỗi việc đã làm. Có thể sao thêm trang nếu cần.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><h3>G1. Nhật kí đóng góp</h3><p>Ví dụ: Mốc 2, Mai, vẽ luồng bốn bước, xem trang 1 của bản thiết kế.</p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Ngày / mốc</th><th scope=\"col\">Tên bạn</th><th scope=\"col\">Việc đã làm và kết quả</th><th scope=\"col\">Vị trí minh chứng</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 1\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 2\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 3\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 4\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 5\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 5\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 5\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 5\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 6\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 6\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 6\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 6\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 7\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 7\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 7\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 7\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày / mốc · Dòng 8\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên bạn · Dòng 8\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Việc đã làm và kết quả · Dòng 8\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí minh chứng · Dòng 8\"></td></tr></tbody></table></div><h3>G2. Đối chiếu chỉnh sửa</h3><p>Ví dụ: Bản 1, khung 5 chỉ ghi “bỏ”. Theo góp ý của nhóm bạn, bản cuối khung 5 thêm thao tác đối chiếu tiêu đề với chủ đề để người xem hiểu căn cứ.</p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Vị trí và nội dung ở bản 1</th><th scope=\"col\">Góp ý và người góp ý</th><th scope=\"col\">Vị trí và thay đổi ở bản cuối</th><th scope=\"col\">Lí do sửa / người sửa</th></tr></thead><tbody><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí và nội dung ở bản 1 · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Góp ý và người góp ý · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí và thay đổi ở bản cuối · Dòng 1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Lí do sửa / người sửa · Dòng 1\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí và nội dung ở bản 1 · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Góp ý và người góp ý · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí và thay đổi ở bản cuối · Dòng 2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Lí do sửa / người sửa · Dòng 2\"></td></tr><tr><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí và nội dung ở bản 1 · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Góp ý và người góp ý · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí và thay đổi ở bản cuối · Dòng 3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Lí do sửa / người sửa · Dòng 3\"></td></tr></tbody></table></div>"}, "H": {"title": "Danh sách nguồn và phiếu rà dữ liệu cá nhân", "html": "<p>Cập nhật nguồn từ mốc 2. Hoàn thành phần rà soát trước khi nộp bản cuối.</p><p>Nhóm <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Nhóm\"></span>   Lớp <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Lớp\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p><p>Tên dự án <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên dự án\"></span></p><p>Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bản/tệp đang kiểm tra hoặc ngày ghi trên bản giấy\"></span></p><h3>H1. Danh sách nguồn đã dùng</h3><p>Ghi ít nhất hai nguồn đã đọc. Thêm nguồn cho ảnh hoặc tư liệu khác nếu dùng. Dùng cùng mã N1, N2… trong sản phẩm.</p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Mã</th><th scope=\"col\">Tên tài liệu, tác giả hoặc đơn vị</th><th scope=\"col\">Trang hoặc liên kết</th><th scope=\"col\">Chi tiết đã dùng và vị trí sử dụng</th></tr></thead><tbody><tr><th scope=\"row\">N1</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên tài liệu, tác giả hoặc đơn vị · N1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trang hoặc liên kết · N1\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Chi tiết đã dùng và vị trí sử dụng · N1\"></td></tr><tr><th scope=\"row\">N2</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên tài liệu, tác giả hoặc đơn vị · N2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trang hoặc liên kết · N2\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Chi tiết đã dùng và vị trí sử dụng · N2\"></td></tr><tr><th scope=\"row\">N3</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên tài liệu, tác giả hoặc đơn vị · N3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trang hoặc liên kết · N3\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Chi tiết đã dùng và vị trí sử dụng · N3\"></td></tr><tr><th scope=\"row\">N4</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Tên tài liệu, tác giả hoặc đơn vị · N4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Trang hoặc liên kết · N4\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Chi tiết đã dùng và vị trí sử dụng · N4\"></td></tr></tbody></table></div><h3>H2. Phiếu rà dữ liệu cá nhân</h3><p>Điền “Đã rà”, “Đã sửa” hoặc “Không áp dụng”. Ghi chỗ đã sửa hoặc lí do không áp dụng.</p><div class=\"worksheet-table\"><table class=\"appendix-grid\"><thead><tr><th scope=\"col\">Mục kiểm tra</th><th scope=\"col\">Kết quả</th><th scope=\"col\">Vị trí / việc đã xử lí</th></tr></thead><tbody><tr><th scope=\"row\">Đầu vào minh họa dùng dữ liệu mẫu hoặc dữ liệu cần thiết.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Kết quả · Đầu vào minh họa dùng dữ liệu mẫu hoặc dữ liệu cần thiết.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí / việc đã xử lí · Đầu vào minh họa dùng dữ liệu mẫu hoặc dữ liệu cần thiết.\"></td></tr><tr><th scope=\"row\">Đã rà và bỏ họ tên, ảnh mặt, giọng nói, số điện thoại, địa chỉ hoặc tài khoản không cần thiết.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Kết quả · Đã rà và bỏ họ tên, ảnh mặt, giọng nói, số điện thoại, địa chỉ hoặc tài khoản không cần thiết.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí / việc đã xử lí · Đã rà và bỏ họ tên, ảnh mặt, giọng nói, số điện thoại, địa chỉ hoặc tài khoản không cần thiết.\"></td></tr><tr><th scope=\"row\">Ảnh chụp hoặc video đã che thông báo, tên tài khoản và thông tin riêng tư xuất hiện ngoài ý muốn.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Kết quả · Ảnh chụp hoặc video đã che thông báo, tên tài khoản và thông tin riêng tư xuất hiện ngoài ý muốn.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí / việc đã xử lí · Ảnh chụp hoặc video đã che thông báo, tên tài khoản và thông tin riêng tư xuất hiện ngoài ý muốn.\"></td></tr><tr><th scope=\"row\">Tệp và liên kết mở được với đúng người nhận. Bản giấy được gửi đúng người phụ trách.</th><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Kết quả · Tệp và liên kết mở được với đúng người nhận. Bản giấy được gửi đúng người phụ trách.\"></td><td contenteditable=\"true\" role=\"textbox\" aria-label=\"Vị trí / việc đã xử lí · Tệp và liên kết mở được với đúng người nhận. Bản giấy được gửi đúng người phụ trách.\"></td></tr></tbody></table></div><p>Bạn rà soát <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Bạn rà soát\"></span>   Ngày <span class=\"form-blank\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Ngày\"></span></p>"}};
+
+const sources = [
+  ["N1", "Cộng các phân số khác mẫu · Khan Academy",
+    "https://vi.khanacademy.org/math/toan-lop-4-viet-nam/x2ffbd70d5a249b56%3Aphan-so-toan-lop-4/x2ffbd70d5a249b56%3Acac-phep-tinh-voi-phan-so-toan-lop-4/v/adding-small-fractions-with-unlike-denominators",
+    "Dùng chi tiết quy đồng mẫu số trong mô tả video mẫu V01."],
+  ["N2", "Danh mục kiểm tra bảo vệ quyền riêng tư trực tuyến dành cho cha mẹ · UNICEF Việt Nam",
+    "https://www.unicef.org/vietnam/vi/danh-muc-kiem-tra-bao-ve-quyen-rieng-tu-truc-tuyen-danh-cho-cha-me",
+    "Dùng ví dụ về thông tin cá nhân cần tránh nhập và tình huống tìm hiểu an toàn mạng."],
+];
+const sourcePanel = '<div class="sample-sources"><h3>Nguồn đã đọc</h3><ul>' + sources.map(
+  ([id,title,url,use]) => '<li><a target="_blank" rel="noopener" href="' + url + '">' + id + ' · ' + title +
+    '</a><span>' + use + '</span></li>'
+).join('') + '</ul></div>';
+
+const project = {
+  title: "Trợ lí gợi ý video ôn tập",
+  need: "Bạn An học lớp 6 có danh sách video nhiều chủ đề và mất thời gian chọn đúng bài để ôn.",
+  goal: "Nếu có video đúng chủ đề, An chọn được ít nhất một video và nêu được căn cứ từ tiêu đề hoặc mô tả.",
+  input: "Chủ đề An nhập + danh sách video mẫu có mã, tiêu đề và mô tả.",
+  process: "Phân loại chủ đề từ văn bản, sau đó xếp video phù hợp trong danh sách.",
+  output: "Tối đa ba gợi ý có tiêu đề và mô tả, hoặc báo khi danh sách thiếu video phù hợp.",
+  check: "An so chủ đề với tiêu đề và mô tả. Nếu đúng, giữ video. Nếu lệch, bỏ. Nếu thiếu, thử lại hoặc hỏi GV.",
+  safety: "Danh sách mẫu nhỏ và có thể thiếu chủ đề. Chỉ nhập chủ đề ôn tập. Tránh họ tên, địa chỉ, số điện thoại, ảnh và tài khoản [N2].",
+  test1: "An nhập “Cộng phân số”. Gợi ý V01 “Cộng hai phân số” có mô tả về quy đồng [N1]. An đọc và giữ V01.",
+  test2: "An nhập “An toàn mạng”. Danh sách không có video đúng chủ đề. An thấy video “Cài trò chơi mới” và loại vì không nói về an toàn mạng. An hỏi GV.",
+};
+const videoSticker = '<span class="sample-play" aria-hidden="true">▶</span>';
+const sampleFlow = [
+  ["Đầu vào",project.input,"pink"],["AI xử lí",project.process,"blue"],
+  ["Đầu ra",project.output,"yellow"],["Con người",project.check,"lime"],
+];
+const sampleCards = (items) => '<div class="sample-grid">' + items.map(([title,text,tone]) =>
+  '<div class="sample-card '+tone+'"><h3>'+title+'</h3><p>'+text+'</p></div>').join("") + '</div>';
+const sampleHeading = '<p class="sample-tag">Ý tưởng minh họa</p><h2>' + project.title + '</h2>';
+
+const samplePoster = '<div class="finished-poster">' + sampleHeading +
+  '<div class="poster-ribbon">' + videoSticker + '<div><h3>Giúp An chọn đúng video để ôn</h3><p>' +
+  project.need + '</p><p><strong>Dấu hiệu hoàn thành.</strong> ' + project.goal + '</p></div></div>' +
+  '<h3>Cách trợ lí hoạt động</h3>' + sampleCards(sampleFlow) +
+  '<h3>Hai lượt kiểm tra</h3>' + sampleCards([
+    ["Lượt 1 · Giữ V01",project.test1,"lime"],["Lượt 2 · Hỏi GV",project.test2,"pink"],
+  ]) + '<h3>Giới hạn và an toàn</h3><p>' + project.safety + '</p>' + sourcePanel + '</div>';
+
+const sampleMap = '<div class="finished-map">' + sampleHeading +
+  sampleCards([
+    ["Nhu cầu",project.need + ' ' + project.goal,"pink"],
+    ["Cách hoạt động", "Chủ đề + danh sách mẫu → AI phân loại và xếp hạng → tối đa ba gợi ý hoặc báo thiếu → An kiểm tra.","blue"],
+    ["Hai tình huống",project.test1 + ' ' + project.test2,"yellow"],
+    ["Kiểm tra và quyết định",project.check,"lime"],
+    ["Giới hạn và an toàn",project.safety,"sky"],
+    ["Nguồn","N1 · Khan Academy cho mô tả V01. N2 · UNICEF cho cách tránh chia sẻ dữ liệu cá nhân.","pink"],
+  ]).replace('<div class="sample-grid">', '<div class="sample-grid"><div class="map-hub">' + videoSticker +
+    '<strong>' + project.title + '</strong></div>') + sourcePanel + '</div>';
+
+const sampleStory = '<div class="finished-story">' + sampleHeading +
+  '<p>' + project.need + ' ' + project.goal + '</p><ol class="finished-scenes">' + [
+    ["◉","An cần chọn video","Trước tiết Toán, An muốn tìm một video ôn cách cộng phân số."],
+    ["⌕","Nhập chủ đề","An nhập “Cộng phân số”. Trợ lí nhận chủ đề và danh sách video mẫu."],
+    ["≋","Trợ lí xếp danh sách","Trợ lí nhận ra nhóm bài phân số và ưu tiên mô tả có phép cộng."],
+    ["✓","Giữ gợi ý V01","An đọc mô tả quy đồng [N1], thấy đúng bài cần ôn và giữ video."],
+    ["!","Lượt sau thiếu video","An tìm “An toàn mạng”. Hệ thống báo chưa có video phù hợp. An đọc và bỏ thẻ “Cài trò chơi mới” trong danh sách."],
+    ["?","An hỏi GV","An xin nguồn phù hợp và chỉ chia sẻ chủ đề cần học. An tránh nhập thông tin cá nhân [N2]."],
+  ].map(([symbol,title,text],i) => '<li><div class="finished-scene-art '+["sky","pink","blue","lime","coral","yellow"][i]+'"><span class="scene-count">'+(i+1)+'</span><span aria-hidden="true">'+symbol+'</span></div><h3>'+title+'</h3><p>'+text+'</p></li>').join("") +
+  '</ol><p><strong>Giới hạn.</strong> ' + project.safety + '</p>' + sourcePanel + '</div>';
+
+const sampleAppDescription = '<div class="app-about"><h3>Mô tả sản phẩm</h3><p>' + project.need + ' ' + project.goal + '</p>' +
+  sampleCards(sampleFlow) + '<h3>Hai lượt để đối chiếu</h3>' + sampleCards([
+    ["Lượt 1 · Cộng phân số",project.test1,"lime"],
+    ["Lượt 2 · An toàn mạng",project.test2,"pink"],
+  ]) + '<h3>Giới hạn và an toàn</h3><p>' + project.safety + '</p>' + sourcePanel + '</div>';
+
+const workButton = (letter,label) => '<button class="slide-action" type="button" data-worksheet="' + letter + '">' +
+  (label || "Mở phiếu đầy đủ") + '</button>';
+const sampleButton = (key,label) => '<button class="slide-action" type="button" data-sample="' + key + '">' + label + '</button>';
+const jumpButton = (page,label) => '<button class="slide-action secondary" type="button" data-go="' + page + '">' + label + '</button>';
+const resourceRow = (...buttons) => '<div class="resource-row">' + buttons.join("") + '</div>';
+
+const sampleLinks = [
+  [7, jumpButton(26,"Xem poster hoàn chỉnh")],
+  [8, jumpButton(28,"Xem storyboard hoàn chỉnh")],
+  [9, jumpButton(27,"Xem mind map hoàn chỉnh")],
+  [10, jumpButton(29,"Mở bản chạy thử")],
+  [18, ...["C","D","E","F"].map((letter,i) => workButton(letter,"P"+(i+9)))],
+  [19, workButton("G","Nhật kí và chỉnh sửa"), workButton("H","Nguồn và rà dữ liệu")],
+  [20, workButton("F","Mở P12 và bảng tự chấm")],
+  [22, workButton("A","Mở P8.2 đầy đủ")],
+  [23, workButton("B","Mở P8.3 đầy đủ")],
+  [24, workButton("C","Mở P9 của mốc 1"), jumpButton(30,"Đến phụ lục A–H")],
+];
+for (const [index,...buttons] of sampleLinks) slides[index].body += resourceRow(...buttons);
+
+parts.push(["Sản phẩm mẫu",0],["Phiếu phụ lục A–H",0]);
+slides.push(
+  slide(5, "Poster A4 · Trợ lí gợi ý video", '<div class="split"><div class="poster"><strong>Trợ lí gợi ý video ôn tập</strong>Ý tưởng minh họa<span class="pink">An cần chọn video đúng bài</span><span class="blue">Chủ đề → AI → Gợi ý → An kiểm tra</span><span class="lime">Cộng phân số · Giữ V01</span><span class="coral">An toàn mạng · Hỏi GV</span><span class="yellow">Giới hạn, an toàn · N1/N2</span></div><div class="grid">' +
+    card("Lượt 1 · Cộng phân số", "An giữ V01 sau khi đọc mô tả quy đồng.", "lime") +
+    card("Lượt 2 · An toàn mạng", "Danh sách thiếu video phù hợp. An bỏ video trò chơi và hỏi GV.", "pink") +
+    resourceRow(sampleButton("poster","Mở poster A4 hoàn chỉnh")) + '</div></div>',0,
+    "Mở poster đầy đủ để cho học sinh xem cách đặt cả hai tình huống, bốn bước, mục an toàn và mã nguồn trong một trang. Có thể in riêng bố cục A4."),
+  slide(5, "Mind map · Trợ lí gợi ý video", '<div class="mind"><div class="card mind-center yellow">Trợ lí gợi ý video</div>' + [
+    ["Nhu cầu","An, lớp 6, khó chọn đúng video","pink","left",1],["Hoạt động","Chủ đề → Xếp hạng → Gợi ý → Kiểm tra","blue","left",2],
+    ["Hai lượt","Cộng phân số · Giữ V01<br>An toàn mạng · Hỏi GV","sky","left",3],
+    ["Kiểm tra","So chủ đề với tiêu đề và mô tả","lime","right",1],["Giới hạn","Danh sách nhỏ. Chỉ nhập chủ đề.","yellow","right",2],
+    ["Nguồn","N1 · Khan Academy<br>N2 · UNICEF","pink","right",3],
+  ].map(([title,text,tone,side,row]) => '<div class="card '+tone+' mind-'+side+' mind-'+row+'"><h3>'+title+'</h3><p>'+text+'</p></div>').join("") +
+    '</div>' + resourceRow(sampleButton("map","Mở mind map hoàn chỉnh")),0,
+    "Cho học sinh lần theo nhánh Hoạt động trước, sau đó tìm nhánh Hai lượt và Kiểm tra. Bản đầy đủ có sáu nhánh, mô tả cụ thể và nguồn ở cuối."),
+  slide(5, "Storyboard · Một buổi ôn bài của An", grid("three",[
+    ["◉","An cần tìm nhanh video","sky"],["⌕","Nhập “Cộng phân số”","pink"],["≋","Trợ lí xếp danh sách","blue"],
+    ["✓","Đọc mô tả và giữ V01","lime"],["!","“An toàn mạng” thiếu video","coral"],["?","Bỏ video lệch và hỏi GV","yellow"],
+  ].map(([icon,text,tone],index) => '<div class="card '+tone+'"><span class="scene-mark">'+(index+1)+'</span><span class="scene-icon" aria-hidden="true">'+icon+'</span><p>'+text+'</p></div>').join(""),"scenes") +
+    resourceRow(sampleButton("story","Mở storyboard 6 khung hoàn chỉnh")),0,
+    "Bản đầy đủ có cảnh, lời dẫn, căn cứ của lượt giữ, cách xử lí lượt thiếu và nguồn. Cho học sinh đọc từng khung theo thứ tự."),
+  slide(5, "Bản chạy thử · Trợ lí gợi ý video", grid("two",
+    card("Thử 1 · Cộng phân số","Nhập chủ đề, mở thẻ V01 rồi ghi căn cứ giữ video.","lime","1") +
+    card("Thử 2 · An toàn mạng","Quan sát trạng thái thiếu video và chọn hỏi GV.","pink","2")) +
+    '<p class="callout">Chạy trên dữ liệu mẫu, ngay trong tệp HTML.</p>' +
+    resourceRow(sampleButton("app","Chạy trợ lí và lưu minh chứng")),0,
+    "Cho lớp thử cả hai đầu vào, rồi xem nhật kí kết quả. Bộ phân loại văn bản Naïve Bayes học từ dữ liệu mẫu nhỏ trong tệp. Bước xếp hạng dùng từ khóa trong tiêu đề và mô tả. Mức hỗ trợ chỉ dùng để từ chối gợi ý thiếu căn cứ, không phải độ chính xác đã đánh giá."),
+);
+
+const appendixSummaries = [
+  ["A","Phác thảo ý tưởng","Vấn đề, người dùng, mục tiêu","Luồng bốn bước","Xử lí sai hoặc thiếu, dữ liệu không thu thập"],
+  ["B","Hiểu ý tưởng và bàn giao","Phần A · Ba câu trả lời cá nhân","Phần B · Hình thức, thiết bị và đầu ra mốc 1","Hạn, kênh nộp và việc đầu tiên của từng bạn"],
+  ["C","Nghiệm thu mốc 1","Vấn đề và minh chứng nhu cầu","Mục tiêu, chức năng AI và người kiểm tra","Phân công, thời hạn và phương án giấy"],
+  ["D","Nghiệm thu mốc 2","Ít nhất hai nguồn đã đọc","Sơ đồ bốn bước và phác thảo","Cách xử lí khi gợi ý sai hoặc thiếu"],
+  ["E","Nghiệm thu mốc 3","Bản 1 có thể mở hoặc đọc","Ví dụ, giới hạn và người kiểm tra","Góp ý cụ thể, nguồn và đóng góp cá nhân"],
+  ["F","Nghiệm thu mốc 4","Bản cuối và minh chứng chỉnh sửa","Nguồn, đóng góp, dữ liệu và quyền xem","Tự chấm năm tiêu chí và dẫn minh chứng"],
+  ["G","Nhật kí và chỉnh sửa","G1 · Việc của từng bạn, ngày và minh chứng","G2 · Góp ý và vị trí trước/sau khi sửa","Nêu lí do sửa và người thực hiện"],
+  ["H","Nguồn và rà dữ liệu","H1 · Danh sách nguồn đã dùng","Mã nguồn gắn với chi tiết đã sử dụng","H2 · Rà dữ liệu cá nhân và quyền truy cập"],
+];
+for (const [letter,title,...items] of appendixSummaries) {
+  slides.push(slide(6,"Phụ lục " + letter + " · " + title,
+    '<p><span class="tag">' + worksheets[letter].title + '</span></p>' +
+    grid("three",items.map((item,index) => card(item,"",["pink","blue","lime"][index],String(index+1))).join(""),"compact") +
+    resourceRow(workButton(letter,"Mở, điền hoặc in phiếu " + letter)),0,
+    "Mở phiếu đầy đủ từ tài liệu hướng dẫn. Học sinh có thể điền ô trống hoặc in riêng phiếu. Nội dung đã điền chỉ tồn tại trong phiên đang mở, nên hãy in hoặc lưu PDF trước khi đóng tệp."));
+}
+
+const videos = [
+  {id:"V01", group:"Phân số", title:"Cộng hai phân số", description:"Quy đồng mẫu số trước khi cộng hai phân số khác mẫu [N1]."},
+  {id:"V02", group:"Phân số", title:"So sánh phân số", description:"Đưa hai phân số về cùng mẫu để tìm phân số lớn hơn."},
+  {id:"V03", group:"Phân số", title:"Rút gọn phân số", description:"Chia cả tử số và mẫu số cho cùng một ước chung."},
+  {id:"V04", group:"Giải trí", title:"Cài trò chơi mới", description:"Mở cửa hàng ứng dụng và cài trò chơi trên máy mẫu."},
+  {id:"V05", group:"Ngữ văn", title:"Tìm chủ ngữ trong câu", description:"Xác định chủ ngữ và vị ngữ trong câu đơn."},
+  {id:"V06", group:"Khoa học", title:"Vòng tuần hoàn của nước", description:"Quan sát sự bốc hơi, ngưng tụ và mưa."},
+  {id:"V07", group:"Ngữ văn", title:"Từ đồng nghĩa", description:"Chọn từ có nghĩa giống nhau trong ngữ cảnh."},
+];
+const training = {
+  "Phân số": ["phân số","cộng phân số","quy đồng mẫu số","cộng hai phân số khác mẫu","rút gọn phân số","so sánh tử số mẫu số"],
+  "Giải trí": ["cài trò chơi mới","tải game trên máy tính","chơi game giải trí","cài đặt trò chơi ứng dụng"],
+  "Ngữ văn": ["tìm chủ ngữ vị ngữ","câu đơn chủ ngữ","từ đồng nghĩa","ôn tiếng việt ngữ văn"],
+  "Khoa học": ["vòng tuần hoàn của nước","bốc hơi ngưng tụ","khoa học tự nhiên","hơi nước và mưa"],
+};
+const stopWords = new Set(["ve","cho","mot","cac","va","cua","em","minh","can","muon","on","xem","tim","video","hoc","bai","hay","giup","cung","trong","voi","la","tren"]);
+function words(text) {
+  return text.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")
+    .split(/[^a-z0-9]+/).filter((word) => word.length > 1 && !stopWords.has(word));
+}
+function features(text) {
+  const tokens = words(text);
+  return tokens.concat(tokens.slice(1).map((token,index) => tokens[index] + "_" + token));
+}
+function train(sources) {
+  const vocabulary = new Set();
+  const categories = Object.entries(sources).map(([label, examples]) => {
+    const counts = new Map();
+    const all = examples.flatMap(features);
+    for (const word of all) {
+      vocabulary.add(word);
+      counts.set(word,(counts.get(word) || 0) + 1);
+    }
+    return {label, counts, total:all.length};
+  });
+  return {vocabulary,categories};
+}
+const model = train(training);
+function recommend(topic) {
+  const tokens = [...new Set(features(topic))].filter((token) => model.vocabulary.has(token));
+  if (!tokens.length) return [];
+  const scores = model.categories.map(({label,counts,total}) => ({
+    label,
+    log: tokens.reduce((sum,token) => sum +
+      Math.log(((counts.get(token) || 0) + 1) / (total + model.vocabulary.size)),0),
+  })).sort((a,b) => b.log - a.log);
+  const best = scores[0];
+  const support = 1 / scores.reduce((sum,category) => sum + Math.exp(category.log - best.log),0);
+  if (support < 0.55) return [];
+  const query = new Set(words(topic));
+  const overlap = (value) => [...new Set(words(value))].filter((word) => query.has(word)).length;
+  return videos.filter((item) => item.group === best.label)
+    .map((item) => ({item,score:3 * overlap(item.title) + overlap(item.description)}))
+    .sort((a,b) => b.score - a.score).slice(0,3).map(({item}) => item);
+}
+
+const appUI = '<div class="demo-screen"><p class="sample-tag">Bản chạy thử · Chạy offline</p>' +
+  '<h2 id="demo-heading">Trợ lí gợi ý video ôn tập</h2>' +
+  '<p>Nhập một chủ đề. Cả tiêu đề và mô tả đều thuộc danh sách video mẫu.</p>' +
+  '<form id="demo-form"><label for="topic">Chủ đề cần ôn</label><div class="demo-edit">' +
+  '<input id="topic" name="topic" maxlength="90" placeholder="Ví dụ: Cộng phân số" required>' +
+  '<button type="submit">Tìm video mẫu</button></div><p id="topic-hint">Chỉ nhập chủ đề ôn tập.</p></form>' +
+  '<div class="document-actions presets"><button type="button" data-preset="Cộng phân số">Thử “Cộng phân số”</button>' +
+  '<button type="button" data-preset="An toàn mạng">Thử “An toàn mạng”</button></div>' +
+  '<div id="demo-result" aria-live="polite"></div>' +
+  '<details class="catalog"><summary>Xem danh sách ' + videos.length + ' video mẫu</summary><ul>' +
+  videos.map(({id,title,description}) => '<li><strong>' + id + ' · ' + title + '</strong> · ' + description + '</li>').join('') +
+  '</ul></details><details><summary>Cách bộ gợi ý hoạt động</summary><p>Bộ phân loại Naïve Bayes được huấn luyện trong trình duyệt trên các câu chủ đề gắn nhãn có sẵn trong tệp. Sau khi phân loại, chương trình xếp video theo từ chung trong tiêu đề và mô tả. Khi không đủ căn cứ, chương trình báo thiếu video. Đây là mô hình nhỏ cho lớp học. Video mẫu chỉ có dữ liệu mô tả.</p></details></div>' +
+  '<div class="demo-evidence"><h3>Nhật kí lượt thử</h3><p>Chọn cách xử lí sau mỗi lượt để có đủ minh chứng.</p>' +
+  '<div id="demo-log"></div><button id="save-evidence" type="button" disabled>Tải nhật kí .txt</button></div>' +
+  sampleAppDescription;
+
+function attachDemo(root) {
+  const log = [];
+  let active;
+  const find = (selector) => root.querySelector(selector);
+  const form = find("#demo-form");
+  const topicInput = find("#topic");
+  const result = find("#demo-result");
+  const logPanel = find("#demo-log");
+  const save = find("#save-evidence");
+  const makeElement = (name,text,className) => {
+    const line = document.createElement(name);
+    if (text) line.textContent = text;
+    if (className) line.className = className;
+    return line;
+  };
+
+  function renderLog() {
+    if (!log.length) {
+      logPanel.textContent = "Chưa có lượt thử.";
+      return;
+    }
+    const rows = document.createElement("ol");
+    for (const run of log) {
+      rows.append(makeElement("li",run.topic + " → " + run.output + " → " + run.decision));
+    }
+    logPanel.replaceChildren(rows);
+    save.disabled = false;
+  }
+
+  function updateDecision(text) {
+    active.decision = text;
+    find("#demo-decision").textContent = "Quyết định đã ghi · " + text;
+    renderLog();
+  }
+
+  function run(topic) {
+    const choices = recommend(topic);
+    const output = choices.length ? choices.map((item) => item.id + " " + item.title).join("; ")
+      : "Chưa có video phù hợp trong danh sách mẫu";
+    active = {topic,output,decision:"Chưa ghi quyết định"};
+    log.push(active);
+    const status = makeElement("h3",choices.length ? choices.length + " gợi ý cho “" + topic + "”" : output);
+    const block = makeElement("div","","demo-results-grid");
+    if (choices.length) {
+      for (const item of choices) {
+        const tile = makeElement("article","","result-tile");
+        tile.append(makeElement("strong",item.id + " · " + item.title), makeElement("p",item.description));
+        const keep = makeElement("button","Giữ " + item.id);
+        keep.type = "button";
+        keep.addEventListener("click",() => updateDecision("Giữ " + item.id + " sau khi đối chiếu tiêu đề và mô tả: " + item.description));
+        tile.append(keep);
+        block.append(tile);
+      }
+      const reject = makeElement("button","Bỏ các gợi ý");
+      reject.type = "button";
+      reject.addEventListener("click",() => updateDecision("Bỏ các gợi ý sau khi đọc tiêu đề và mô tả. Tìm nguồn khác hoặc hỏi GV."));
+      block.append(reject);
+    } else {
+      const hint = words(topic).join(" ") === "an toan mang"
+        ? "“Cài trò chơi mới” nói về cài ứng dụng. Loại thẻ này khi cần học an toàn mạng."
+        : "Danh sách mẫu có ít chủ đề. Hãy thử cách diễn đạt khác hoặc nhờ giáo viên chọn nguồn phù hợp.";
+      block.append(makeElement("p",hint));
+      for (const [label,description] of [
+        ["Hỏi GV","Hỏi GV vì danh sách mẫu chưa có video phù hợp."],
+        ["Đổi chủ đề","Thử diễn đạt lại chủ đề và kiểm tra thêm một lượt."],
+      ]) {
+        const action = makeElement("button",label);
+        action.type = "button";
+        action.addEventListener("click",() => updateDecision(description));
+        block.append(action);
+      }
+    }
+    const decision = makeElement("p","Quyết định · Chưa ghi");
+    decision.id = "demo-decision";
+    result.replaceChildren(status,block,decision);
+    renderLog();
+  }
+
+  form.addEventListener("submit",(event) => {
+    event.preventDefault();
+    const topic = topicInput.value.trim();
+    if (!topic) {
+      topicInput.setCustomValidity("Nhập một chủ đề cần ôn.");
+      topicInput.reportValidity();
+      return;
+    }
+    run(topic);
+  });
+  topicInput.addEventListener("input",() => topicInput.setCustomValidity(""));
+  for (const button of root.querySelectorAll("[data-preset]")) {
+    button.addEventListener("click",() => {
+      topicInput.value = button.dataset.preset;
+      topicInput.setCustomValidity("");
+      form.requestSubmit();
+    });
+  }
+  save.addEventListener("click",() => {
+    const lines = ["NHẬT KÍ LƯỢT THỬ — TRỢ LÍ GỢI Ý VIDEO ÔN TẬP","Dữ liệu video mẫu · Naïve Bayes và xếp hạng từ khóa",""];
+    for (const [i,entry] of log.entries()) {
+      lines.push("Lượt " + (i + 1),"Đầu vào: " + entry.topic,"Đầu ra: " + entry.output,"Quyết định: " + entry.decision,"");
+    }
+    const url = URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+    const anchor = makeElement("a");
+    anchor.download = "Nhat-ki-luot-thu.txt";
+    anchor.href = url;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  });
+  renderLog();
+}
+
+const resourceDialog = document.getElementById("resource-dialog");
+const resourceContent = document.getElementById("resource-content");
+const resourceTitle = document.getElementById("resource-title");
+const resourceTools = document.getElementById("resource-tools");
+const resourceViews = new Map();
+const specimens = {
+  poster: ["Poster A4 · Bản hoàn chỉnh",samplePoster],
+  map: ["Mind map · Bản hoàn chỉnh",sampleMap],
+  story: ["Storyboard · Bản hoàn chỉnh",sampleStory],
+  app: ["Bản chạy thử · Trợ lí gợi ý video",appUI],
+};
+
+function resourcePane(id, html, className) {
+  if (!resourceViews.has(id)) {
+    const pane = document.createElement("article");
+    pane.className = "resource-pane " + className;
+    pane.innerHTML = html;
+    resourceViews.set(id,pane);
+    if (id === "app") attachDemo(pane);
+  }
+  return resourceViews.get(id);
+}
+function openResource(title,pane,printable) {
+  resourceTitle.textContent = title;
+  resourceContent.replaceChildren(pane);
+  resourceTools.hidden = !printable;
+  resourceDialog.classList.toggle("application-dialog",!printable);
+  if (!resourceDialog.open) resourceDialog.showModal();
+  resourceDialog.scrollTop = 0;
+}
+function showWorksheet(letter) {
+  const item = worksheets[letter];
+  if (!item) return;
+  const title = "Phụ lục " + letter + " · " + item.title;
+  const pane = resourcePane("form-" + letter,
+    '<h2 class="print-heading">Phụ lục ' + letter + '</h2><h3 class="worksheet-title">' + item.title + '</h3>' +
+    '<p class="editing-hint">Bấm vào dòng hoặc ô trống để điền. In hoặc lưu PDF trước khi đóng tệp.</p>' + item.html,"worksheet");
+  openResource(title,pane,true);
+}
+function showSpecimen(id) {
+  const specimen = specimens[id];
+  if (!specimen) return;
+  const [title,html] = specimen;
+  openResource(title,resourcePane(id,html,"specimen " + id),id !== "app");
+}
+
+document.addEventListener("click",(event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.worksheet) showWorksheet(button.dataset.worksheet);
+  if (button.dataset.sample) showSpecimen(button.dataset.sample);
+  if (button.dataset.go) showSlide(Number(button.dataset.go) - 1);
+});
+document.getElementById("resources-open").addEventListener("click",() => {
+  const pane = resourcePane("overview",'<h3>Sản phẩm mẫu</h3><div class="resource-menu">' +
+    Object.keys(specimens).map((key,i) => jumpButton(26+i,specimens[key][0])).join("") +
+    '</div><h3>Phiếu phụ lục A–H</h3><div class="resource-menu">' + Object.entries(worksheets).map(
+      ([letter,form]) => workButton(letter,letter + " · " + form.title)).join("") + '</div>',"overview");
+  openResource("Mẫu & phiếu",pane,false);
+});
+resourceContent.addEventListener("click",(event) => {
+  if (event.target.closest("[data-go]")) resourceDialog.close();
+});
+resourceDialog.addEventListener("beforeinput",(event) => {
+  if (event.inputType !== "insertFromPaste" || !event.target.closest("[contenteditable]")) return;
+  const plain = event.dataTransfer?.getData("text/plain");
+  if (plain === undefined) return;
+  event.preventDefault();
+  document.execCommand("insertText",false,plain);
+});
+document.getElementById("resource-print").addEventListener("click",() => {
+  document.body.classList.add("print-resource");
+  try {
+    window.print();
+  } finally {
+    document.body.classList.remove("print-resource");
+  }
+});
+</script>
+<script>"use strict";
+const byId = (id) => document.getElementById(id);
+const deck = byId("deck");
+const indexDialog = byId("index-dialog");
+const notesDialog = byId("notes-dialog");
+const indexList = byId("index-list");
+const timerControls = byId("timer-controls");
+const timerToggle = byId("timer-toggle");
+const fullscreenButton = byId("fullscreen");
+let current = -1;
+let timerHandle = null;
+let deadline = null;
+let timeLeft = 0;
+
+function timeLabel(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+function durationText(seconds) {
+  if (seconds < 60) return seconds + " giây";
+  const minutes = Math.floor(seconds / 60) + " phút";
+  return seconds % 60 ? minutes + " " + seconds % 60 + " giây" : minutes;
+}
+
+slides.forEach((item, index) => {
+  const section = document.createElement("section");
+  section.className = ["slide", item.kind, item.timer && "timed"].filter(Boolean).join(" ");
+  section.setAttribute("aria-labelledby", "title-" + (index + 1));
+  section.hidden = true;
+  const pageTitle = '<h1 id="title-' + (index + 1) + '">' + item.title + '</h1>';
+  const meta = '<p class="meta">' + (item.kind === "cover" ? "Con người kết hợp với AI" : parts[item.part][0]) + '</p>';
+  const timer = item.timer ? '<span class="timer-badge" aria-label="Thời gian hoạt động">' + timeLabel(item.duration) + '</span>' : '';
+  section.innerHTML = item.kind
+    ? '<div class="slide-content"><div class="split"><div>' + meta + pageTitle + item.body + '</div>' + item.art + '</div></div>'
+    : meta + pageTitle + timer + '<div class="slide-content">' + item.body + '</div>';
+  section.insertAdjacentHTML("beforeend", '<span class="slide-foot" aria-hidden="true">' + String(index + 1).padStart(2,"0") + '</span>');
+  deck.append(section);
+
+  if (index === 0 || slides[index - 1].part !== item.part) {
+    const heading = document.createElement("h3");
+    heading.textContent = parts[item.part][0] + " · " + (parts[item.part][1] ? parts[item.part][1] + " phút" : "Mở khi cần");
+    indexList.append(heading);
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.page = String(index);
+  button.textContent = String(index + 1).padStart(2, "0") + "  " + item.title;
+  button.addEventListener("click", () => {
+    showSlide(index);
+    indexDialog.close();
+  });
+  indexList.append(button);
+
+  const revealButton = section.querySelector(".reveal");
+  if (revealButton) {
+    const initialLabel = revealButton.textContent;
+    const answer = section.querySelector(".answer");
+    answer.id = "answer-" + (index + 1);
+    revealButton.setAttribute("aria-controls", answer.id);
+    revealButton.addEventListener("click", () => {
+      answer.hidden = !answer.hidden;
+      revealButton.setAttribute("aria-expanded", String(!answer.hidden));
+      revealButton.textContent = answer.hidden ? initialLabel : "Ẩn đáp án";
+      section.querySelector("[data-correct]")?.classList.toggle("correct", !answer.hidden);
+    });
+  }
+});
+
+function describeSlide() {
+  const item = slides[current];
+  const container = byId("notes-content");
+  const heading = document.createElement("h3");
+  heading.textContent = (current + 1) + ". " + item.title;
+  const duration = document.createElement("p");
+  const emphasis = document.createElement("strong");
+  emphasis.textContent = item.duration ? durationText(item.duration) : "Tài liệu mở khi cần";
+  duration.append(emphasis);
+  const notes = document.createElement("p");
+  notes.textContent = item.notes;
+  container.replaceChildren(heading, duration, notes);
+}
+
+function stopTimer() {
+  if (timerHandle !== null) clearInterval(timerHandle);
+  timerHandle = null;
+  deadline = null;
+}
+function drawTimer() {
+  const badge = deck.children[current].querySelector(".timer-badge");
+  if (!badge) return;
+  badge.textContent = timeLabel(timeLeft);
+  badge.classList.toggle("finished", timeLeft === 0);
+  timerToggle.textContent = timerHandle !== null ? "Tạm dừng" : timeLeft === 0 ? "Chạy lại" :
+    timeLeft < slides[current].duration ? "Tiếp tục" : "Bắt đầu";
+}
+function resetTimer() {
+  stopTimer();
+  timeLeft = slides[current].duration;
+  drawTimer();
+}
+function tick() {
+  timeLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  if (!timeLeft) {
+    stopTimer();
+    byId("announcement").textContent = "Đã hết thời gian hoạt động.";
+  }
+  drawTimer();
+}
+timerToggle.addEventListener("click", () => {
+  if (timerHandle !== null) {
+    tick();
+    stopTimer();
+    drawTimer();
+    return;
+  }
+  if (!timeLeft) timeLeft = slides[current].duration;
+  byId("announcement").textContent = "";
+  deadline = Date.now() + timeLeft * 1000;
+  timerHandle = setInterval(tick, 200);
+  drawTimer();
+});
+byId("timer-reset").addEventListener("click", resetTimer);
+
+function showSlide(index, updateHash = true) {
+  const target = Math.min(slides.length - 1, Math.max(0, index));
+  if (target === current) return;
+  if (current >= 0) deck.children[current].hidden = true;
+  current = target;
+  const item = slides[current];
+  deck.children[current].hidden = false;
+  byId("part-label").textContent = parts[item.part][0];
+  byId("position").max = slides.length;
+  byId("position").value = current + 1;
+  byId("counter").textContent = (current + 1) + " / " + slides.length;
+  byId("previous").disabled = current === 0;
+  byId("next").disabled = current === slides.length - 1;
+  indexList.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
+  indexList.querySelector('[data-page="' + current + '"]').setAttribute("aria-current", "true");
+  timerControls.hidden = !item.timer;
+  byId("announcement").textContent = "";
+  resetTimer();
+  describeSlide();
+  if (updateHash) history.replaceState(null, "", "#slide-" + (current + 1));
+}
+function hashIndex() {
+  const matched = location.hash.match(/^#slide-(\d+)$/);
+  return matched ? Number(matched[1]) - 1 : 0;
+}
+window.addEventListener("hashchange", () => showSlide(hashIndex(), false));
+byId("previous").addEventListener("click", () => showSlide(current - 1));
+byId("next").addEventListener("click", () => showSlide(current + 1));
+byId("index-open").addEventListener("click", () => indexDialog.showModal());
+byId("notes-open").addEventListener("click", () => notesDialog.showModal());
+
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    byId("announcement").textContent = "Hãy dùng chế độ toàn màn hình của trình duyệt.";
+  }
+}
+if (!document.fullscreenEnabled) fullscreenButton.hidden = true;
+fullscreenButton.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", () => {
+  fullscreenButton.textContent = document.fullscreenElement ? "Thoát toàn màn hình" : "Toàn màn hình";
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || indexDialog.open || notesDialog.open || resourceDialog.open) return;
+  if (event.key === " " && event.target.closest?.("button, a, input")) return;
+  const key = event.key.toLowerCase();
+  if (["arrowright","pagedown"," "].includes(key)) showSlide(current + 1);
+  else if (["arrowleft","pageup"].includes(key)) showSlide(current - 1);
+  else if (key === "home") showSlide(0);
+  else if (key === "end") showSlide(slides.length - 1);
+  else if (key === "m") indexDialog.showModal();
+  else if (key === "n") notesDialog.showModal();
+  else if (key === "f" && document.fullscreenEnabled) toggleFullscreen();
+  else return;
+  event.preventDefault();
+});
+showSlide(hashIndex(), false);
+</script>
+</body>
+</html>
