@@ -1,0 +1,2064 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trang điền và nộp 8 phiếu Dự án AI lớp 6 (Phụ lục A–H) theo Lớp và Nhóm.">
+  <title>Điền &amp; Nộp phiếu · Dự án AI lớp 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .req {
+      color: var(--coral);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .sheet-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 14px;
+    }
+
+    .sheet-card {
+      position: relative;
+      border-radius: var(--r-m);
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      padding: 14px 28px 14px 16px;
+      text-align: left;
+      min-height: 74px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .sheet-card:hover {
+      background: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    .sheet-card[aria-pressed="true"] {
+      background: var(--yellow);
+    }
+
+    .sheet-letter {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .sheet-card[aria-pressed="true"] .sheet-letter {
+      background: var(--coral);
+      color: var(--ink);
+    }
+
+    .sheet-meta {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .sheet-meta strong {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .sheet-meta span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .draft-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Khung phiếu phẳng không viền đen */
+    .worksheet-shell {
+      background: var(--paper);
+      border: 0;
+      border-radius: var(--r-frame);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .worksheet-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .worksheet-heading h2 {
+      font-size: clamp(20px, 2.5vw, 26px);
+      margin-top: 8px;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      padding: 6px 15px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+
+    .save-status.saved {
+      background: var(--green);
+      color: var(--ink);
+    }
+
+    .worksheet-body {
+      line-height: 1.55;
+    }
+
+    .worksheet-body h3 {
+      margin: 18px 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .worksheet-body p {
+      margin: 8px 0;
+    }
+
+    .form-blank {
+      display: inline-block;
+      vertical-align: baseline;
+      min-height: 1.5em;
+      min-width: 7.5em;
+      max-width: 100%;
+      border-bottom: 1.5px dashed var(--line-input);
+      overflow-wrap: anywhere;
+      padding: 2px 8px;
+      background: var(--tint-blue);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .worksheet-body input[type="checkbox"] {
+      accent-color: var(--ink);
+      width: 17px;
+      height: 17px;
+      vertical-align: -3px;
+      cursor: pointer;
+    }
+
+    .worksheet-table {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    .appendix-grid {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14.5px;
+    }
+
+    .appendix-grid th,
+    .appendix-grid td {
+      border: 1px solid var(--line-input);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .appendix-grid thead th {
+      background: var(--sky);
+      font-weight: 700;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .appendix-grid tbody th {
+      background: var(--cream);
+      font-weight: 600;
+      width: 34%;
+    }
+
+    .appendix-grid [contenteditable] {
+      background: var(--tint-blue);
+      min-width: 90px;
+      min-height: 2.2em;
+      overflow-wrap: anywhere;
+    }
+
+    .action-bar {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .history-item {
+      background: var(--cream);
+      border: 0;
+      border-radius: var(--r-m);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    /* ===== PHIẾU P8.1: DANH SÁCH NHÓM (5–6 HỌC SINH, KHÓA SAU KHI CHỐT) ===== */
+    .p81-wrap {
+      display: grid;
+      gap: 20px;
+    }
+
+    .p81-class-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--r-m);
+      background: var(--cream);
+    }
+
+    .p81-group-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(172px, 100%), 1fr));
+      gap: 10px;
+    }
+
+    .p81-grp-btn {
+      border: 0;
+      border-radius: var(--r-m);
+      background: var(--cream);
+      color: var(--ink);
+      font: inherit;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 5px;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .p81-grp-btn:hover {
+      background: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    .p81-grp-btn.is-active {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .p81-grp-btn.is-active .p81-grp-sub {
+      color: var(--yellow);
+    }
+
+    .p81-grp-btn strong {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .p81-grp-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .p81-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p81-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .p81-selected-box {
+      background: var(--cream);
+      border-radius: var(--r-m);
+      padding: 18px 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .p81-selected-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .p81-sel-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--paper);
+      border-radius: var(--r-s);
+      padding: 10px 14px;
+    }
+
+    .p81-sel-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .p81-sel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .p81-roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+      gap: 10px;
+    }
+
+    .p81-student {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: var(--r-m);
+      background: var(--cream);
+      cursor: pointer;
+      transition: background .14s ease, transform .14s ease;
+      user-select: none;
+    }
+
+    .p81-student:hover:not(.is-taken):not(.is-disabled) {
+      background: var(--yellow);
+      transform: translateY(-1px);
+    }
+
+    .p81-student.is-picked {
+      background: var(--green);
+    }
+
+    .p81-student.is-taken {
+      background: var(--surface-subtle);
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .p81-student.is-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .p81-student input[type="checkbox"] {
+      margin-top: 3px;
+      flex: none;
+    }
+
+    .p81-st-body {
+      display: grid;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .p81-st-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.3;
+    }
+
+    .p81-st-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .p81-student.is-picked .p81-st-meta {
+      color: var(--ink);
+    }
+
+    .p81-badge-mini {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--pink);
+      color: var(--ink);
+    }
+
+    .p81-badge-mini.taken {
+      background: var(--sky);
+    }
+
+    .p81-locked-card {
+      background: var(--cream);
+      border-radius: var(--r-m);
+      padding: 20px 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .p81-req-box {
+      background: var(--cream);
+      border-radius: var(--r-m);
+      padding: 20px 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .p81-confirm-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .p81-confirm-list li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--r-s);
+      background: var(--cream);
+      font-size: 14.5px;
+    }
+
+    #p81-confirm-dialog {
+      width: min(94vw, 560px);
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      .print-only {
+        display: block !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .p81-grp-btn:hover,
+      .p81-student:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .worksheet-shell {
+        padding: 22px 16px;
+      }
+
+      .appendix-grid tbody th {
+        width: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sheet-card:hover {
+        transform: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .nav,
+      .no-print,
+      .site-foot {
+        display: none !important;
+      }
+
+      .wrap {
+        padding: 0;
+        width: 100%;
+        max-width: none;
+      }
+
+      .worksheet-shell {
+        border: 0;
+        padding: 0;
+        border-radius: 0;
+        background: #fff;
+      }
+
+      .form-blank,
+      .appendix-grid [contenteditable] {
+        background: #fff !important;
+      }
+
+      .appendix-grid tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav no-print">
+    <a class="logo" href="index.html">
+      <span id="nav-mascot" aria-hidden="true"></span>
+      <span>Dự án AI lớp 6</span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a class="link" href="index.html">Trang chủ</a>
+      <a class="link" href="yeu-cau.html">Yêu cầu &amp; Lộ trình</a>
+      <a class="link" href="san-pham-mau.html">Sản phẩm mẫu</a>
+      <a class="link" href="danh-sach-phieu.html" aria-current="page">Chọn phiếu (A–H)</a>
+      <a class="btn sm line" href="slides.html">Slide</a>
+      <a class="btn sm" href="quan-ly.html">Quản lý GV</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="mode-banner" class="banner warn no-print" hidden></div>
+
+    <!-- Bước 1: Chọn lớp, nhóm, họ tên -->
+    <section class="board no-print">
+      <div class="panel-head">
+        <span class="tag tag-pink">Bước 1 · Chọn lớp &amp; nhóm</span>
+        <span id="meta-sync-note" class="muted">Thông tin sẽ tự điền vào đầu phiếu</span>
+      </div>
+      <div class="info-grid">
+        <div class="field">
+          <label for="class-select">Chọn lớp <span class="req">*</span></label>
+          <select id="class-select" class="st-select"></select>
+        </div>
+        <div class="field" id="class-custom-wrap" hidden>
+          <label for="class-custom">Nhập tên lớp <span class="req">*</span></label>
+          <input id="class-custom" class="st-input" type="text" maxlength="25" placeholder="Ví dụ: 6A9 hoặc 6/1">
+        </div>
+        <div class="field">
+          <label for="group-input">Chọn hoặc nhập nhóm <span class="req">*</span></label>
+          <input id="group-input" class="st-input" type="text" list="group-list" maxlength="45" placeholder="Ví dụ: Nhóm 1">
+          <datalist id="group-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="student-name">Họ tên học sinh nộp <span class="req">*</span></label>
+          <select id="student-name" class="st-select" disabled>
+            <option value="">-- Chọn lớp trước --</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bước 2: Chọn phiếu A–H -->
+    <section class="board no-print">
+      <div class="panel-head">
+        <span class="tag tag-blue">Bước 2 · Chọn phiếu cần điền</span>
+        <span class="muted">Chấm xanh lá = phiếu đã có bản nháp trên máy này</span>
+      </div>
+      <div id="sheet-picker" class="sheet-picker" role="group" aria-label="Phiếu P8.1 và 8 phiếu phụ lục A đến H"></div>
+    </section>
+
+    <!-- Bước 3: Nội dung phiếu -->
+    <article class="worksheet-shell" id="worksheet-paper">
+      <div class="worksheet-top">
+        <div class="worksheet-heading">
+          <span class="tag tag-yellow" id="ws-badge">Phiếu P8.1</span>
+          <h2 id="ws-title">P8.1 · Danh sách nhóm (5–6 thành viên)</h2>
+          <p id="ws-subtitle" class="muted no-print" style="margin-top:4px">Bấm vào các ô màu xanh nhạt để nhập chữ. Bài làm tự động lưu
+            nháp khi em gõ.</p>
+        </div>
+        <span id="save-status" class="save-status no-print">Sẵn sàng điền</span>
+      </div>
+
+      <div id="worksheet-body" class="worksheet-body"></div>
+
+      <div id="submit-feedback" class="banner no-print" style="margin-top:16px" hidden></div>
+
+      <div class="action-bar no-print">
+        <div class="action-group">
+          <button id="btn-submit" class="btn green" type="button">Nộp phiếu lên hệ thống</button>
+          <button id="btn-print" class="btn" type="button">In / Lưu PDF</button>
+          <button id="btn-download-txt" class="btn line" type="button">Tải bản sao (.txt)</button>
+        </div>
+        <button id="btn-clear-draft" class="btn coral sm" type="button">Xóa nội dung phiếu này</button>
+      </div>
+    </article>
+
+    <!-- Lịch sử nộp trên máy này -->
+    <section class="board no-print">
+      <details class="st-details">
+        <summary>Lịch sử đã nộp trên máy này (<span id="history-count">0</span>)</summary>
+        <div id="history-list" class="history-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-foot no-print">
+    Dự án cuối môn Trí tuệ nhân tạo lớp 6 ·
+    <a href="index.html">Trang chủ</a> ·
+    <a href="yeu-cau.html">Yêu cầu</a> ·
+    <a href="san-pham-mau.html">Sản phẩm mẫu</a> ·
+    <a href="danh-sach-phieu.html">Chọn phiếu (A–H)</a> ·
+    <a href="quan-ly.html">Quản lý GV</a>
+  </footer>
+
+  <!-- Modal xác nhận chốt & khóa danh sách nhóm P8.1 -->
+  <dialog id="p81-confirm-dialog" class="startup-modal no-print" aria-labelledby="p81-confirm-title">
+    <div class="modal-head">
+      <h2 id="p81-confirm-title">Xác nhận chốt &amp; khóa nhóm</h2>
+      <form method="dialog"><button class="btn sm line" type="submit">Đóng</button></form>
+    </div>
+    <div class="modal-body">
+      <div id="p81-confirm-meta" class="banner warn"></div>
+      <ul id="p81-confirm-list" class="p81-confirm-list"></ul>
+      <div class="banner err">
+        <div><strong>Lưu ý quan trọng:</strong> Sau khi chốt, danh sách nhóm sẽ bị <strong>KHÓA</strong> và học sinh <strong>không thể tự sửa</strong>. Nếu cần đổi thành viên phải gửi yêu cầu để Giáo viên mở khóa hoặc chỉnh sửa.</div>
+      </div>
+      <div class="row" style="justify-content:flex-end">
+        <button id="p81-confirm-cancel" class="btn line" type="button">Quay lại kiểm tra</button>
+        <button id="p81-confirm-ok" class="btn green" type="button">Xác nhận chốt &amp; Khóa nhóm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/mascots.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/students.js"></script>
+  <script src="assets/worksheets.js"></script>
+  <script>
+    "use strict";
+
+    if (window.STARTUP_SVGS) {
+      document.getElementById("nav-mascot").innerHTML = window.STARTUP_SVGS.logo;
+    }
+
+    const api = window.AI6_API;
+    const studentsApi = window.AI6_STUDENTS || { CLASSES: [], ROSTERS: {}, GROUP_MIN: 5, GROUP_MAX: 6, getRoster: () => [], getSuggestedGroups: () => [] };
+    const worksheets = window.AI6_WORKSHEETS || {};
+    const sheetMeta = window.AI6_SHEET_META || [];
+    const PROFILE_KEY = api.STORAGE_PREFIX + "student_profile";
+    const HISTORY_KEY = api.STORAGE_PREFIX + "student_history";
+    const byId = (id) => document.getElementById(id);
+
+    let currentLetter = "P8.1";
+    let saveTimer = null;
+    let availableClasses = api.getLocalClasses();
+    let availableGroups = api.getLocalGroups();
+    let p81State = { memberIds: [], leaderId: "", search: "", reqFormOpen: false };
+    let pendingP81Payload = null;
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function normVi(s) {
+      return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().trim();
+    }
+    function todayVN() {
+      const d = new Date();
+      return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+    }
+    function nowTimeVN() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+    }
+    function getSelectedClass() {
+      const v = byId("class-select").value;
+      return v === "__OTHER__" ? byId("class-custom").value.trim() : v.trim();
+    }
+    function getSelectedGroup() { return byId("group-input").value.trim(); }
+    function getStudentName() { return byId("student-name").value.trim(); }
+
+    function draftKey(letter, lop = getSelectedClass(), nhom = getSelectedGroup()) {
+      const c = (lop || "chua_lop").toLowerCase().replace(/\s+/g, "_");
+      const g = (nhom || "chua_nhom").toLowerCase().replace(/\s+/g, "_");
+      return api.STORAGE_PREFIX + "draft__" + c + "__" + g + "__" + letter;
+    }
+
+    function findGroupRecord(lop, nhom) {
+      const c = String(lop || "").trim().toLowerCase();
+      const g = String(nhom || "").trim().toLowerCase();
+      if (!c || !g) return null;
+      return availableGroups.find((x) =>
+        String(x.lop || "").trim().toLowerCase() === c &&
+        String(x.name || "").trim().toLowerCase() === g
+      ) || null;
+    }
+
+    function getTakenStudentsMap(lop, excludeGroupName) {
+      const c = String(lop || "").trim().toLowerCase();
+      const ex = String(excludeGroupName || "").trim().toLowerCase();
+      const map = new Map();
+      availableGroups.forEach((g) => {
+        if (String(g.lop || "").trim().toLowerCase() !== c) return;
+        if (ex && String(g.name || "").trim().toLowerCase() === ex) return;
+        if (g.locked === false) return;
+        const ids = Array.isArray(g.memberIds) ? g.memberIds : [];
+        ids.forEach((sid) => { if (sid) map.set(sid, g.name); });
+      });
+      return map;
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify({
+          classSelect: byId("class-select").value,
+          classCustom: byId("class-custom").value,
+          group: byId("group-input").value,
+          studentName: byId("student-name").value,
+          letter: currentLetter
+        }));
+      } catch { }
+    }
+
+    function renderClassDropdown(preferredClass) {
+      const sel = byId("class-select");
+      const cur = preferredClass !== undefined ? preferredClass : sel.value;
+      const names = [...new Set([
+        ...(studentsApi.CLASSES || []),
+        ...availableClasses.map((c) => c.name || c.id)
+      ].filter(Boolean))];
+      sel.innerHTML =
+        '<option value="">-- Chọn lớp --</option>' +
+        names.map((n) => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join("") +
+        '<option value="__OTHER__">Lớp khác (tự nhập)...</option>';
+
+      if (cur && cur !== "__OTHER__") {
+        if (names.includes(cur)) {
+          sel.value = cur;
+          byId("class-custom-wrap").hidden = true;
+        } else {
+          sel.value = "__OTHER__";
+          byId("class-custom").value = cur;
+          byId("class-custom-wrap").hidden = false;
+        }
+      } else {
+        sel.value = cur || "";
+        byId("class-custom-wrap").hidden = sel.value !== "__OTHER__";
+      }
+    }
+
+    function renderGroupDatalist() {
+      const lopRaw = getSelectedClass();
+      const lop = lopRaw.toLowerCase();
+      const classGroups = availableGroups
+        .filter((g) => !lop || String(g.lop || "").toLowerCase() === lop)
+        .map((g) => g.name);
+      const suggested = studentsApi.getSuggestedGroups(lopRaw);
+      const base = suggested.length ? suggested : (window.AI6_CONFIG.DEFAULT_GROUPS || []);
+      const merged = [...new Set([...base, ...classGroups])];
+      byId("group-list").innerHTML = merged.map((g) => '<option value="' + esc(g) + '"></option>').join("");
+    }
+
+    function renderStudentDropdown(preferredName) {
+      const sel = byId("student-name");
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const roster = studentsApi.getRoster(lop);
+      const cur = preferredName !== undefined ? preferredName : sel.value;
+
+      if (!lop || !roster.length) {
+        sel.innerHTML = '<option value="">-- Chọn lớp trước --</option>';
+        sel.value = "";
+        sel.disabled = true;
+        return;
+      }
+
+      const rec = findGroupRecord(lop, nhom);
+      const groupMemberIds = (rec && Array.isArray(rec.memberIds) && rec.memberIds.length)
+        ? rec.memberIds
+        : (currentLetter === "P8.1" && p81State.memberIds.length ? p81State.memberIds : []);
+      const groupSet = new Set(groupMemberIds);
+
+      const optHtml = (s) =>
+        '<option value="' + esc(s.label) + '">' +
+          s.stt + '. ' + esc(s.name) + ' (' + esc(s.dob) + ')' + (s.dupName ? ' · Trùng tên' : '') +
+        '</option>';
+
+      let html = '<option value="">-- Chọn họ tên học sinh --</option>';
+      if (nhom && groupSet.size) {
+        const inGrp = roster.filter((s) => groupSet.has(s.id));
+        const others = roster.filter((s) => !groupSet.has(s.id));
+        html += '<optgroup label="Thành viên ' + esc(nhom) + '">' + inGrp.map(optHtml).join("") + '</optgroup>';
+        if (others.length) {
+          html += '<optgroup label="Học sinh khác lớp ' + esc(lop) + '">' + others.map(optHtml).join("") + '</optgroup>';
+        }
+      } else {
+        html += roster.map(optHtml).join("");
+      }
+
+      sel.innerHTML = html;
+      sel.disabled = false;
+      const validLabels = new Set(roster.map((s) => s.label));
+      sel.value = cur && validLabels.has(cur) ? cur : "";
+    }
+
+    function initPicker() {
+      byId("sheet-picker").innerHTML = sheetMeta.map((m) => {
+        const title = (worksheets[m.letter] && worksheets[m.letter].title) || m.code;
+        return '<button type="button" class="sheet-card" data-letter="' + m.letter + '" aria-pressed="false">' +
+          '<span class="sheet-letter">' + esc(m.short || m.letter) + '</span>' +
+          '<span class="sheet-meta"><strong>' + esc(title) + '</strong><span>' + esc(m.period + " · " + m.code) + '</span></span>' +
+          '<span class="draft-dot" hidden title="Có bản nháp / đã chốt"></span>' +
+          '</button>';
+      }).join("");
+
+      byId("sheet-picker").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-letter]");
+        if (btn) selectWorksheet(btn.dataset.letter);
+      });
+    }
+
+    function getEditableEls(root) {
+      return [...root.querySelectorAll('[contenteditable="true"], input[type="checkbox"]')];
+    }
+    function collectFields(root) {
+      return getEditableEls(root).map((el, idx) => {
+        const label = el.getAttribute("aria-label") || ("Ô " + (idx + 1));
+        if (el.tagName === "INPUT" && el.type === "checkbox") {
+          return { index: idx, type: "checkbox", label, value: el.checked };
+        }
+        return { index: idx, type: "text", label, value: el.innerText.replace(/\u00a0/g, " ").trim() };
+      });
+    }
+    function applyFields(root, fields) {
+      const els = getEditableEls(root);
+      if (!Array.isArray(fields)) return;
+      fields.forEach((f, i) => {
+        const el = els[typeof f.index === "number" ? f.index : i];
+        if (!el) return;
+        if (el.tagName === "INPUT" && el.type === "checkbox") el.checked = Boolean(f.value);
+        else el.textContent = String(f.value || "");
+      });
+    }
+
+    function syncHeaderBlanks(force = false) {
+      if (currentLetter === "P8.1") return;
+      const body = byId("worksheet-body");
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const student = getStudentName();
+
+      const matchedGroup = findGroupRecord(lop, nhom);
+
+      const fill = (label, val, overwrite) => {
+        if (!val) return;
+        const el = body.querySelector('.form-blank[aria-label="' + label + '"]');
+        if (el && (overwrite || !el.textContent.trim())) el.textContent = val;
+      };
+      fill("Lớp", lop, force);
+      fill("Nhóm", nhom, force);
+      fill("Ngày", todayVN(), false);
+      if (matchedGroup && matchedGroup.project) fill("Tên dự án", matchedGroup.project, false);
+      if (currentLetter === "B") fill("Tên học sinh", student, force);
+    }
+
+    function refreshDraftDots() {
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      for (const btn of byId("sheet-picker").querySelectorAll("[data-letter]")) {
+        const letter = btn.dataset.letter;
+        let has = false;
+        if (letter === "P8.1") {
+          const rec = findGroupRecord(lop, nhom);
+          if (rec && rec.locked) {
+            has = true;
+          } else {
+            const raw = localStorage.getItem(draftKey("P8.1"));
+            if (raw) {
+              try {
+                const d = JSON.parse(raw);
+                has = Array.isArray(d.memberIds) && d.memberIds.length > 0;
+              } catch { }
+            }
+          }
+        } else {
+          const raw = localStorage.getItem(draftKey(letter));
+          if (raw) {
+            try {
+              const d = JSON.parse(raw);
+              has = Array.isArray(d.fields) && d.fields.some((f) => f.type === "checkbox" ? f.value : String(f.value || "").trim() !== "");
+            } catch { }
+          }
+        }
+        btn.querySelector(".draft-dot").hidden = !has;
+      }
+    }
+
+    /* ============================================================================
+     * PHIẾU P8.1 — CHỌN NHÓM TỪ DANH SÁCH LỚP (5–6 HS, HIỆN TÊN + NGÀY SINH, KHÓA)
+     * ============================================================================ */
+    function loadP81DraftForCurrent() {
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const rec = findGroupRecord(lop, nhom);
+      const roster = studentsApi.getRoster(lop);
+      const validIds = new Set(roster.map((s) => s.id));
+      const taken = getTakenStudentsMap(lop, nhom);
+
+      if (rec && rec.locked) {
+        p81State.memberIds = (Array.isArray(rec.memberIds) ? rec.memberIds : []).filter((id) => validIds.has(id));
+        p81State.leaderId = rec.leaderId || p81State.memberIds[0] || "";
+        return;
+      }
+
+      const raw = localStorage.getItem(draftKey("P8.1"));
+      if (raw) {
+        try {
+          const d = JSON.parse(raw);
+          const ids = (Array.isArray(d.memberIds) ? d.memberIds : []).filter((id) => validIds.has(id) && !taken.has(id));
+          p81State.memberIds = ids.slice(0, studentsApi.GROUP_MAX);
+          p81State.leaderId = p81State.memberIds.includes(d.leaderId) ? d.leaderId : (p81State.memberIds[0] || "");
+          return;
+        } catch { }
+      }
+
+      if (rec && Array.isArray(rec.memberIds) && rec.memberIds.length) {
+        p81State.memberIds = rec.memberIds.filter((id) => validIds.has(id) && !taken.has(id)).slice(0, studentsApi.GROUP_MAX);
+        p81State.leaderId = p81State.memberIds.includes(rec.leaderId) ? rec.leaderId : (p81State.memberIds[0] || "");
+      } else {
+        p81State.memberIds = [];
+        p81State.leaderId = "";
+      }
+    }
+
+    function saveP81DraftNow() {
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      if (!lop || !nhom) return;
+      const rec = findGroupRecord(lop, nhom);
+      if (rec && rec.locked) return;
+      const savedAt = nowTimeVN();
+      try {
+        localStorage.setItem(draftKey("P8.1"), JSON.stringify({
+          letter: "P8.1",
+          lop,
+          nhom,
+          savedAt,
+          memberIds: p81State.memberIds,
+          leaderId: p81State.leaderId
+        }));
+        const st = byId("save-status");
+        st.textContent = "Đã lưu nháp (" + p81State.memberIds.length + "/" + studentsApi.GROUP_MIN + "–" + studentsApi.GROUP_MAX + " HS)";
+        st.className = p81State.memberIds.length >= studentsApi.GROUP_MIN ? "save-status saved" : "save-status";
+        refreshDraftDots();
+      } catch { }
+    }
+
+    function getP81GroupSlots(lop) {
+      const suggested = studentsApi.getSuggestedGroups(lop);
+      const custom = availableGroups
+        .filter((g) => String(g.lop || "").trim().toLowerCase() === String(lop || "").trim().toLowerCase())
+        .map((g) => g.name);
+      return [...new Set([...suggested, ...custom])];
+    }
+
+    function buildP81MembersDetail(lop, memberIds, leaderId) {
+      const roster = studentsApi.getRoster(lop);
+      return memberIds.map((id) => roster.find((s) => s.id === id)).filter(Boolean).map((s) => ({
+        id: s.id,
+        stt: s.stt,
+        name: s.name,
+        dob: s.dob,
+        label: s.label,
+        role: s.id === leaderId ? "Nhóm trưởng" : "Thành viên"
+      }));
+    }
+
+    function renderP81RosterCardsHtml(roster, takenMap) {
+      const kw = normVi(p81State.search);
+      const pickedSet = new Set(p81State.memberIds);
+      const atMax = p81State.memberIds.length >= studentsApi.GROUP_MAX;
+
+      const filtered = roster.filter((s) => {
+        if (!kw) return true;
+        return normVi(s.name).includes(kw) || s.dob.includes(kw) || String(s.stt) === kw;
+      });
+
+      if (!filtered.length) {
+        return '<p class="muted" style="grid-column:1/-1">Không tìm thấy học sinh phù hợp với từ khóa "' + esc(p81State.search) + '".</p>';
+      }
+
+      return filtered.map((s) => {
+        const isPicked = pickedSet.has(s.id);
+        const takenBy = takenMap.get(s.id);
+        const disabled = Boolean(takenBy) || (!isPicked && atMax);
+        const cls = "p81-student" + (isPicked ? " is-picked" : "") + (takenBy ? " is-taken" : (!isPicked && atMax ? " is-disabled" : ""));
+        return '<label class="' + cls + '">' +
+          '<input type="checkbox" data-p81-sid="' + esc(s.id) + '"' + (isPicked ? ' checked' : '') + (disabled ? ' disabled' : '') + '>' +
+          '<span class="p81-st-body">' +
+            '<span class="p81-st-name">' + s.stt + '. ' + esc(s.name) + '</span>' +
+            '<span class="p81-st-meta">' +
+              '<span>NS: ' + esc(s.dob) + '</span>' +
+              (s.dupName ? '<span class="p81-badge-mini">Trùng tên</span>' : '') +
+              (takenBy ? '<span class="p81-badge-mini taken">Đã vào ' + esc(takenBy) + '</span>' : '') +
+            '</span>' +
+          '</span>' +
+        '</label>';
+      }).join("");
+    }
+
+    function renderP81() {
+      const body = byId("worksheet-body");
+      const st = byId("save-status");
+      const btnSubmit = byId("btn-submit");
+      const btnClear = byId("btn-clear-draft");
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const roster = studentsApi.getRoster(lop);
+
+      byId("ws-badge").textContent = "Phiếu P8.1";
+      byId("ws-subtitle").textContent =
+        "Chọn Lớp, chọn Nhóm từ danh sách và tích chọn đúng 5–6 thành viên (hiển thị tên + ngày sinh để tránh trùng tên). Chốt xong nhóm sẽ khóa, cần Giáo viên để sửa.";
+
+      if (!lop || !roster.length) {
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "Chốt & Khóa danh sách nhóm";
+        btnClear.hidden = true;
+        st.textContent = "Chưa chọn lớp";
+        st.className = "save-status";
+        body.innerHTML =
+          '<div class="p81-wrap">' +
+            '<div class="banner warn"><div>' +
+              '<strong>Bước 1:</strong> Hãy chọn <strong>Lớp (6A1 – 6A11)</strong> ở khung Bước 1 phía trên để hiển thị danh sách học sinh chính thức và đăng ký nhóm.' +
+              (lop ? '<br>Lớp <strong>' + esc(lop) + '</strong> chưa có danh sách học sinh trong hệ thống (hiện có: ' + studentsApi.CLASSES.join(", ") + ').' : '') +
+            '</div></div>' +
+          '</div>';
+        return;
+      }
+
+      const slots = getP81GroupSlots(lop);
+      const lockedGroupsInClass = availableGroups.filter((g) =>
+        String(g.lop || "").trim().toLowerCase() === lop.toLowerCase() && g.locked
+      );
+      const assignedCount = new Set(lockedGroupsInClass.flatMap((g) => Array.isArray(g.memberIds) ? g.memberIds : [])).size;
+      const remainCount = Math.max(0, roster.length - assignedCount);
+
+      const groupStripHtml =
+        '<div class="p81-class-summary no-print">' +
+          '<div><strong>Lớp ' + esc(lop) + '</strong> · Sĩ số: <strong>' + roster.length + ' HS</strong> · Số nhóm: <strong>' + slots.length + ' nhóm</strong> · Đã chốt: <strong>' + assignedCount + ' HS</strong> · Còn: <strong>' + remainCount + ' HS</strong></div>' +
+          '<span class="tag tag-blue">Min 5 · Max 6 người / nhóm</span>' +
+        '</div>' +
+        '<div class="no-print">' +
+          '<p style="font-weight:700;margin-bottom:10px">Chọn nhóm từ danh sách lớp ' + esc(lop) + ':</p>' +
+          '<div class="p81-group-strip">' +
+            slots.map((gName) => {
+              const rec = findGroupRecord(lop, gName);
+              const isAct = nhom.toLowerCase() === gName.toLowerCase();
+              const memLen = rec && Array.isArray(rec.memberIds) ? rec.memberIds.length : 0;
+              let sub = "Chưa đăng ký";
+              if (rec && rec.locked && rec.editRequest && rec.editRequest.status === "Chờ GV xử lí") {
+                sub = "Đã khóa · Chờ GV sửa";
+              } else if (rec && rec.locked) {
+                sub = "Đã khóa · " + memLen + " HS";
+              } else if (rec && memLen) {
+                sub = "GV mở sửa · " + memLen + " HS";
+              }
+              return '<button type="button" class="p81-grp-btn' + (isAct ? ' is-active' : '') + '" data-p81-group="' + esc(gName) + '">' +
+                '<strong>' + esc(gName) + '</strong>' +
+                '<span class="p81-grp-sub">' + esc(sub) + '</span>' +
+              '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>';
+
+      if (!nhom) {
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "Chốt & Khóa danh sách nhóm";
+        btnClear.hidden = true;
+        st.textContent = "Hãy chọn 1 nhóm";
+        st.className = "save-status";
+        body.innerHTML =
+          '<div class="p81-wrap">' +
+            groupStripHtml +
+            '<div class="banner warn"><div>Hãy bấm chọn một <strong>Nhóm</strong> trong danh sách phía trên (hoặc chọn ở Bước 1) để bắt đầu chọn 5–6 thành viên.</div></div>' +
+          '</div>';
+        return;
+      }
+
+      const rec = findGroupRecord(lop, nhom);
+
+      // TRƯỜNG HỢP 1: NHÓM ĐÃ CHỐT & BỊ KHÓA
+      if (rec && rec.locked) {
+        const detail = Array.isArray(rec.membersDetail) && rec.membersDetail.length
+          ? rec.membersDetail
+          : buildP81MembersDetail(lop, rec.memberIds || [], rec.leaderId || "");
+        const req = rec.editRequest && rec.editRequest.status === "Chờ GV xử lí" ? rec.editRequest : null;
+
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "Nhóm đã khóa — không thể sửa";
+        btnClear.hidden = true;
+        st.textContent = "Đã chốt & khóa (" + detail.length + " HS)";
+        st.className = "save-status saved";
+
+        const memberRowsHtml = detail.length
+          ? detail.map((m, idx) =>
+              '<tr>' +
+                '<td>' + (idx + 1) + '</td>' +
+                '<td><strong>' + esc(m.name) + '</strong></td>' +
+                '<td>' + esc(m.dob) + '</td>' +
+                '<td>' + (m.role === "Nhóm trưởng" ? '<span class="tag tag-pink" style="padding:3px 10px">Nhóm trưởng</span>' : 'Thành viên') + '</td>' +
+              '</tr>'
+            ).join("")
+          : '<tr><td colspan="4">' + esc(rec.members || "(Chưa có dữ liệu thành viên)") + '</td></tr>';
+
+        const requestSectionHtml = req
+          ? '<div class="p81-req-box no-print">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">' +
+                '<strong>Yêu cầu sửa nhóm đang chờ Giáo viên xử lí</strong>' +
+                '<span class="tag tag-yellow">Chờ GV mở khóa / sửa</span>' +
+              '</div>' +
+              '<p style="margin:0"><strong>Người gửi:</strong> ' + esc(req.requester || "—") + ' · <strong>Thời gian:</strong> ' + esc(req.requestedAt || "—") + '</p>' +
+              '<p style="margin:0"><strong>Nội dung yêu cầu:</strong> ' + esc(req.reason || "—") + '</p>' +
+              '<p class="muted" style="margin:0">Khi Giáo viên mở khóa hoặc cập nhật trong mục Quản lý GV, hãy tải lại trang để thấy thay đổi.</p>' +
+            '</div>'
+          : '<div class="p81-req-box no-print">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">' +
+                '<div>' +
+                  '<strong>Cần đổi thành viên hoặc chọn nhầm?</strong>' +
+                  '<div class="muted">Danh sách đã khóa, học sinh không thể tự sửa. Hãy gửi yêu cầu để Giáo viên mở khóa hoặc sửa giúp.</div>' +
+                '</div>' +
+                '<button type="button" class="btn coral sm" id="p81-toggle-req-btn">' + (p81State.reqFormOpen ? 'Ẩn biểu mẫu' : 'Gửi yêu cầu Giáo viên sửa') + '</button>' +
+              '</div>' +
+              (p81State.reqFormOpen
+                ? '<div style="display:grid;gap:12px;margin-top:4px">' +
+                    '<div class="field">' +
+                      '<label for="p81-req-who">Người gửi yêu cầu *</label>' +
+                      '<select id="p81-req-who" class="st-select">' +
+                        detail.map((m) => '<option value="' + esc(m.label || (m.name + " (" + m.dob + ")")) + '">' + esc(m.name + " (" + m.dob + ")") + '</option>').join("") +
+                      '</select>' +
+                    '</div>' +
+                    '<div class="field">' +
+                      '<label for="p81-req-reason">Lí do / Nội dung cần Giáo viên sửa *</label>' +
+                      '<input id="p81-req-reason" class="st-input" type="text" maxlength="300" placeholder="VD: Chọn nhầm bạn Nguyễn Minh Châu (10/01/2015), xin đổi sang (11/08/2015)...">' +
+                    '</div>' +
+                    '<div class="row">' +
+                      '<button type="button" class="btn green sm" id="p81-send-req-btn">Gửi yêu cầu tới Giáo viên</button>' +
+                      '<button type="button" class="btn line sm" id="p81-cancel-req-btn">Hủy</button>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
+            '</div>';
+
+        body.innerHTML =
+          '<div class="p81-wrap">' +
+            groupStripHtml +
+            '<div class="banner ok"><div>' +
+              '<strong>Danh sách ' + esc(nhom) + ' · Lớp ' + esc(lop) + ' đã được chốt và KHÓA.</strong>' +
+              (rec.lockedAt ? ' Thời gian chốt: <strong>' + esc(rec.lockedAt) + '</strong>.' : '') +
+              ' Học sinh không thể tự chỉnh sửa sau khi chốt.' +
+            '</div></div>' +
+            '<p class="print-only"><strong>Lớp:</strong> ' + esc(lop) + ' &nbsp;|&nbsp; <strong>Nhóm:</strong> ' + esc(nhom) + ' &nbsp;|&nbsp; <strong>Ngày chốt:</strong> ' + esc(rec.lockedAt || todayVN()) + '</p>' +
+            '<div class="worksheet-table">' +
+              '<table class="appendix-grid">' +
+                '<thead><tr><th style="width:60px">STT</th><th>Họ và tên học sinh</th><th style="width:150px">Ngày sinh</th><th style="width:160px">Vai trò</th></tr></thead>' +
+                '<tbody>' + memberRowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+            requestSectionHtml +
+          '</div>';
+        return;
+      }
+
+      // TRƯỜNG HỢP 2: NHÓM CHƯA KHÓA (HOẶC GV ĐÃ MỞ KHÓA CHO SỬA)
+      const takenMap = getTakenStudentsMap(lop, nhom);
+      // Loại bỏ các em vừa bị nhóm khác chốt mất
+      p81State.memberIds = p81State.memberIds.filter((id) => !takenMap.has(id)).slice(0, studentsApi.GROUP_MAX);
+      if (p81State.memberIds.length && !p81State.memberIds.includes(p81State.leaderId)) {
+        p81State.leaderId = p81State.memberIds[0];
+      }
+      if (!p81State.memberIds.length) p81State.leaderId = "";
+
+      const count = p81State.memberIds.length;
+      const validCount = count >= studentsApi.GROUP_MIN && count <= studentsApi.GROUP_MAX;
+      const detail = buildP81MembersDetail(lop, p81State.memberIds, p81State.leaderId);
+
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = "Chốt & Khóa danh sách nhóm";
+      btnClear.hidden = false;
+      btnClear.textContent = "Bỏ chọn toàn bộ";
+      st.textContent = validCount
+        ? "Đủ " + count + " thành viên — sẵn sàng chốt"
+        : "Đã chọn " + count + " / " + studentsApi.GROUP_MIN + "–" + studentsApi.GROUP_MAX + " HS";
+      st.className = validCount ? "save-status saved" : "save-status";
+
+      const countTagCls = validCount ? "tag-green" : count > 0 ? "tag-yellow" : "tag-pink";
+
+      const selectedBoxHtml =
+        '<div class="p81-selected-box no-print">' +
+          '<div class="p81-toolbar">' +
+            '<div><strong>Thành viên ' + esc(nhom) + ' · Lớp ' + esc(lop) + '</strong></div>' +
+            '<span class="tag ' + countTagCls + '">Đã chọn: ' + count + ' / ' + studentsApi.GROUP_MIN + '–' + studentsApi.GROUP_MAX + ' người</span>' +
+          '</div>' +
+          (detail.length
+            ? '<div class="p81-selected-list">' +
+                detail.map((m, i) =>
+                  '<div class="p81-sel-row">' +
+                    '<div class="p81-sel-info">' +
+                      '<span class="tag tag-blue" style="padding:3px 10px">' + (i + 1) + '</span>' +
+                      '<strong>' + esc(m.name) + '</strong>' +
+                      '<span class="muted">NS: ' + esc(m.dob) + '</span>' +
+                      (m.role === "Nhóm trưởng" ? '<span class="tag tag-pink" style="padding:3px 10px">Nhóm trưởng</span>' : '') +
+                    '</div>' +
+                    '<div class="p81-sel-actions">' +
+                      (m.role !== "Nhóm trưởng"
+                        ? '<button type="button" class="btn sm line" data-p81-leader="' + esc(m.id) + '">Chọn nhóm trưởng</button>'
+                        : '') +
+                      '<button type="button" class="btn sm coral" data-p81-remove="' + esc(m.id) + '">Bỏ</button>' +
+                    '</div>' +
+                  '</div>'
+                ).join("") +
+              '</div>'
+            : '<p class="muted" style="margin:0">Chưa chọn thành viên nào. Hãy tích chọn từ <strong>5 đến 6 học sinh</strong> trong danh sách lớp bên dưới.</p>') +
+        '</div>';
+
+      const printTableHtml =
+        '<div class="print-only">' +
+          '<p><strong>Lớp:</strong> ' + esc(lop) + ' &nbsp;|&nbsp; <strong>Nhóm:</strong> ' + esc(nhom) + ' &nbsp;|&nbsp; <strong>Ngày:</strong> ' + todayVN() + ' (Bản nháp)</p>' +
+          '<div class="worksheet-table"><table class="appendix-grid"><thead><tr><th>STT</th><th>Họ và tên</th><th>Ngày sinh</th><th>Vai trò</th></tr></thead><tbody>' +
+          (detail.length
+            ? detail.map((m, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(m.name) + '</td><td>' + esc(m.dob) + '</td><td>' + esc(m.role) + '</td></tr>').join("")
+            : '<tr><td colspan="4">Chưa chọn thành viên</td></tr>') +
+          '</tbody></table></div>' +
+        '</div>';
+
+      const unlockedBanner = (rec && rec.locked === false)
+        ? '<div class="banner warn no-print"><div><strong>Giáo viên đã mở khóa ' + esc(nhom) + ':</strong> Nhóm có thể chỉnh sửa lại danh sách thành viên (5–6 HS) rồi bấm <strong>Chốt &amp; Khóa danh sách nhóm</strong>.</div></div>'
+        : '';
+
+      body.innerHTML =
+        '<div class="p81-wrap">' +
+          groupStripHtml +
+          unlockedBanner +
+          selectedBoxHtml +
+          printTableHtml +
+          '<div class="no-print" style="display:grid;gap:14px">' +
+            '<div class="p81-toolbar">' +
+              '<div><strong>Danh sách học sinh lớp ' + esc(lop) + '</strong> <span class="muted">(tích chọn 5–6 người, chú ý ngày sinh nếu trùng tên)</span></div>' +
+              '<input id="p81-search" class="st-input p81-search" type="search" value="' + esc(p81State.search) + '" placeholder="Tìm nhanh theo tên hoặc ngày sinh...">' +
+            '</div>' +
+            '<div id="p81-roster-grid" class="p81-roster-grid">' +
+              renderP81RosterCardsHtml(roster, takenMap) +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function openP81ConfirmDialog() {
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const roster = studentsApi.getRoster(lop);
+
+      if (!lop || !roster.length) {
+        showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy chọn <strong>Lớp (6A1 – 6A11)</strong> ở Bước 1.");
+        byId("class-select").focus();
+        return;
+      }
+      if (!nhom) {
+        showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy chọn <strong>Nhóm</strong> trong danh sách.");
+        return;
+      }
+      const slots = getP81GroupSlots(lop);
+      const canonicalGroup = slots.find((s) => s.toLowerCase() === nhom.toLowerCase());
+      if (!canonicalGroup) {
+        showFeedback("err", "<strong>Chọn nhóm từ danh sách:</strong> Hãy bấm chọn đúng tên nhóm trong danh sách (" + esc(slots.join(", ")) + ").");
+        return;
+      }
+      if (canonicalGroup !== nhom) {
+        byId("group-input").value = canonicalGroup;
+        saveProfile();
+      }
+      const existing = findGroupRecord(lop, canonicalGroup);
+      if (existing && existing.locked) {
+        showFeedback("err", "<strong>Nhóm đã bị khóa:</strong> " + esc(canonicalGroup) + " (" + esc(lop) + ") đã chốt danh sách. Hãy bấm <strong>Gửi yêu cầu Giáo viên sửa</strong> nếu cần thay đổi.");
+        return;
+      }
+
+      const taken = getTakenStudentsMap(lop, canonicalGroup);
+      const conflictId = p81State.memberIds.find((id) => taken.has(id));
+      if (conflictId) {
+        const st = studentsApi.findStudent(lop, conflictId);
+        showFeedback("err", "<strong>Trùng thành viên:</strong> Học sinh <strong>" + esc(st ? st.label : conflictId) + "</strong> đã thuộc <strong>" + esc(taken.get(conflictId)) + "</strong>. Hãy bỏ chọn bạn này.");
+        renderP81();
+        return;
+      }
+
+      if (p81State.memberIds.length < studentsApi.GROUP_MIN || p81State.memberIds.length > studentsApi.GROUP_MAX) {
+        showFeedback("err", "<strong>Chưa đúng số lượng thành viên:</strong> Mỗi nhóm bắt buộc có từ <strong>" + studentsApi.GROUP_MIN + " đến " + studentsApi.GROUP_MAX + " học sinh</strong> (hiện đang chọn <strong>" + p81State.memberIds.length + "</strong>).");
+        return;
+      }
+
+      const leaderId = p81State.memberIds.includes(p81State.leaderId) ? p81State.leaderId : p81State.memberIds[0];
+      const detail = buildP81MembersDetail(lop, p81State.memberIds, leaderId);
+      const leaderObj = detail.find((m) => m.id === leaderId) || detail[0];
+      const nguoiNop = getStudentName() || leaderObj.label;
+
+      pendingP81Payload = {
+        lop,
+        nhom: canonicalGroup,
+        nguoiNop,
+        leaderId,
+        leader: leaderObj.label,
+        memberIds: detail.map((m) => m.id),
+        members: detail.map((m) => m.label).join(", "),
+        membersDetail: detail
+      };
+
+      byId("p81-confirm-meta").innerHTML =
+        '<div><strong>Lớp ' + esc(lop) + ' · ' + esc(canonicalGroup) + '</strong> · Số lượng: <strong>' + detail.length + ' thành viên</strong> · Nhóm trưởng: <strong>' + esc(leaderObj.label) + '</strong></div>';
+      byId("p81-confirm-list").innerHTML = detail.map((m, i) =>
+        '<li>' +
+          '<span><strong>' + (i + 1) + '. ' + esc(m.name) + '</strong> <span class="muted">(' + esc(m.dob) + ')</span></span>' +
+          (m.role === "Nhóm trưởng" ? '<span class="tag tag-pink" style="padding:2px 10px">Nhóm trưởng</span>' : '<span class="muted">Thành viên</span>') +
+        '</li>'
+      ).join("");
+
+      byId("p81-confirm-dialog").showModal();
+    }
+
+    async function commitP81Lock() {
+      if (!pendingP81Payload) return;
+      const p = pendingP81Payload;
+      byId("p81-confirm-dialog").close();
+
+      const fields = [
+        { index: 0, type: "text", label: "Lớp", value: p.lop },
+        { index: 1, type: "text", label: "Nhóm", value: p.nhom },
+        { index: 2, type: "text", label: "Số lượng thành viên", value: String(p.membersDetail.length) },
+        { index: 3, type: "text", label: "Nhóm trưởng", value: p.leader },
+        ...p.membersDetail.map((m, idx) => ({
+          index: 4 + idx,
+          type: "text",
+          label: "Thành viên " + (idx + 1),
+          value: m.name + " (" + m.dob + ")" + (m.role === "Nhóm trưởng" ? " — Nhóm trưởng" : "")
+        }))
+      ];
+      const tomTat = buildSummary(fields);
+      const ws = worksheets["P8.1"];
+
+      // Chế độ cục bộ
+      if (!api.isCloudEnabled()) {
+        const localGroups = api.getLocalGroups();
+        const existingIdx = localGroups.findIndex((g) =>
+          String(g.lop || "").trim().toLowerCase() === p.lop.toLowerCase() &&
+          String(g.name || "").trim().toLowerCase() === p.nhom.toLowerCase()
+        );
+        if (existingIdx >= 0 && localGroups[existingIdx].locked) {
+          showFeedback("err", "<strong>Nhóm đã được chốt và khóa trước đó.</strong> Không thể sửa trực tiếp.");
+          availableGroups = localGroups;
+          renderP81();
+          return;
+        }
+        // Kiểm tra trùng thành viên trên dữ liệu mới nhất
+        const takenNow = new Map();
+        localGroups.forEach((g, idx) => {
+          if (idx === existingIdx) return;
+          if (String(g.lop || "").trim().toLowerCase() !== p.lop.toLowerCase()) return;
+          if (g.locked === false) return;
+          (g.memberIds || []).forEach((sid) => takenNow.set(sid, g.name));
+        });
+        const dupSid = p.memberIds.find((sid) => takenNow.has(sid));
+        if (dupSid) {
+          const st = studentsApi.findStudent(p.lop, dupSid);
+          showFeedback("err", "<strong>Trùng thành viên:</strong> " + esc(st ? st.label : dupSid) + " đã vào <strong>" + esc(takenNow.get(dupSid)) + "</strong>.");
+          availableGroups = localGroups;
+          renderP81();
+          return;
+        }
+
+        const timestamp = todayVN() + " " + nowTimeVN();
+        const groupId = existingIdx >= 0 ? localGroups[existingIdx].id : ("G-" + p.lop + "-" + Date.now().toString().slice(-5));
+        const prev = existingIdx >= 0 ? localGroups[existingIdx] : {};
+        const groupRecord = {
+          ...prev,
+          id: groupId,
+          lop: p.lop,
+          name: p.nhom,
+          leader: p.leader,
+          leaderId: p.leaderId,
+          members: p.members,
+          memberIds: p.memberIds,
+          membersDetail: p.membersDetail,
+          locked: true,
+          lockedAt: timestamp,
+          lockedBy: p.nguoiNop,
+          editRequest: null
+        };
+        if (existingIdx >= 0) localGroups[existingIdx] = groupRecord;
+        else localGroups.push(groupRecord);
+        api.saveLocalGroups(localGroups);
+        availableGroups = localGroups;
+
+        const id = "LOCAL-P81-" + Date.now().toString().slice(-5);
+        const localSubs = api.getLocalSubmissions();
+        localSubs.unshift({
+          id, timestamp, lop: p.lop, nhom: p.nhom, nguoiNop: p.nguoiNop,
+          maPhieu: "P8.1", tenPhieu: ws.title, tenDuAn: prev.project || "",
+          gvStatus: "Chưa chấm", gvScore: "", gvComment: "",
+          tomTat, fields
+        });
+        api.saveLocalSubmissions(localSubs);
+        localStorage.removeItem(draftKey("P8.1", p.lop, p.nhom));
+        if (!getStudentName()) {
+          renderStudentDropdown(p.nguoiNop);
+          saveProfile();
+        } else {
+          renderStudentDropdown();
+        }
+        pushLocalHistory({ id, timestamp, lop: p.lop, nhom: p.nhom, nguoiNop: p.nguoiNop, maPhieu: "P8.1", tenPhieu: ws.title, tenDuAn: "" });
+        renderGroupDatalist();
+        renderP81();
+        refreshDraftDots();
+        showFeedback("ok",
+          '<strong>Đã chốt &amp; khóa danh sách ' + esc(p.nhom) + ' (' + esc(p.lop) + ')!</strong> Mã: <code>' + esc(id) + '</code> · ' + esc(timestamp) +
+          '. Danh sách đã bị khóa, muốn thay đổi hãy bấm <strong>Gửi yêu cầu Giáo viên sửa</strong>.'
+        );
+        return;
+      }
+
+      // Chế độ Google Sheets
+      const btn = byId("btn-submit");
+      btn.disabled = true;
+      btn.textContent = "Đang chốt & khóa nhóm...";
+      try {
+        const res = await api.postCloud({
+          action: "submit_p81_group",
+          lop: p.lop,
+          nhom: p.nhom,
+          nguoiNop: p.nguoiNop,
+          leader: p.leader,
+          leaderId: p.leaderId,
+          memberIds: p.memberIds,
+          members: p.members,
+          membersDetail: p.membersDetail,
+          maPhieu: "P8.1",
+          tenPhieu: ws.title,
+          tomTat,
+          fields
+        });
+        if (Array.isArray(res.groups)) availableGroups = res.groups;
+        localStorage.removeItem(draftKey("P8.1", p.lop, p.nhom));
+        if (!getStudentName()) {
+          renderStudentDropdown(p.nguoiNop);
+          saveProfile();
+        } else {
+          renderStudentDropdown();
+        }
+        pushLocalHistory({ id: res.id, timestamp: res.timestamp, lop: p.lop, nhom: p.nhom, nguoiNop: p.nguoiNop, maPhieu: "P8.1", tenPhieu: ws.title, tenDuAn: "" });
+        renderGroupDatalist();
+        renderP81();
+        refreshDraftDots();
+        showFeedback("ok",
+          '<strong>Chốt &amp; khóa danh sách ' + esc(p.nhom) + ' (' + esc(p.lop) + ') thành công!</strong> Mã xác nhận: <code>' + esc(res.id) + '</code> · ' +
+          'Thời gian: <strong>' + esc(res.timestamp) + '</strong>. Danh sách hiện đã khóa.'
+        );
+      } catch (err) {
+        showFeedback("err",
+          '<strong>Chưa chốt được nhóm:</strong> ' + esc(err.message || err)
+        );
+        await syncPublicMetaFromCloud();
+      } finally {
+        renderP81();
+      }
+    }
+
+    async function submitP81EditRequest() {
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const whoEl = byId("p81-req-who");
+      const reasonEl = byId("p81-req-reason");
+      const requester = whoEl ? whoEl.value.trim() : getStudentName();
+      const reason = reasonEl ? reasonEl.value.trim() : "";
+
+      if (!reason) {
+        showFeedback("err", "<strong>Thiếu lí do:</strong> Hãy nhập rõ nội dung hoặc thành viên cần Giáo viên chỉnh sửa.");
+        if (reasonEl) reasonEl.focus();
+        return;
+      }
+
+      const timestamp = todayVN() + " " + nowTimeVN();
+      if (!api.isCloudEnabled()) {
+        const localGroups = api.getLocalGroups();
+        const idx = localGroups.findIndex((g) =>
+          String(g.lop || "").trim().toLowerCase() === lop.toLowerCase() &&
+          String(g.name || "").trim().toLowerCase() === nhom.toLowerCase()
+        );
+        if (idx < 0) return;
+        localGroups[idx].editRequest = {
+          requester,
+          reason,
+          requestedAt: timestamp,
+          status: "Chờ GV xử lí"
+        };
+        api.saveLocalGroups(localGroups);
+        availableGroups = localGroups;
+        p81State.reqFormOpen = false;
+        renderP81();
+        showFeedback("ok", '<strong>Đã gửi yêu cầu sửa nhóm tới Giáo viên!</strong> Giáo viên sẽ xem yêu cầu trong mục <a href="quan-ly.html">Quản lý GV → Tab 3 (Quản lý Nhóm)</a> để mở khóa hoặc sửa giúp.');
+        return;
+      }
+
+      const btn = byId("p81-send-req-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "Đang gửi yêu cầu..."; }
+      try {
+        const res = await api.postCloud({
+          action: "request_group_edit",
+          lop, nhom, requester, reason
+        });
+        if (Array.isArray(res.groups)) availableGroups = res.groups;
+        p81State.reqFormOpen = false;
+        renderP81();
+        showFeedback("ok", '<strong>Đã gửi yêu cầu sửa nhóm lên hệ thống!</strong> Hãy báo Giáo viên kiểm tra mục Quản lý Nhóm để mở khóa hoặc chỉnh sửa.');
+      } catch (err) {
+        showFeedback("err", '<strong>Chưa gửi được yêu cầu:</strong> ' + esc(err.message || err));
+        if (btn) { btn.disabled = false; btn.textContent = "Gửi yêu cầu tới Giáo viên"; }
+      }
+    }
+
+    function selectWorksheet(letter) {
+      if (!worksheets[letter]) return;
+      currentLetter = letter;
+      saveProfile();
+
+      for (const btn of byId("sheet-picker").querySelectorAll("[data-letter]")) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.letter === letter));
+      }
+      const ws = worksheets[letter];
+      byId("ws-title").textContent = ws.title;
+      byId("submit-feedback").hidden = true;
+
+      if (letter === "P8.1") {
+        p81State.reqFormOpen = false;
+        loadP81DraftForCurrent();
+        renderP81();
+      } else {
+        byId("ws-badge").textContent = "Phụ lục " + letter;
+        byId("ws-subtitle").textContent = "Bấm vào các ô màu xanh nhạt để nhập chữ. Bài làm tự động lưu nháp khi em gõ.";
+        byId("btn-submit").disabled = false;
+        byId("btn-submit").textContent = "Nộp phiếu lên hệ thống";
+        byId("btn-clear-draft").hidden = false;
+        byId("btn-clear-draft").textContent = "Xóa nội dung phiếu này";
+        byId("worksheet-body").innerHTML = ws.html;
+
+        const raw = localStorage.getItem(draftKey(letter));
+        const st = byId("save-status");
+        if (raw) {
+          try {
+            const saved = JSON.parse(raw);
+            applyFields(byId("worksheet-body"), saved.fields);
+            st.textContent = "Đã mở nháp (" + (saved.savedAt || "trên máy này") + ")";
+            st.className = "save-status saved";
+          } catch {
+            st.textContent = "Sẵn sàng điền";
+            st.className = "save-status";
+          }
+        } else {
+          st.textContent = "Sẵn sàng điền";
+          st.className = "save-status";
+        }
+        syncHeaderBlanks(false);
+      }
+
+      refreshDraftDots();
+
+      const u = new URL(location.href);
+      u.searchParams.set("phieu", letter);
+      const lop = getSelectedClass();
+      if (lop) u.searchParams.set("lop", lop);
+      history.replaceState(null, "", u.toString());
+    }
+
+    function saveDraftNow() {
+      if (currentLetter === "P8.1") {
+        saveP81DraftNow();
+        return;
+      }
+      const fields = collectFields(byId("worksheet-body"));
+      const savedAt = nowTimeVN();
+      try {
+        localStorage.setItem(draftKey(currentLetter), JSON.stringify({
+          letter: currentLetter, lop: getSelectedClass(), nhom: getSelectedGroup(),
+          nguoiNop: getStudentName(), savedAt, fields
+        }));
+        const st = byId("save-status");
+        st.textContent = "Đã lưu nháp lúc " + savedAt;
+        st.className = "save-status saved";
+        refreshDraftDots();
+      } catch { }
+    }
+
+    function scheduleDraftSave() {
+      if (currentLetter === "P8.1") return;
+      byId("save-status").textContent = "Đang lưu nháp...";
+      byId("save-status").className = "save-status";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDraftNow, 250);
+    }
+
+    function buildSummary(fields) {
+      return fields.reduce((acc, f) => {
+        if (f.type === "checkbox") { if (f.value) acc.push("[x] " + f.label); }
+        else if (String(f.value || "").trim()) acc.push(f.label + ": " + String(f.value).trim());
+        return acc;
+      }, []).join("\n");
+    }
+
+    function extractProjectName(fields) {
+      const found = fields.find((f) => f.label === "Tên dự án" && f.value);
+      return found ? String(found.value).trim() : "";
+    }
+
+    function showFeedback(type, html) {
+      const el = byId("submit-feedback");
+      el.className = "banner no-print " + type;
+      const mascot = window.STARTUP_SVGS
+        ? (type === "ok" ? window.STARTUP_SVGS.happy : type === "err" ? window.STARTUP_SVGS.surprised : "")
+        : "";
+      el.innerHTML = mascot
+        ? '<div class="banner-with-mascot"><span style="flex:none" aria-hidden="true">' + mascot + '</span><div>' + html + '</div></div>'
+        : html;
+      el.hidden = false;
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderLocalHistory() {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { }
+      byId("history-count").textContent = String(list.length);
+      const box = byId("history-list");
+      if (!list.length) {
+        const icon = window.STARTUP_SVGS ? window.STARTUP_SVGS.thinking : "";
+        box.innerHTML = '<div class="empty-state">' + icon + '<p class="muted">Chưa có lượt nộp nào trên máy này.</p></div>';
+        return;
+      }
+      box.innerHTML = list.map((item) =>
+        '<div class="history-item">' +
+        '<div><strong>' + esc(item.lop) + ' · ' + esc(item.nhom) + '</strong> — ' + (item.maPhieu === "P8.1" ? 'Phiếu P8.1' : ('Phụ lục ' + esc(item.maPhieu))) + ' (' + esc(item.tenPhieu) + ')' +
+        (item.tenDuAn ? '<br><span class="muted">Dự án: ' + esc(item.tenDuAn) + '</span>' : '') + '</div>' +
+        '<div style="text-align:right"><span class="tag tag-yellow">Mã: ' + esc(item.id) + '</span>' +
+        '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(item.timestamp) + '</div></div>' +
+        '</div>'
+      ).join("");
+    }
+
+    function pushLocalHistory(entry) {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { }
+      list.unshift(entry);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 30))); } catch { }
+      renderLocalHistory();
+    }
+
+    async function submitWorksheet() {
+      if (currentLetter === "P8.1") {
+        openP81ConfirmDialog();
+        return;
+      }
+
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const nguoiNop = getStudentName();
+
+      if (!lop) { showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy chọn <strong>Lớp</strong> ở Bước 1."); byId("class-select").focus(); return; }
+      if (!nhom) { showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy nhập <strong>Nhóm</strong> ở Bước 1."); byId("group-input").focus(); return; }
+      if (!nguoiNop) { showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy chọn <strong>Họ tên học sinh nộp</strong> ở Bước 1."); byId("student-name").focus(); return; }
+
+      syncHeaderBlanks(false);
+      saveDraftNow();
+
+      const fields = collectFields(byId("worksheet-body"));
+      const filled = fields.filter((f) => f.type === "checkbox" ? f.value : String(f.value || "").trim() !== "").length;
+      if (filled <= 3 && !confirm("Phiếu hiện còn khá ít nội dung. Em có chắc muốn nộp ngay không?")) return;
+
+      const ws = worksheets[currentLetter];
+      const payload = {
+        action: "submit_worksheet",
+        lop, nhom, nguoiNop,
+        maPhieu: currentLetter,
+        tenPhieu: ws.title,
+        tenDuAn: extractProjectName(fields),
+        tomTat: buildSummary(fields),
+        fields
+      };
+
+      // Chế độ dùng thử cục bộ khi GV chưa gắn link Google Sheets
+      if (!api.isCloudEnabled()) {
+        const id = "LOCAL-" + currentLetter + "-" + Date.now().toString().slice(-5);
+        const timestamp = todayVN() + " " + nowTimeVN();
+        const localSubs = api.getLocalSubmissions();
+        localSubs.unshift({
+          id, timestamp, lop, nhom, nguoiNop,
+          maPhieu: currentLetter, tenPhieu: ws.title, tenDuAn: payload.tenDuAn,
+          gvStatus: "Chưa chấm", gvScore: "", gvComment: "",
+          tomTat: payload.tomTat, fields
+        });
+        api.saveLocalSubmissions(localSubs);
+        pushLocalHistory({ id, timestamp, lop, nhom, nguoiNop, maPhieu: currentLetter, tenPhieu: ws.title, tenDuAn: payload.tenDuAn });
+        showFeedback("ok",
+          '<strong>Đã lưu bài nộp (chế độ cục bộ trên máy này)!</strong> Mã: <code>' + esc(id) + '</code> · ' + esc(timestamp) +
+          '. Giáo viên có thể mở trang <a href="quan-ly.html">Quản lý hệ thống</a> trên cùng trình duyệt này để xem thử, hoặc gắn URL Google Sheets trong <code>assets/config.js</code> để thu bài từ nhiều máy.'
+        );
+        return;
+      }
+
+      const btn = byId("btn-submit");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi lên Google Sheets...";
+      try {
+        const res = await api.postCloud(payload);
+        pushLocalHistory({
+          id: res.id, timestamp: res.timestamp, lop, nhom, nguoiNop,
+          maPhieu: currentLetter, tenPhieu: ws.title, tenDuAn: payload.tenDuAn
+        });
+        showFeedback("ok",
+          '<strong>Nộp phiếu thành công!</strong> Mã xác nhận: <code>' + esc(res.id) + '</code> · ' +
+          'Thời gian: <strong>' + esc(res.timestamp) + '</strong> · Đã lưu vào sheet <code>' + esc(res.sheet || lop) + '</code>.'
+        );
+      } catch (err) {
+        showFeedback("err",
+          '<strong>Chưa gửi được lên máy chủ:</strong> ' + esc(err.message || err) +
+          '<br>Bản nháp vẫn an toàn trên máy. Hãy thử lại hoặc bấm <strong>Tải bản sao (.txt)</strong>.'
+        );
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Nộp phiếu lên hệ thống";
+      }
+    }
+
+    function downloadTxt() {
+      const lop = getSelectedClass() || "ChuaChonLop";
+      const nhom = getSelectedGroup() || "ChuaChonNhom";
+      const ws = worksheets[currentLetter];
+      let summaryText = "";
+
+      if (currentLetter === "P8.1") {
+        const rec = findGroupRecord(lop, nhom);
+        const detail = (rec && rec.locked && Array.isArray(rec.membersDetail) && rec.membersDetail.length)
+          ? rec.membersDetail
+          : buildP81MembersDetail(lop, p81State.memberIds, p81State.leaderId);
+        summaryText = detail.length
+          ? detail.map((m, i) => (i + 1) + ". " + m.name + " (" + m.dob + ") — " + m.role).join("\n")
+          : "(Chưa có thành viên)";
+      } else {
+        const fields = collectFields(byId("worksheet-body"));
+        summaryText = buildSummary(fields) || "(Chưa có nội dung)";
+      }
+
+      const text = [
+        "PHIẾU DỰ ÁN AI LỚP 6 — BẢN SAO LƯU",
+        "========================================",
+        (currentLetter === "P8.1" ? "Phiếu: " : "Phụ lục: ") + currentLetter + " · " + ws.title,
+        "Lớp: " + lop + " | Nhóm: " + nhom + " | Người nộp: " + (getStudentName() || "(Chưa ghi)"),
+        "Thời điểm tải: " + todayVN() + " " + nowTimeVN(),
+        "========================================",
+        "",
+        summaryText
+      ].join("\n");
+      const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = slug(lop) + "_" + slug(nhom) + "_" + slug(currentLetter) + ".txt";
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function syncPublicMetaFromCloud() {
+      const banner = byId("mode-banner");
+      if (!api.isCloudEnabled()) {
+        banner.hidden = false;
+        banner.innerHTML = '<div><strong>Chế độ dùng thử cục bộ:</strong> Chưa gắn link Google Sheets trong <code>assets/config.js</code>. Phiếu vẫn lưu nháp &amp; nộp thử cục bộ (xem được trong <a href="quan-ly.html">Quản lý hệ thống</a> trên cùng máy).</div>';
+        return;
+      }
+      banner.hidden = true;
+      try {
+        const meta = await api.getCloud({ action: "public_meta" });
+        if (Array.isArray(meta.classes) && meta.classes.length) {
+          availableClasses = meta.classes;
+          renderClassDropdown(getSelectedClass());
+        }
+        if (Array.isArray(meta.groups)) {
+          availableGroups = meta.groups;
+          renderGroupDatalist();
+          renderStudentDropdown();
+          if (currentLetter === "P8.1") {
+            loadP81DraftForCurrent();
+            renderP81();
+            refreshDraftDots();
+          } else {
+            syncHeaderBlanks(false);
+          }
+        }
+        byId("meta-sync-note").textContent = "Đã đồng bộ danh sách lớp & nhóm từ hệ thống GV";
+      } catch {
+        byId("meta-sync-note").textContent = "Đang dùng danh sách lớp mặc định";
+      }
+    }
+
+    // Khởi chạy
+    (function boot() {
+      initPicker();
+
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null"); } catch { }
+      const params = new URLSearchParams(location.search);
+      const urlLop = (params.get("lop") || "").trim();
+      const urlNhom = (params.get("nhom") || "").trim();
+      const urlPhieu = (params.get("phieu") || "").trim().toUpperCase();
+
+      let initialClass = saved ? (saved.classSelect === "__OTHER__" ? saved.classCustom : saved.classSelect) : "";
+      if (urlLop) initialClass = urlLop;
+      renderClassDropdown(initialClass);
+
+      if (saved && saved.group) byId("group-input").value = saved.group;
+      if (urlNhom) byId("group-input").value = urlNhom;
+
+      if (saved && saved.letter && worksheets[saved.letter]) currentLetter = saved.letter;
+      if (urlPhieu && worksheets[urlPhieu]) currentLetter = urlPhieu;
+
+      renderGroupDatalist();
+      renderStudentDropdown(saved && saved.studentName ? saved.studentName : "");
+      selectWorksheet(currentLetter);
+      renderLocalHistory();
+      syncPublicMetaFromCloud();
+
+      byId("class-select").addEventListener("change", () => {
+        byId("class-custom-wrap").hidden = byId("class-select").value !== "__OTHER__";
+        p81State.search = "";
+        const newLop = getSelectedClass();
+        const curGrp = getSelectedGroup();
+        if (curGrp && newLop && !getP81GroupSlots(newLop).some((s) => s.toLowerCase() === curGrp.toLowerCase())) {
+          byId("group-input").value = "";
+        }
+        renderStudentDropdown("");
+        saveProfile(); renderGroupDatalist(); selectWorksheet(currentLetter); syncHeaderBlanks(true);
+      });
+      byId("class-custom").addEventListener("input", () => {
+        renderStudentDropdown("");
+        saveProfile(); renderGroupDatalist();
+        if (currentLetter === "P8.1") renderP81();
+        else syncHeaderBlanks(true);
+        refreshDraftDots();
+      });
+      byId("group-input").addEventListener("change", () => {
+        saveProfile(); renderStudentDropdown(); selectWorksheet(currentLetter); syncHeaderBlanks(true);
+      });
+      byId("student-name").addEventListener("change", () => {
+        saveProfile(); syncHeaderBlanks(true);
+      });
+
+      // Ủy quyền sự kiện cho phiếu P8.1
+      byId("worksheet-body").addEventListener("click", (e) => {
+        if (currentLetter !== "P8.1") return;
+        const grpBtn = e.target.closest("[data-p81-group]");
+        if (grpBtn) {
+          byId("group-input").value = grpBtn.dataset.p81Group;
+          saveProfile();
+          byId("submit-feedback").hidden = true;
+          p81State.reqFormOpen = false;
+          loadP81DraftForCurrent();
+          renderStudentDropdown();
+          renderP81();
+          refreshDraftDots();
+          return;
+        }
+        const leaderBtn = e.target.closest("[data-p81-leader]");
+        if (leaderBtn) {
+          p81State.leaderId = leaderBtn.dataset.p81Leader;
+          saveP81DraftNow();
+          renderP81();
+          return;
+        }
+        const remBtn = e.target.closest("[data-p81-remove]");
+        if (remBtn) {
+          const sid = remBtn.dataset.p81Remove;
+          p81State.memberIds = p81State.memberIds.filter((id) => id !== sid);
+          if (p81State.leaderId === sid) p81State.leaderId = p81State.memberIds[0] || "";
+          saveP81DraftNow();
+          renderP81();
+          return;
+        }
+        if (e.target.closest("#p81-toggle-req-btn")) {
+          p81State.reqFormOpen = !p81State.reqFormOpen;
+          renderP81();
+          return;
+        }
+        if (e.target.closest("#p81-cancel-req-btn")) {
+          p81State.reqFormOpen = false;
+          renderP81();
+          return;
+        }
+        if (e.target.closest("#p81-send-req-btn")) {
+          submitP81EditRequest();
+          return;
+        }
+      });
+
+      byId("worksheet-body").addEventListener("input", (e) => {
+        if (currentLetter === "P8.1") {
+          if (e.target && e.target.id === "p81-search") {
+            p81State.search = e.target.value;
+            const grid = byId("p81-roster-grid");
+            if (grid) {
+              const lop = getSelectedClass();
+              grid.innerHTML = renderP81RosterCardsHtml(studentsApi.getRoster(lop), getTakenStudentsMap(lop, getSelectedGroup()));
+            }
+          }
+          return;
+        }
+        scheduleDraftSave();
+      });
+
+      byId("worksheet-body").addEventListener("change", (e) => {
+        if (currentLetter === "P8.1") {
+          const cb = e.target.closest("[data-p81-sid]");
+          if (!cb) return;
+          const sid = cb.dataset.p81Sid;
+          const lop = getSelectedClass();
+          const taken = getTakenStudentsMap(lop, getSelectedGroup());
+          if (taken.has(sid)) {
+            cb.checked = false;
+            return;
+          }
+          if (cb.checked) {
+            if (p81State.memberIds.length >= studentsApi.GROUP_MAX) {
+              cb.checked = false;
+              showFeedback("err", "<strong>Đã đạt tối đa " + studentsApi.GROUP_MAX + " thành viên!</strong> Mỗi nhóm chỉ được chọn 5–6 người.");
+              return;
+            }
+            if (!p81State.memberIds.includes(sid)) p81State.memberIds.push(sid);
+            if (!p81State.leaderId) p81State.leaderId = sid;
+          } else {
+            p81State.memberIds = p81State.memberIds.filter((id) => id !== sid);
+            if (p81State.leaderId === sid) p81State.leaderId = p81State.memberIds[0] || "";
+          }
+          byId("submit-feedback").hidden = true;
+          saveP81DraftNow();
+          renderP81();
+          return;
+        }
+        scheduleDraftSave();
+      });
+
+      byId("worksheet-body").addEventListener("beforeinput", (e) => {
+        const target = e.target.closest("[contenteditable]");
+        if (!target) return;
+        if (currentLetter === "B" && target.getAttribute("aria-label") === "Tên học sinh") {
+          e.preventDefault();
+          byId("student-name").focus();
+          return;
+        }
+        if (e.inputType !== "insertFromPaste") return;
+        const plain = e.dataTransfer?.getData("text/plain");
+        if (plain === undefined) return;
+        e.preventDefault();
+        document.execCommand("insertText", false, plain);
+      });
+
+      byId("p81-confirm-cancel").addEventListener("click", () => byId("p81-confirm-dialog").close());
+      byId("p81-confirm-ok").addEventListener("click", commitP81Lock);
+
+      byId("btn-submit").addEventListener("click", submitWorksheet);
+      byId("btn-download-txt").addEventListener("click", downloadTxt);
+      byId("btn-print").addEventListener("click", () => window.print());
+      byId("btn-clear-draft").addEventListener("click", () => {
+        if (currentLetter === "P8.1") {
+          const rec = findGroupRecord(getSelectedClass(), getSelectedGroup());
+          if (rec && rec.locked) return;
+          if (!confirm("Bỏ chọn toàn bộ thành viên đang chọn cho " + (getSelectedGroup() || "nhóm này") + "?")) return;
+          p81State.memberIds = [];
+          p81State.leaderId = "";
+          localStorage.removeItem(draftKey("P8.1"));
+          renderP81();
+          refreshDraftDots();
+          return;
+        }
+        if (!confirm("Xóa toàn bộ nội dung đang điền trên Phụ lục " + currentLetter + "?")) return;
+        localStorage.removeItem(draftKey(currentLetter));
+        selectWorksheet(currentLetter);
+        syncHeaderBlanks(true);
+      });
+    })();
+  </script>
+</body>
+
+</html>

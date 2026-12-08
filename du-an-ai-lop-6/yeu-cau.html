@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yêu cầu & Lộ trình Dự án AI lớp 6 theo phong cách Startup phẳng: bố cục gọn thoáng, ấn vào từng thẻ để xem hướng dẫn chi tiết & ví dụ minh họa.">
+<title>Yêu cầu &amp; Lộ trình · Dự án AI lớp 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Chỉ hiện nhãn "Ấn để xem chi tiết" khi hover ở 3 nhóm chính: 4 bước, 7 câu hỏi và 5 mốc lộ trình */
+[data-popup] { position: relative; cursor: pointer; }
+.step-card[data-popup]::after,
+.q-pill[data-popup]::after,
+.gantt-row-btn[data-popup]::after {
+  content: "Ấn để xem chi tiết";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+  z-index: 10;
+  white-space: nowrap;
+}
+.step-card[data-popup]:hover::after,
+.step-card[data-popup]:focus-visible::after,
+.q-pill[data-popup]:hover::after,
+.q-pill[data-popup]:focus-visible::after,
+.gantt-row-btn[data-popup]:hover::after,
+.gantt-row-btn[data-popup]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.q-pill[data-popup]::after {
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%) translateX(4px);
+}
+.q-pill[data-popup]:hover::after,
+.q-pill[data-popup]:focus-visible::after {
+  transform: translateY(-50%) translateX(0);
+}
+.gantt-row-btn[data-popup]::after {
+  top: -18px;
+  right: 8px;
+  transform: translateY(3px);
+}
+.gantt-row-btn[data-popup]:hover::after,
+.gantt-row-btn[data-popup]:focus-visible::after {
+  transform: translateY(0);
+}
+
+/* 4 bước phẳng */
+.step-card {
+  text-align: left;
+  font: inherit;
+  border: 0;
+  border-radius: var(--r-m);
+  padding: 22px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .15s ease;
+}
+.step-card:hover { transform: translateY(-2px); }
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.step-card h3 { font-size: 18px; font-weight: 700; }
+.step-card p { font-size: 15px; line-height: 1.48; }
+
+/* 7 câu hỏi theo component .pillrow chuẩn Startup */
+.q-list { display: grid; gap: 13px; margin-top: 20px; }
+.q-pill {
+  width: 100%;
+  text-align: left;
+  font: 600 15.5px var(--font);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: 12px 156px 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform .15s ease;
+}
+.q-pill:hover { transform: translateY(-2px); }
+.q-pill b {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.q-pill strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.32; }
+.q-pill span { display: block; font-size: 14px; font-weight: 500; color: color-mix(in srgb, var(--ink) 80%, transparent); }
+
+/* 11 nội dung 3 cột phẳng */
+.kp-cluster {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--r-m);
+  padding: 22px;
+  background: var(--paper);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  transition: transform .15s ease;
+}
+.kp-cluster:hover { transform: translateY(-2px); }
+.kp-items { list-style: none; padding: 0; display: grid; gap: 10px; }
+.kp-items li {
+  background: var(--cream);
+  border-radius: var(--r-s);
+  padding: 11px 13px;
+  font-size: 14.5px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.kp-items b {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Lộ trình Gantt & Thang điểm */
+.sub-box {
+  background: var(--paper);
+  border-radius: var(--r-m);
+  padding: 24px;
+}
+.dossier-box {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  border: 0;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: var(--r-m);
+  background: var(--tint-blue);
+  font-size: 15px;
+  display: block;
+}
+.rubric-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  margin-top: 18px;
+}
+.rubric-list { flex: 1; min-width: 210px; display: grid; gap: 10px; }
+.rubric-item {
+  width: 100%;
+  text-align: left;
+  font: 600 15px var(--font);
+  color: var(--ink);
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: var(--r-pill);
+  background: var(--cream);
+  transition: background .15s;
+}
+.rubric-item:hover { background: var(--yellow); }
+.rubric-callout {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  border: 0;
+  margin-top: 14px;
+  background: var(--green);
+  border-radius: var(--r-m);
+  padding: 13px 16px;
+  font-size: 14.5px;
+  display: block;
+}
+
+/* Nội dung bên trong Popup phẳng */
+.m-section {
+  background: var(--paper);
+  border-radius: var(--r-m);
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+}
+.m-section h4 { font-size: 15.5px; font-weight: 700; }
+.m-section ul, .m-section ol { padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
+.m-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.m-ex { border-radius: var(--r-m); padding: 12px 14px; font-size: 15px; line-height: 1.5; }
+.m-ex strong { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+.m-ex.ok { background: var(--tint-green); }
+.m-ex.no { background: var(--tint-coral); }
+.m-tip { background: var(--tint-blue); border-radius: var(--r-m); padding: 12px 14px; font-size: 15px; }
+.m-rubric-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: var(--r-s);
+  background: var(--paper);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .m-compare { grid-template-columns: 1fr; }
+  .q-pill { border-radius: var(--r-m); padding: 12px 14px; }
+  .q-pill[data-popup]::after { top: -10px; right: 10px; transform: translateY(4px); }
+  .q-pill[data-popup]:hover::after, .q-pill[data-popup]:focus-visible::after { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-card:hover, .q-pill:hover, .kp-cluster:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <span id="nav-mascot" aria-hidden="true"></span>
+    <span>Dự án AI lớp 6</span>
+  </a>
+  <nav class="nav-links" aria-label="Điều hướng chính">
+    <a class="link" href="index.html">Trang chủ</a>
+    <a class="link" href="yeu-cau.html" aria-current="page">Yêu cầu &amp; Lộ trình</a>
+    <a class="link" href="san-pham-mau.html">Sản phẩm mẫu</a>
+    <a class="link" href="danh-sach-phieu.html">Chọn phiếu (A–H)</a>
+    <a class="btn sm line" href="slides.html">Slide</a>
+    <a class="btn sm" href="quan-ly.html">Quản lý GV</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- KHỐI 1: 4 BƯỚC & 7 CÂU HỎI -->
+  <section class="board">
+    <div class="eyebrow">Yêu cầu dự án nhóm (5–6 học sinh)</div>
+    <h1 class="sec-title">Nhóm cần làm gì &amp; phải trả lời được câu hỏi nào?</h1>
+    <p class="sec-sub">Chọn một vấn đề <strong>đủ nhỏ và gần gũi</strong>. Tránh chọn quá rộng như “AI giúp học mọi môn”.</p>
+
+    <div class="grid g4" style="margin-top:18px">
+      <button type="button" class="step-card bg-pink" data-popup="step-1">
+        <span class="step-num">1</span>
+        <h3>Chọn vấn đề</h3>
+        <p>Xác định rõ <strong>người dùng</strong>, khó khăn cụ thể và dấu hiệu hoàn thành.</p>
+      </button>
+      <button type="button" class="step-card bg-coral" data-popup="step-2">
+        <span class="step-num">2</span>
+        <h3>Thiết kế luồng AI</h3>
+        <p>Vẽ sơ đồ 4 bước: <strong>Đầu vào → AI → Đầu ra → Người kiểm</strong> + tìm ≥ 2 nguồn đọc.</p>
+      </button>
+      <button type="button" class="step-card bg-blue" data-popup="step-3">
+        <span class="step-num">3</span>
+        <h3>Làm Bản 1 &amp; Thử</h3>
+        <p>Chọn Poster, Mind map, Storyboard hoặc Bản chạy thử. Minh họa đủ <strong>2 tình huống</strong>.</p>
+      </button>
+      <button type="button" class="step-card bg-green" data-popup="step-4">
+        <span class="step-num">4</span>
+        <h3>Sửa &amp; Nộp hồ sơ</h3>
+        <p>Sửa theo góp ý bạn bè, rà an toàn dữ liệu và tự chấm theo bảng 10 điểm.</p>
+      </button>
+    </div>
+
+    <h2 style="margin-top:28px;font-size:20px">7 câu hỏi sản phẩm BẮT BUỘC phải trả lời được</h2>
+    <div class="q-list">
+      <button type="button" class="q-pill bg-pink" data-popup="q-1"><b>01</b><div><strong>Nhóm em giúp ai? Giải quyết việc cụ thể nào?</strong><span>VD: Bạn An lớp 6 khó chọn đúng video ôn Toán trong danh sách nhiều chủ đề.</span></div></button>
+      <button type="button" class="q-pill bg-yellow" data-popup="q-2"><b>02</b><div><strong>Mục tiêu và dấu hiệu hoàn thành là gì?</strong><span>VD: Chọn được ≥ 1 video đúng bài và giải thích được căn cứ từ tiêu đề/mô tả.</span></div></button>
+      <button type="button" class="q-pill bg-blue" data-popup="q-3"><b>03</b><div><strong>AI nhận đầu vào gì? AI làm gì? Trả ra đầu ra gì?</strong><span>Nêu rõ dữ liệu mẫu nhập vào, việc AI xử lí và số lượng gợi ý trả về.</span></div></button>
+      <button type="button" class="q-pill bg-coral" data-popup="q-4"><b>04</b><div><strong>Ai kiểm tra kết quả AI và dựa vào căn cứ nào?</strong><span>Không ghi chung chung “em kiểm tra lại”. Phải nêu rõ tiêu chí đối chiếu.</span></div></button>
+      <button type="button" class="q-pill bg-green" data-popup="q-5"><b>05</b><div><strong>Khi AI gợi ý sai hoặc thiếu, xử lí ra sao?</strong><span>VD: Gợi ý lệch chủ đề → bỏ ngay; danh sách thiếu bài → đổi từ khóa hoặc hỏi GV.</span></div></button>
+      <button type="button" class="q-pill bg-pink" data-popup="q-6"><b>06</b><div><strong>Giới hạn là gì? Dữ liệu cá nhân nào KHÔNG thu thập?</strong><span>Chỉ dùng dữ liệu mẫu; không nhập họ tên thật, SĐT, địa chỉ, ảnh mặt.</span></div></button>
+      <button type="button" class="q-pill bg-yellow" data-popup="q-7"><b>07</b><div><strong>Lấy từ nguồn nào (N1, N2) và đã sửa gì từ Bản 1?</strong><span>Ghi ≥ 2 nguồn thực sự đã đọc (Phụ lục H) và ≥ 1 điểm đã chỉnh sửa (Phụ lục G).</span></div></button>
+    </div>
+  </section>
+
+  <!-- KHỐI 2: 11 NỘI DUNG BẮT BUỘC -->
+  <section class="board">
+    <div class="eyebrow">Bảng kiểm sản phẩm</div>
+    <h2 class="sec-title">11 nội dung bắt buộc phải có trên sản phẩm</h2>
+    <div class="grid g3" style="margin-top:16px">
+      <button type="button" class="kp-cluster" data-popup="kp-c1">
+        <span class="tag tag-pink">Cụm 1 · Nhu cầu (1–4)</span>
+        <ol class="kp-items">
+          <li><b>1</b><span>Tên dự án &amp; loại sản phẩm (<em>Ý tưởng minh họa</em> hay <em>Bản chạy thử</em>).</span></li>
+          <li><b>2</b><span>Vấn đề cụ thể cần giải quyết.</span></li>
+          <li><b>3</b><span>Người sử dụng trợ lí AI.</span></li>
+          <li><b>4</b><span>Mục tiêu &amp; dấu hiệu hoàn thành.</span></li>
+        </ol>
+      </button>
+      <button type="button" class="kp-cluster" data-popup="kp-c2">
+        <span class="tag tag-blue">Cụm 2 · Hoạt động AI (5–8)</span>
+        <ol class="kp-items">
+          <li><b>5</b><span>Dữ liệu đầu vào (dữ liệu mẫu).</span></li>
+          <li><b>6</b><span>Chức năng AI thực hiện.</span></li>
+          <li><b>7</b><span>Kết quả đầu ra của AI.</span></li>
+          <li><b>8</b><span>Hai lượt thử đối chiếu (1 đúng + 1 sai/thiếu).</span></li>
+        </ol>
+      </button>
+      <button type="button" class="kp-cluster" data-popup="kp-c3">
+        <span class="tag tag-green">Cụm 3 · Kiểm tra &amp; Nguồn (9–11)</span>
+        <ol class="kp-items">
+          <li><b>9</b><span>Ai kiểm tra, căn cứ đối chiếu và cách xử lí.</span></li>
+          <li><b>10</b><span>Giới hạn hệ thống &amp; dữ liệu cá nhân cần bảo vệ.</span></li>
+          <li><b>11</b><span>Nguồn thông tin &amp; tư liệu đã đọc (N1, N2…).</span></li>
+        </ol>
+      </button>
+    </div>
+  </section>
+
+  <!-- KHỐI 3: LỘ TRÌNH 4 MỐC & THANG ĐIỂM 10 -->
+  <section class="board">
+    <div class="eyebrow">Kế hoạch &amp; Đánh giá</div>
+    <h2 class="sec-title">Lộ trình 4 mốc nộp bài &amp; Thang 10 điểm</h2>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="sub-box">
+        <h3>Tiến độ Tiết 8 → Tiết 12</h3>
+        <div class="scroll" style="margin-top:12px">
+          <div class="gantt">
+            <span></span><span>T8</span><span>T9</span><span>T10</span><span>T11</span><span>T12</span>
+            <button type="button" class="gantt-row-btn" data-popup="ms-8"><span>Tiết 8</span><em style="grid-column:2/4;background:var(--pink)">Khởi động · P8.1–P8.3</em></button>
+            <button type="button" class="gantt-row-btn" data-popup="ms-9"><span>Tiết 9</span><em style="grid-column:3/5;background:var(--coral)">Mốc 1 · Kế hoạch (P9)</em></button>
+            <button type="button" class="gantt-row-btn" data-popup="ms-10"><span>Tiết 10</span><em style="grid-column:3/6;background:var(--blue)">Mốc 2 · Thiết kế &amp; Nguồn (P10)</em></button>
+            <button type="button" class="gantt-row-btn" data-popup="ms-11"><span>Tiết 11</span><em style="grid-column:4/7;background:var(--yellow)">Mốc 3 · Bản 1 &amp; Góp ý (P11)</em></button>
+            <button type="button" class="gantt-row-btn" data-popup="ms-12"><span>Tiết 12</span><em style="grid-column:5/7;background:var(--green)">Mốc 4 · Bản cuối (P12)</em></button>
+          </div>
+        </div>
+        <button type="button" class="dossier-box" data-popup="dossier-guide">
+          <strong>Hồ sơ cuối (6 món):</strong> Bản cuối + P12 tự chấm · Bản 1 &amp; góp ý · Nhật kí nhóm (G) · Danh sách nguồn ≥ 2 nguồn (H1) · Phiếu rà dữ liệu (H2) · Minh chứng chạy thử / Video 2–3 phút (theo yêu cầu GV).
+        </button>
+      </div>
+
+      <div class="sub-box">
+        <h3>5 tiêu chí chấm điểm (tối đa 10đ)</h3>
+        <div class="rubric-layout">
+          <div class="donut" role="img" aria-label="5 tiêu chí chấm điểm, mỗi tiêu chí 2 điểm, tổng 10 điểm">
+            <div class="donut-center">10 đ<small>5 × 2đ</small></div>
+          </div>
+          <div class="rubric-list">
+            <button type="button" class="rubric-item" data-popup="rub-1"><span><i class="chip" style="background:var(--pink)"></i>1. Vấn đề &amp; khả thi</span><span>0–2 đ</span></button>
+            <button type="button" class="rubric-item" data-popup="rub-2"><span><i class="chip" style="background:var(--blue)"></i>2. Chức năng &amp; chính xác</span><span>0–2 đ</span></button>
+            <button type="button" class="rubric-item" data-popup="rub-3"><span><i class="chip" style="background:var(--green)"></i>3. Con người &amp; an toàn</span><span>0–2 đ</span></button>
+            <button type="button" class="rubric-item" data-popup="rub-4"><span><i class="chip" style="background:var(--yellow)"></i>4. Sản phẩm &amp; nguồn</span><span>0–2 đ</span></button>
+            <button type="button" class="rubric-item" data-popup="rub-5"><span><i class="chip" style="background:var(--coral)"></i>5. Hợp tác &amp; chỉnh sửa</span><span>0–2 đ</span></button>
+          </div>
+        </div>
+        <button type="button" class="rubric-callout" data-popup="rub-all">
+          <strong>Mục 3 (Con người &amp; an toàn):</strong> <strong>0đ</strong> nếu thiếu kiểm tra/lộ dữ liệu · <strong>1đ</strong> nếu kiểm tra còn chung chung · <strong>2đ</strong> khi rõ căn cứ, cách xử lí và bảo vệ dữ liệu.
+        </button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px">
+      <a class="btn green" href="san-pham-mau.html">Xem Poster, Mind map, Storyboard mẫu →</a>
+      <a class="btn coral" href="danh-sach-phieu.html">Chọn phiếu để làm bài →</a>
+    </div>
+  </section>
+</main>
+
+<!-- POPUP CHI TIẾT PHẲNG CHUẨN STARTUP -->
+<dialog id="detail-modal" class="startup-modal" aria-labelledby="modal-title">
+  <div class="modal-head">
+    <div>
+      <span id="modal-badge" class="tag tag-yellow">Chi tiết</span>
+      <h2 id="modal-title">Tiêu đề</h2>
+    </div>
+    <form method="dialog"><button class="btn sm line" type="submit" aria-label="Đóng">✕ Đóng</button></form>
+  </div>
+  <div id="modal-body" class="modal-body"></div>
+  <div class="modal-foot">
+    <div id="modal-nav" class="row"></div>
+    <div id="modal-actions" class="row"></div>
+  </div>
+</dialog>
+
+<footer class="site-foot">
+  Dự án cuối môn Trí tuệ nhân tạo lớp 6 ·
+  <a href="index.html">Trang chủ</a> ·
+  <a href="san-pham-mau.html">Sản phẩm mẫu</a> ·
+  <a href="danh-sach-phieu.html">Chọn phiếu (A–H)</a> ·
+  <a href="quan-ly.html">Quản lý GV</a>
+</footer>
+
+<script src="assets/mascots.js"></script>
+<script>
+"use strict";
+if (window.STARTUP_SVGS) {
+  document.getElementById("nav-mascot").innerHTML = window.STARTUP_SVGS.logo;
+}
+
+const POPUPS = {
+  "step-1": {
+    group: ["step-1","step-2","step-3","step-4"],
+    badge: "Bước 1 / 4 · Chọn vấn đề & Đề tài vừa sức",
+    title: "Chọn một vấn đề nhỏ, cụ thể và rõ người dùng",
+    body: `
+      <div class="m-section">
+        <h4>Cần làm gì ở Bước 1?</h4>
+        <ul>
+          <li>Cả nhóm thảo luận tìm <strong>1 khó khăn thật</strong> trong học tập hoặc sinh hoạt lớp 6.</li>
+          <li>Xác định rõ <strong>ai là người dùng</strong> và <strong>dấu hiệu biết khi nào đã hoàn thành</strong>.</li>
+        </ul>
+      </div>
+      <div class="m-compare">
+        <div class="m-ex ok">
+          <strong>✓ 4 đề tài NÊN CHỌN (vừa sức):</strong>
+          1. Trợ lí gợi ý video ôn Toán (DS 7 video mẫu).<br>
+          2. Trợ lí ôn nghĩa 3 từ tiếng Anh lớp 6.<br>
+          3. Trợ lí phân loại rác giấy / nhựa ở lớp.<br>
+          4. Trợ lí kiểm tra bước tính cộng phân số.
+        </div>
+        <div class="m-ex no">
+          <strong>✗ 3 kiểu đề tài CẦN TRÁNH:</strong>
+          1. Quá rộng: “AI giúp học giỏi mọi môn”.<br>
+          2. Sai mục đích: “AI viết hộ nguyên bài văn”.<br>
+          3. Kém an toàn: “AI thu thập họ tên, SĐT cả lớp”.
+        </div>
+      </div>
+      <div class="m-tip"><strong>Mẹo:</strong> Dùng phiếu <strong>P8.2 (Phụ lục A)</strong> ở Tiết 8 để ghi ngắn gọn từng cụm từ khóa.</div>
+    `,
+    actions: [{ label: "Mở phiếu A (P8.2) ↗", href: "phieu.html?phieu=A", blank: true, cls: "" }]
+  },
+  "step-2": {
+    group: ["step-1","step-2","step-3","step-4"],
+    badge: "Bước 2 / 4 · Thiết kế luồng AI",
+    title: "Vẽ sơ đồ 4 bước AI & Đọc tối thiểu 2 nguồn uy tín",
+    body: `
+      <div class="m-section">
+        <h4>Sơ đồ 4 bước bắt buộc phải rõ từng ô:</h4>
+        <ol>
+          <li><strong>Đầu vào:</strong> Dữ liệu mẫu người dùng đưa vào (VD: chủ đề “Phân số” + danh sách 7 video mẫu).</li>
+          <li><strong>AI xử lí:</strong> AI làm việc gì (VD: phân loại chủ đề &amp; xếp hạng độ khớp từ khóa).</li>
+          <li><strong>Đầu ra:</strong> Kết quả AI gợi ý (VD: tối đa 3 video có tiêu đề, mô tả hoặc báo thiếu).</li>
+          <li><strong>Con người kiểm tra:</strong> Ai kiểm, so sánh với căn cứ nào và xử lí thế nào khi AI sai/thiếu.</li>
+        </ol>
+      </div>
+      <div class="m-tip"><strong>Ví dụ gắn nguồn chuẩn (Phụ lục H1):</strong> Mở đọc thật <code>[N1]</code> Khan Academy (quy đồng phân số) và <code>[N2]</code> UNICEF VN (an toàn mạng), ghi rõ chi tiết đã dùng trong sản phẩm.</div>
+    `,
+    actions: [
+      { label: "Mở phiếu D (P10) ↗", href: "phieu.html?phieu=D", blank: true, cls: "line" },
+      { label: "Mở phiếu H (Nguồn) ↗", href: "phieu.html?phieu=H", blank: true, cls: "" }
+    ]
+  },
+  "step-3": {
+    group: ["step-1","step-2","step-3","step-4"],
+    badge: "Bước 3 / 4 · Làm Bản 1 & Chọn hình thức",
+    title: "Chọn hình thức phù hợp & Minh họa đủ 2 tình huống đối chiếu",
+    body: `
+      <table class="st-table">
+        <thead><tr><th>Hình thức</th><th>Nên chọn khi</th><th>Giấy / Máy</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Poster A4</strong></td><td>Muốn nhìn trọn ý tưởng trên 1 trang có sơ đồ, biểu đồ.</td><td>Giấy A4 / Máy</td></tr>
+          <tr><td><strong>Mind map</strong></td><td>Thích vẽ 6 nhánh màu, dùng từ khóa ngắn (2–5 chữ).</td><td>Giấy ngang / Máy</td></tr>
+          <tr><td><strong>Storyboard</strong></td><td>Thích vẽ truyện tranh 6 khung có bóng thoại.</td><td>Giấy A4 / Máy</td></tr>
+          <tr><td><strong>Bản chạy thử</strong></td><td>Có máy tính chạy công cụ GV cho phép với dữ liệu mẫu.</td><td>Cần máy tính</td></tr>
+        </tbody>
+      </table>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Lượt 1 (Đúng):</strong> Nhập “Cộng phân số” → V01 “Cộng hai phân số” (mô tả quy đồng [N1]) → An đọc &amp; <strong>Giữ V01</strong>.</div>
+        <div class="m-ex no"><strong>✗ Lượt 2 (Sai/Thiếu):</strong> Nhập “An toàn mạng” → Thẻ lệch V04 “Cài trò chơi mới” → An <strong>Loại bỏ &amp; Hỏi GV</strong>.</div>
+      </div>
+    `,
+    actions: [
+      { label: "Xem 4 sản phẩm mẫu", href: "san-pham-mau.html", cls: "green" },
+      { label: "Mở phiếu E (P11) ↗", href: "phieu.html?phieu=E", blank: true, cls: "" }
+    ]
+  },
+  "step-4": {
+    group: ["step-1","step-2","step-3","step-4"],
+    badge: "Bước 4 / 4 · Sửa & Nộp hồ sơ cuối",
+    title: "Nhận góp ý, chỉnh sửa Bản cuối, rà an toàn & tự chấm",
+    body: `
+      <div class="m-section">
+        <h4>4 việc bắt buộc ở chặng về đích:</h4>
+        <ol>
+          <li><strong>Giữ nguyên Bản 1</strong> và ghi ít nhất 1 chỉnh sửa kèm lí do từ Bản 1 sang Bản cuối vào <strong>Phụ lục G2</strong>.</li>
+          <li>Ghi phần việc từng thành viên đã làm vào <strong>Nhật kí G1</strong>.</li>
+          <li>Rà dữ liệu cá nhân trên <strong>Phụ lục H2</strong>: xóa/che tên thật, SĐT, thông báo riêng; kiểm tra mở được tệp/link.</li>
+          <li>Tự chấm 5 tiêu chí (0–2đ) kèm vị trí minh chứng trong <strong>P12 (Phụ lục F)</strong>.</li>
+        </ol>
+      </div>
+      <div class="m-tip"><strong>Ví dụ chỉnh sửa tốt ở G2:</strong> Bản 1 khung 5 mới ghi “An bỏ V04”. Bản cuối sửa thành: “An so tiêu đề ‘Cài trò chơi mới’ với chủ đề ‘An toàn mạng’, thấy lệch nên loại và hỏi GV.”</div>
+    `,
+    actions: [
+      { label: "Mở phiếu G (Nhật kí) ↗", href: "phieu.html?phieu=G", blank: true, cls: "line" },
+      { label: "Mở phiếu F (P12) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" }
+    ]
+  },
+
+  "q-1": {
+    group: ["q-1","q-2","q-3","q-4","q-5","q-6","q-7"],
+    badge: "Câu hỏi 01 / 07 · Người dùng & Vấn đề",
+    title: "Nhóm em giúp ai? Giải quyết việc cụ thể nào?",
+    body: `
+      <div class="m-section"><h4>Giải thích dễ hiểu:</h4><p>Chỉ rõ đối tượng sử dụng (học sinh lớp 6, bạn ôn kiểm tra 15 phút…) và tình huống khó khăn cụ thể đang gặp phải.</p></div>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Ví dụ ĐẠT:</strong> Bạn An (lớp 6) có danh sách 7 video nhiều môn lẫn giải trí, mất thời gian tìm đúng bài cộng phân số để ôn.</div>
+        <div class="m-ex no"><strong>✗ Chưa đạt:</strong> “Giúp mọi người học tốt hơn bằng AI” (quá chung chung, không rõ khó khăn gì).</div>
+      </div>
+      <div class="m-tip"><strong>Đặt ở đâu trên sản phẩm?</strong> Ô Nhu cầu trên Poster · Nhánh 1 Mind map · Khung 1 Storyboard.</div>
+    `
+  },
+  "q-2": {
+    group: ["q-1","q-2","q-3","q-4","q-5","q-6","q-7"],
+    badge: "Câu hỏi 02 / 07 · Mục tiêu & Dấu hiệu xong",
+    title: "Mục tiêu và dấu hiệu hoàn thành là gì?",
+    body: `
+      <div class="m-section"><h4>Giải thích dễ hiểu:</h4><p>Dấu hiệu hoàn thành là kết quả cụ thể nhìn thấy hoặc kiểm chứng được ngay sau khi dùng trợ lí.</p></div>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Ví dụ ĐẠT:</strong> Nếu danh sách có bài đúng chủ đề, An chọn được ≥ 1 video phù hợp và nêu rõ căn cứ từ tiêu đề/mô tả.</div>
+        <div class="m-ex no"><strong>✗ Chưa đạt:</strong> “Giúp An đạt điểm 10 cuối kỳ” (không đo được ngay trong một lượt dùng trợ lí).</div>
+      </div>
+    `
+  },
+  "q-3": {
+    group: ["q-1","q-2","q-3","q-4","q-5","q-6","q-7"],
+    badge: "Câu hỏi 03 / 07 · Luồng hoạt động AI",
+    title: "AI nhận đầu vào gì? AI làm gì? Trả ra đầu ra gì?",
+    body: `
+      <div class="m-section"><h4>Giải thích dễ hiểu:</h4><p>Tách rõ 3 khâu liên tiếp bằng mũi tên: <strong>Đầu vào → AI xử lí → Đầu ra</strong>. Dùng dữ liệu mẫu và nhấn mạnh AI chỉ “gợi ý”.</p></div>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Ví dụ ĐẠT:</strong> <em>Đầu vào:</em> Chủ đề “Cộng phân số” + DS 7 video mẫu → <em>AI:</em> Phân loại &amp; xếp khớp từ → <em>Đầu ra:</em> Tối đa 3 gợi ý (hoặc báo thiếu).</div>
+        <div class="m-ex no"><strong>✗ Chưa đạt:</strong> “Nhập bài vào rồi AI tự hiểu hết và đưa đáp án đúng 100%”.</div>
+      </div>
+    `
+  },
+  "q-4": {
+    group: ["q-1","q-2","q-3","q-4","q-5","q-6","q-7"],
+    badge: "Câu hỏi 04 / 07 · Con người kiểm tra",
+    title: "Ai kiểm tra kết quả AI và dựa vào căn cứ nào?",
+    body: `
+      <div class="m-section"><h4>Giải thích dễ hiểu:</h4><p>Phải nêu rõ <strong>ai là người kiểm</strong> và <strong>đối chiếu với căn cứ nào</strong> (tiêu đề, mô tả, bảng từ SGK, phép tính thật…).</p></div>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Ví dụ ĐẠT:</strong> An so chủ đề cần ôn với <em>tiêu đề</em> và <em>phần mô tả</em> video (thấy đúng từ khóa “quy đồng mẫu số”).</div>
+        <div class="m-ex no"><strong>✗ Chưa đạt:</strong> “Em sẽ kiểm tra lại cho chắc” (chưa nói kiểm bằng cách nào).</div>
+      </div>
+    `
+  },
+  "q-5": {
+    group: ["q-1","q-2","q-3","q-4","q-5","q-6","q-7"],
+    badge: "Câu hỏi 05 / 07 · Xử lí khi sai hoặc thiếu",
+    title: "Khi AI gợi ý sai hoặc thiếu, xử lí ra sao?",
+    body: `
+      <div class="m-section"><h4>Giải thích dễ hiểu:</h4><p>Bắt buộc minh họa đủ <strong>2 lượt</strong>: 1 lượt AI đúng (Giữ) và 1 lượt AI gợi ý lệch/thiếu (Bỏ &amp; hành động thay thế).</p></div>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Ví dụ ĐẠT:</strong> Nhập “An toàn mạng” thấy thẻ lệch <em>V04 · Cài trò chơi mới</em> → An <strong>loại ngay</strong>, đổi từ khóa hoặc <strong>hỏi Thầy/Cô</strong>.</div>
+        <div class="m-ex no"><strong>✗ Chưa đạt:</strong> Chỉ minh họa 1 lượt AI gợi ý đúng, không có tình huống sai/thiếu.</div>
+      </div>
+    `
+  },
+  "q-6": {
+    group: ["q-1","q-2","q-3","q-4","q-5","q-6","q-7"],
+    badge: "Câu hỏi 06 / 07 · Giới hạn & An toàn dữ liệu",
+    title: "Giới hạn là gì? Dữ liệu cá nhân nào KHÔNG thu thập?",
+    body: `
+      <div class="m-section"><h4>Giải thích dễ hiểu:</h4><p>Nêu trung thực điểm yếu của trợ lí và cam kết không đưa dữ liệu cá nhân thật vào công cụ AI.</p></div>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Ví dụ ĐẠT:</strong> <em>Giới hạn:</em> DS 7 video nhỏ dễ thiếu bài. <em>An toàn:</em> Chỉ nhập chủ đề học; KHÔNG nhập họ tên thật, lớp/trường, SĐT, địa chỉ, ảnh mặt [N2].</div>
+        <div class="m-ex no"><strong>✗ Chưa đạt:</strong> Quên ghi giới hạn hoặc ảnh chụp màn hình còn lộ SĐT, tên tài khoản, thông báo riêng tư.</div>
+      </div>
+    `
+  },
+  "q-7": {
+    group: ["q-1","q-2","q-3","q-4","q-5","q-6","q-7"],
+    badge: "Câu hỏi 07 / 07 · Nguồn & Chỉnh sửa",
+    title: "Lấy từ nguồn nào (N1, N2) và đã sửa gì từ Bản 1?",
+    body: `
+      <div class="m-section"><h4>Giải thích dễ hiểu:</h4><p>Ghi ≥ 2 nguồn thực sự đã mở đọc vào Phụ lục H1 và lưu lại Bản 1 để chứng minh nhóm có tiếp thu góp ý, chỉnh sửa ở Phụ lục G2.</p></div>
+      <div class="m-compare">
+        <div class="m-ex ok"><strong>✓ Ví dụ ĐẠT:</strong> <code>[N1]</code> Khan Academy (quy đồng V01), <code>[N2]</code> UNICEF VN (an toàn). Sửa: Bản 1 khung 5 chỉ ghi “bỏ”; Bản cuối thêm bước so tiêu đề với chủ đề.</div>
+        <div class="m-ex no"><strong>✗ Chưa đạt:</strong> Ghi nguồn là “Google / ChatGPT” hoặc không có Bản 1 và không có dòng sửa nào.</div>
+      </div>
+    `,
+    actions: [
+      { label: "Mở phiếu G (Chỉnh sửa) ↗", href: "phieu.html?phieu=G", blank: true, cls: "line" },
+      { label: "Mở phiếu H (Nguồn) ↗", href: "phieu.html?phieu=H", blank: true, cls: "" }
+    ]
+  },
+
+  "kp-c1": {
+    group: ["kp-c1","kp-c2","kp-c3"],
+    badge: "Bảng kiểm 11 nội dung · Cụm 1 (Mục 1–4)",
+    title: "Cụm 1: Nhu cầu, Người dùng & Mục tiêu (kèm ví dụ)",
+    body: `
+      <table class="st-table">
+        <thead><tr><th>#</th><th>Nội dung cần có</th><th>Ví dụ minh họa đạt chuẩn</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Tên dự án &amp; loại sản phẩm</td><td>Trợ lí gợi ý video ôn tập · <em>Ý tưởng minh họa</em>.</td></tr>
+          <tr><td><strong>2</strong></td><td>Vấn đề cụ thể</td><td>Danh sách nhiều video lẫn giải trí nên khó chọn đúng bài.</td></tr>
+          <tr><td><strong>3</strong></td><td>Người sử dụng</td><td>Bạn An, học sinh lớp 6 tự ôn Toán.</td></tr>
+          <tr><td><strong>4</strong></td><td>Mục tiêu &amp; dấu hiệu xong</td><td>Chọn được ≥ 1 video đúng chủ đề &amp; nêu rõ căn cứ từ mô tả.</td></tr>
+        </tbody>
+      </table>
+      <div class="m-tip"><strong>Vị trí đặt gợi ý:</strong> Đầu trang + ô Nhu cầu của Poster · Nhánh 1 Mind map · Khung 1 Storyboard.</div>
+    `
+  },
+  "kp-c2": {
+    group: ["kp-c1","kp-c2","kp-c3"],
+    badge: "Bảng kiểm 11 nội dung · Cụm 2 (Mục 5–8)",
+    title: "Cụm 2: Luồng hoạt động AI & Hai lượt thử (kèm ví dụ)",
+    body: `
+      <table class="st-table">
+        <thead><tr><th>#</th><th>Nội dung cần có</th><th>Ví dụ minh họa đạt chuẩn</th></tr></thead>
+        <tbody>
+          <tr><td><strong>5</strong></td><td>Dữ liệu đầu vào (mẫu)</td><td>Chủ đề “Cộng phân số” + danh sách 7 video mẫu.</td></tr>
+          <tr><td><strong>6</strong></td><td>Chức năng AI thực hiện</td><td>Phân loại chủ đề &amp; xếp video theo độ khớp từ khóa.</td></tr>
+          <tr><td><strong>7</strong></td><td>Kết quả đầu ra</td><td>Tối đa 3 gợi ý (hoặc báo chưa có video phù hợp).</td></tr>
+          <tr><td><strong>8</strong></td><td>Hai lượt thử đối chiếu</td><td>Lượt 1 “Cộng phân số” (Giữ V01) · Lượt 2 “An toàn mạng” (Bỏ V04).</td></tr>
+        </tbody>
+      </table>
+    `,
+    actions: [{ label: "Xem Poster mẫu đủ 11 mục →", href: "san-pham-mau.html?mau=poster", cls: "green" }]
+  },
+  "kp-c3": {
+    group: ["kp-c1","kp-c2","kp-c3"],
+    badge: "Bảng kiểm 11 nội dung · Cụm 3 (Mục 9–11)",
+    title: "Cụm 3: Kiểm tra của con người, An toàn & Nguồn (kèm ví dụ)",
+    body: `
+      <table class="st-table">
+        <thead><tr><th>#</th><th>Nội dung cần có</th><th>Ví dụ minh họa đạt chuẩn</th></tr></thead>
+        <tbody>
+          <tr><td><strong>9</strong></td><td>Kiểm tra &amp; xử lí</td><td>An so tiêu đề &amp; mô tả với chủ đề; lệch thì bỏ, thiếu thì hỏi GV.</td></tr>
+          <tr><td><strong>10</strong></td><td>Giới hạn &amp; an toàn dữ liệu</td><td>DS nhỏ dễ thiếu bài; không nhập tên thật, SĐT, địa chỉ, ảnh mặt.</td></tr>
+          <tr><td><strong>11</strong></td><td>Nguồn đã đọc (N1, N2…)</td><td>[N1] Khan Academy (quy đồng V01) · [N2] UNICEF VN (an toàn).</td></tr>
+        </tbody>
+      </table>
+    `,
+    actions: [{ label: "Mở phiếu H (Nguồn & Rà dữ liệu) ↗", href: "phieu.html?phieu=H", blank: true, cls: "" }]
+  },
+
+  "ms-8": {
+    group: ["ms-8","ms-9","ms-10","ms-11","ms-12"],
+    badge: "Chặng 0 · Tiết 8 (Tại lớp · 45 phút)",
+    title: "Khởi động: Chốt ý tưởng nhóm & Bàn giao công việc",
+    body: `
+      <div class="m-section">
+        <h4>Các việc cần làm ngay trên lớp:</h4>
+        <ul>
+          <li><strong>7 phút (P8.2):</strong> Chốt vấn đề, người dùng, vẽ nhanh sơ đồ 4 bước, ghi cách xử lí lỗi &amp; dữ liệu không thu thập.</li>
+          <li><strong>2 phút cá nhân (P8.3 phần A):</strong> Mỗi bạn tự trả lời 3 câu hỏi để bảo đảm ai cũng hiểu dự án.</li>
+          <li><strong>3 phút nhóm (P8.3 phần B):</strong> Chốt hình thức (giấy/máy), ghi việc đầu tiên từng bạn và hạn nộp của GV.</li>
+        </ul>
+      </div>
+      <div class="m-ex ok"><strong>✓ Ví dụ hoàn thành tốt Tiết 8:</strong> Nhóm 2 chọn làm <em>Poster A4 giấy</em> về “Trợ lí gợi ý video ôn tập”. Việc đầu tiên: An hỏi 4 bạn về nhu cầu; Bình đọc nguồn Khan Academy; Chi phác khung Poster; Dũng kiểm mục an toàn.</div>
+    `,
+    actions: [
+      { label: "Mở phiếu A (P8.2) ↗", href: "phieu.html?phieu=A", blank: true, cls: "coral" },
+      { label: "Mở phiếu B (P8.3) ↗", href: "phieu.html?phieu=B", blank: true, cls: "" }
+    ]
+  },
+  "ms-9": {
+    group: ["ms-8","ms-9","ms-10","ms-11","ms-12"],
+    badge: "Mốc 1 · Tiết 9 (Tại nhà · ~45 phút)",
+    title: "Hoàn thiện Kế hoạch & Thu thập dẫn chứng nhu cầu",
+    body: `
+      <div class="m-section">
+        <h4>Các việc nhóm cần làm ở Mốc 1:</h4>
+        <ul>
+          <li>Đọc lại góp ý Tiết 8, <strong>thu hẹp vấn đề</strong> nếu còn quá rộng.</li>
+          <li>Thu thập <strong>1 dẫn chứng thật về nhu cầu</strong> (hỏi nhanh 3–4 bạn cùng lớp hoặc ghi lại 1 lần tìm nhầm video).</li>
+          <li>Ghi rõ phân công, thời hạn và <strong>phương án giấy nếu thiếu thiết bị</strong>.</li>
+          <li>Tự kiểm tiến độ theo 4 tiêu chí trong phiếu <strong>P9 (Phụ lục C)</strong>, ghi rõ vị trí minh chứng.</li>
+        </ul>
+      </div>
+      <div class="m-ex ok"><strong>✓ Ví dụ dẫn chứng nhu cầu đạt chuẩn:</strong> “Nhóm hỏi 4 bạn lớp 6A1: có 3/4 bạn mất hơn 10 phút tìm video ôn Toán vì bị lẫn nhiều clip giải trí (ghi ở trang 1 sổ nháp nhóm).”</div>
+    `,
+    actions: [{ label: "Mở phiếu C (P9) ↗", href: "phieu.html?phieu=C", blank: true, cls: "" }]
+  },
+  "ms-10": {
+    group: ["ms-8","ms-9","ms-10","ms-11","ms-12"],
+    badge: "Mốc 2 · Tiết 10 (Tại nhà · ~45 phút)",
+    title: "Tìm ≥ 2 nguồn đã đọc & Phác thảo thiết kế sản phẩm",
+    body: `
+      <div class="m-section">
+        <h4>Các việc nhóm cần làm ở Mốc 2:</h4>
+        <ul>
+          <li>Mở và đọc thật tối thiểu <strong>2 nguồn uy tín</strong> (SGK, Khan Academy, UNICEF, Code.org…). Ghi đủ tên, tác giả/đơn vị, trang/link vào <strong>Phụ lục H1</strong> với mã <code>N1</code>, <code>N2</code>.</li>
+          <li>Gắn mỗi nguồn với <strong>một chi tiết cụ thể</strong> dùng trong sản phẩm.</li>
+          <li>Hoàn thiện <strong>sơ đồ 4 bước</strong>, phác thảo bố cục sản phẩm và cách xử lí khi AI sai/thiếu rồi nghiệm thu ở <strong>P10 (Phụ lục D)</strong>.</li>
+        </ul>
+      </div>
+      <div class="m-ex ok"><strong>✓ Ví dụ gắn nguồn đúng chuẩn:</strong> <code>[N1]</code> Khan Academy (Cộng phân số khác mẫu) → dùng ý “quy đồng mẫu số” viết mô tả video V01 ở ô Ví dụ trên Poster.</div>
+    `,
+    actions: [
+      { label: "Mở phiếu D (P10) ↗", href: "phieu.html?phieu=D", blank: true, cls: "" },
+      { label: "Mở phiếu H (Nguồn H1) ↗", href: "phieu.html?phieu=H", blank: true, cls: "line" }
+    ]
+  },
+  "ms-11": {
+    group: ["ms-8","ms-9","ms-10","ms-11","ms-12"],
+    badge: "Mốc 3 · Tiết 11 (Tại nhà · ~45 phút)",
+    title: "Hoàn thiện Bản 1 & Xin ít nhất 1 góp ý cụ thể",
+    body: `
+      <div class="m-section">
+        <h4>Các việc nhóm cần làm ở Mốc 3:</h4>
+        <ul>
+          <li>Hoàn thành <strong>Bản 1 có thể mở hoặc đọc được</strong> (đủ vấn đề, người dùng, chức năng AI, ví dụ kiểm tra, giới hạn và nguồn).</li>
+          <li><strong>Giữ nguyên Bản 1</strong> (chụp ảnh / lưu bản sao) — không xóa mất Bản 1!</li>
+          <li>Nhờ 1 nhóm bạn hoặc người thân xem Bản 1 và ghi lại <strong>ít nhất 1 góp ý cụ thể</strong>.</li>
+          <li>Cập nhật phần việc từng bạn vào <strong>Nhật kí G1</strong> và nghiệm thu trên <strong>P11 (Phụ lục E)</strong>.</li>
+        </ul>
+      </div>
+      <div class="m-ex ok"><strong>✓ Ví dụ góp ý cụ thể:</strong> “Nhóm 3 góp ý: Khung 5 Storyboard mới ghi ‘An bỏ V04’, nên ghi thêm An đã đọc tiêu đề thấy lệch chủ đề An toàn mạng.”</div>
+    `,
+    actions: [
+      { label: "Mở phiếu E (P11) ↗", href: "phieu.html?phieu=E", blank: true, cls: "" },
+      { label: "Mở phiếu G (Nhật kí G1) ↗", href: "phieu.html?phieu=G", blank: true, cls: "line" }
+    ]
+  },
+  "ms-12": {
+    group: ["ms-8","ms-9","ms-10","ms-11","ms-12"],
+    badge: "Mốc 4 · Tiết 12 (Tại nhà · ~45 phút)",
+    title: "Chỉnh sửa Bản cuối, Rà an toàn dữ liệu & Tự chấm điểm",
+    body: `
+      <div class="m-section">
+        <h4>Các việc nhóm cần làm ở Mốc 4 (về đích):</h4>
+        <ul>
+          <li>Sửa Bản 1 thành <strong>Bản cuối</strong> theo góp ý nhận được, ghi rõ <em>Trước sửa → Góp ý → Sau sửa → Lí do</em> vào <strong>Bảng G2 (Phụ lục G)</strong>.</li>
+          <li>Hoàn thành <strong>Phiếu rà dữ liệu cá nhân H2 (Phụ lục H)</strong>: xóa/che tên thật, SĐT, ảnh mặt, thông báo riêng; thử mở lại link/tệp.</li>
+          <li>Cả nhóm tự chấm 5 tiêu chí kèm vị trí minh chứng vào <strong>P12 (Phụ lục F)</strong> và nộp trọn bộ 6 món hồ sơ cuối.</li>
+        </ul>
+      </div>
+      <div class="m-ex ok"><strong>✓ Ví dụ 1 dòng sửa ở G2:</strong> <em>Bản 1 (khung 5):</em> “An bỏ video”. → <em>Góp ý:</em> Chưa rõ căn cứ. → <em>Bản cuối:</em> “An so tiêu đề ‘Cài trò chơi mới’ với chủ đề ‘An toàn mạng’, thấy lệch nên bỏ và hỏi GV.”</div>
+    `,
+    actions: [
+      { label: "Mở phiếu F (P12 & Tự chấm) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" },
+      { label: "Xem 6 món hồ sơ cuối", popup: "dossier-guide", cls: "green" }
+    ]
+  },
+
+  "dossier-guide": {
+    badge: "Hồ sơ nộp cuối (Tiết 12)",
+    title: "Trọn bộ 6 món hồ sơ cuối & 4 điều rà nhanh trước khi nộp",
+    body: `
+      <div class="m-section">
+        <h4>6 món trong bộ hồ sơ nộp cuối:</h4>
+        <ol>
+          <li><strong>Sản phẩm Bản cuối + P12 (Phụ lục F)</strong> có bảng tự chấm 5 tiêu chí.</li>
+          <li><strong>Bản 1 &amp; Góp ý đã nhận</strong> để đối chiếu quá trình chỉnh sửa.</li>
+          <li><strong>Nhật kí đóng góp &amp; Chỉnh sửa (Phụ lục G: G1 + G2).</strong></li>
+          <li><strong>Danh sách nguồn ≥ 2 nguồn đã đọc (Phụ lục H1)</strong> khớp mã N1, N2.</li>
+          <li><strong>Phiếu rà dữ liệu cá nhân &amp; quyền xem (Phụ lục H2).</strong></li>
+          <li><strong>Minh chứng bổ sung (nếu có):</strong> ảnh/nhật kí lượt thử (nếu làm bản chạy thử) hoặc video 2–3 phút theo yêu cầu GV ở P8.3.</li>
+        </ol>
+      </div>
+      <div class="m-tip">
+        <strong>✓ Rà nhanh trước khi nộp:</strong> (1) Người xem thấy ngay căn cứ kiểm tra? · (2) Nguồn mở lại được? · (3) Có ≥ 1 chỉnh sửa kèm lí do? · (4) Link/tệp mở được và không lộ thông tin riêng? <em>(Thiếu thiết bị vẫn nộp bản giấy đánh số trang rõ ràng!)</em>
+      </div>
+    `,
+    actions: [{ label: "Mở danh sách 8 phiếu →", href: "danh-sach-phieu.html", cls: "coral" }]
+  },
+
+  "rub-1": {
+    group: ["rub-1","rub-2","rub-3","rub-4","rub-5"],
+    badge: "Tiêu chí 1 / 5 · Tối đa 2 điểm",
+    title: "1. Vấn đề và tính khả thi (0 – 2 điểm)",
+    body: `
+      <div class="m-rubric-row"><span class="tag tag-pink">0 điểm</span><span>Vấn đề quá rộng/mơ hồ hoặc thiếu người dùng, không có dẫn chứng nhu cầu.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-yellow">1 điểm</span><span>Có vấn đề và người dùng nhưng mục tiêu hoặc dấu hiệu hoàn thành còn chung chung.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-green">2 điểm</span><span>Vấn đề cụ thể, vừa sức lớp 6; rõ người dùng, có dẫn chứng nhu cầu &amp; dấu hiệu hoàn thành đo được.</span></div>
+      <div class="m-tip"><strong>Ví dụ minh chứng ghi vào P12:</strong> “Poster ô 01 + P9 dòng 1 (hỏi 4 bạn lớp 6A1)”.</div>
+    `
+  },
+  "rub-2": {
+    group: ["rub-1","rub-2","rub-3","rub-4","rub-5"],
+    badge: "Tiêu chí 2 / 5 · Tối đa 2 điểm",
+    title: "2. Chức năng và tính chính xác (0 – 2 điểm)",
+    body: `
+      <div class="m-rubric-row"><span class="tag tag-pink">0 điểm</span><span>Không rõ đầu vào – AI xử lí – đầu ra, hoặc mô tả sai bản chất AI (coi AI luôn đúng 100%).</span></div>
+      <div class="m-rubric-row"><span class="tag tag-yellow">1 điểm</span><span>Có sơ đồ 4 bước nhưng mới có 1 ví dụ đúng, thiếu tình huống AI sai/thiếu.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-green">2 điểm</span><span>Rõ đủ Đầu vào → AI xử lí → Đầu ra; có đủ 2 lượt thử đối chiếu (1 phù hợp + 1 sai/thiếu) hợp lí.</span></div>
+      <div class="m-tip"><strong>Ví dụ minh chứng ghi vào P12:</strong> “Poster sơ đồ ô 02 &amp; hai thẻ lượt thử ô 03”.</div>
+    `
+  },
+  "rub-3": {
+    group: ["rub-1","rub-2","rub-3","rub-4","rub-5"],
+    badge: "Tiêu chí 3 / 5 · Tối đa 2 điểm",
+    title: "3. Con người và an toàn (0 – 2 điểm)",
+    body: `
+      <div class="m-rubric-row"><span class="tag tag-pink">0 điểm</span><span>Thiếu bước con người kiểm tra hoặc để lộ thông tin cá nhân thật chưa che/xóa.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-yellow">1 điểm</span><span>Có nêu con người kiểm tra nhưng còn chung (“em kiểm tra lại”), thiếu căn cứ đối chiếu.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-green">2 điểm</span><span>Rõ ai kiểm, đối chiếu bằng căn cứ gì, xử lí khi sai/thiếu, nêu giới hạn &amp; hoàn thành rà an toàn H2.</span></div>
+      <div class="m-tip"><strong>Ví dụ minh chứng ghi vào P12:</strong> “Storyboard khung 4–6 + Phiếu rà dữ liệu H2”.</div>
+    `
+  },
+  "rub-4": {
+    group: ["rub-1","rub-2","rub-3","rub-4","rub-5"],
+    badge: "Tiêu chí 4 / 5 · Tối đa 2 điểm",
+    title: "4. Sản phẩm, nguồn và quá trình (0 – 2 điểm)",
+    body: `
+      <div class="m-rubric-row"><span class="tag tag-pink">0 điểm</span><span>Sản phẩm khó đọc/không mở được; không có nguồn hoặc không tìm lại được nguồn.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-yellow">1 điểm</span><span>Đọc được nhưng chỉ có 1 nguồn hoặc chưa gắn mã N1, N2 vào chi tiết đã sử dụng.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-green">2 điểm</span><span>Trình bày rõ ràng, dễ xem; có ≥ 2 nguồn thực sự đã đọc (H1) gắn mã N1, N2 đúng vị trí dùng.</span></div>
+      <div class="m-tip"><strong>Ví dụ minh chứng ghi vào P12:</strong> “Chân trang Poster + Phụ lục H1 đủ N1, N2”.</div>
+    `
+  },
+  "rub-5": {
+    group: ["rub-1","rub-2","rub-3","rub-4","rub-5"],
+    badge: "Tiêu chí 5 / 5 · Tối đa 2 điểm",
+    title: "5. Hợp tác và chỉnh sửa (0 – 2 điểm)",
+    body: `
+      <div class="m-rubric-row"><span class="tag tag-pink">0 điểm</span><span>Không có nhật kí đóng góp hoặc không lưu Bản 1 / không có chỉnh sửa nào.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-yellow">1 điểm</span><span>Có ghi nhật kí và có sửa nhưng chưa nêu rõ lí do sửa hoặc phân công chưa rõ.</span></div>
+      <div class="m-rubric-row"><span class="tag tag-green">2 điểm</span><span>Có nhật kí đóng góp rõ từng bạn (G1), lưu đủ Bản 1 + góp ý và có ≥ 1 chỉnh sửa kèm lí do rõ (G2).</span></div>
+      <div class="m-tip"><strong>Ví dụ minh chứng ghi vào P12:</strong> “Bản 1 đính kèm + Phụ lục G1, G2”.</div>
+    `,
+    actions: [{ label: "Mở phiếu F (P12 tự chấm) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" }]
+  },
+  "rub-all": {
+    badge: "Bảng Rubric tổng hợp · 10 điểm",
+    title: "Toàn bộ 5 tiêu chí chấm điểm (0 – 1 – 2 điểm)",
+    body: `
+      <table class="st-table">
+        <thead><tr><th>Tiêu chí</th><th>0đ (Chưa đạt)</th><th>1đ (Cơ bản)</th><th>2đ (Đạt tốt)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Vấn đề &amp; khả thi</strong></td><td>Quá rộng/thiếu dẫn chứng.</td><td>Có vấn đề nhưng mục tiêu chung.</td><td>Cụ thể, vừa sức, có dẫn chứng &amp; dấu hiệu xong.</td></tr>
+          <tr><td><strong>2. Chức năng AI</strong></td><td>Không rõ luồng / coi AI luôn đúng.</td><td>Đủ 4 bước nhưng mới 1 lượt thử.</td><td>Rõ 4 bước + đủ 2 lượt (đúng &amp; sai/thiếu).</td></tr>
+          <tr><td><strong>3. Con người &amp; an toàn</strong></td><td>Thiếu kiểm tra hoặc lộ tin thật.</td><td>Kiểm tra còn chung chung.</td><td>Rõ căn cứ kiểm, xử lí lỗi, giới hạn &amp; rà H2.</td></tr>
+          <tr><td><strong>4. Sản phẩm &amp; nguồn</strong></td><td>Khó đọc / không có nguồn.</td><td>Chỉ 1 nguồn hoặc thiếu mã N1/N2.</td><td>Đẹp, dễ xem, ≥ 2 nguồn (H1) gắn đúng chỗ.</td></tr>
+          <tr><td><strong>5. Hợp tác &amp; sửa</strong></td><td>Thiếu nhật kí / không có Bản 1.</td><td>Có sửa nhưng thiếu lí do.</td><td>Rõ đóng góp G1 + lưu Bản 1 + sửa có lí do G2.</td></tr>
+        </tbody>
+      </table>
+    `,
+    actions: [{ label: "Mở phiếu F (P12 tự chấm) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" }]
+  }
+};
+
+(function initPopups() {
+  const modal = document.getElementById("detail-modal");
+  const badgeEl = document.getElementById("modal-badge");
+  const titleEl = document.getElementById("modal-title");
+  const bodyEl = document.getElementById("modal-body");
+  const navEl = document.getElementById("modal-nav");
+  const actEl = document.getElementById("modal-actions");
+
+  function openPopup(key) {
+    const data = POPUPS[key];
+    if (!data) return;
+    badgeEl.textContent = data.badge || "Chi tiết";
+    titleEl.textContent = data.title || "";
+    bodyEl.innerHTML = data.body || "";
+
+    navEl.innerHTML = "";
+    if (Array.isArray(data.group)) {
+      const idx = data.group.indexOf(key);
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "btn sm line";
+      prevBtn.textContent = "← Mục trước";
+      prevBtn.disabled = idx <= 0;
+      if (idx > 0) prevBtn.addEventListener("click", () => openPopup(data.group[idx - 1]));
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "btn sm line";
+      nextBtn.textContent = "Mục sau →";
+      nextBtn.disabled = idx >= data.group.length - 1;
+      if (idx < data.group.length - 1) nextBtn.addEventListener("click", () => openPopup(data.group[idx + 1]));
+
+      navEl.append(prevBtn, nextBtn);
+    }
+
+    actEl.innerHTML = "";
+    (data.actions || []).forEach((a) => {
+      if (a.popup) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn sm " + (a.cls || "");
+        b.textContent = a.label;
+        b.addEventListener("click", () => openPopup(a.popup));
+        actEl.append(b);
+      } else {
+        const link = document.createElement("a");
+        link.className = "btn sm " + (a.cls || "");
+        link.href = a.href;
+        link.textContent = a.label;
+        if (a.blank) { link.target = "_blank"; link.rel = "noopener"; }
+        actEl.append(link);
+      }
+    });
+
+    if (!modal.open) modal.showModal();
+    bodyEl.scrollTop = 0;
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-popup]");
+    if (!trigger) return;
+    openPopup(trigger.dataset.popup);
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
+})();
+</script>
+</body>
+</html>

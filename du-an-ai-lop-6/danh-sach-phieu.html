@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Danh mục 8 phiếu Dự án AI lớp 6 (Phụ lục A–H). Bấm vào từng phiếu để mở link làm bài và nộp trực tuyến.">
+<title>Chọn phiếu làm bài (A–H) · Dự án AI lớp 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.group-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 7px 17px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--cream);
+  margin: 28px 0 16px;
+}
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 20px;
+}
+.ws-card {
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  border-radius: var(--r-m);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform .15s ease, background .15s ease;
+}
+.ws-card:hover { transform: translateY(-2px); background: var(--yellow); }
+.ws-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ws-period { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.ws-card h3 { font-size: 18px; font-weight: 700; margin-top: 10px; }
+.ws-card p { font-size: 15px; color: var(--muted); margin-top: 6px; }
+.ws-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  padding-top: 10px;
+  border-top: 1.5px solid var(--line-subtle);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html">
+    <span id="nav-mascot" aria-hidden="true"></span>
+    <span>Dự án AI lớp 6</span>
+  </a>
+  <nav class="nav-links" aria-label="Điều hướng chính">
+    <a class="link" href="index.html">Trang chủ</a>
+    <a class="link" href="yeu-cau.html">Yêu cầu &amp; Lộ trình</a>
+    <a class="link" href="san-pham-mau.html">Sản phẩm mẫu</a>
+    <a class="link" href="danh-sach-phieu.html" aria-current="page">Chọn phiếu (A–H)</a>
+    <a class="btn sm line" href="slides.html">Slide</a>
+    <a class="btn sm" href="quan-ly.html">Quản lý GV</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="board">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
+      <div>
+        <div class="eyebrow">Phiếu P8.1 &amp; 8 phụ lục A–H</div>
+        <h1 class="sec-title">Chọn phiếu để điền &amp; nộp trực tuyến</h1>
+        <p class="sec-sub">
+          Bắt đầu bằng <strong>Phiếu P8.1 (Danh sách nhóm 5–6 HS)</strong>, sau đó điền các phiếu phụ lục A–H theo từng tiết.
+          Ấn vào từng phiếu sẽ <strong>mở sang tab mới</strong> để điền và nộp bài.
+        </p>
+      </div>
+      <a class="btn coral" href="phieu.html" target="_blank" rel="noopener">Mở cổng phiếu chung ↗</a>
+    </div>
+
+    <div class="group-head">Khởi động trên lớp (Tiết 8)</div>
+    <div id="group-t8" class="sheet-grid"></div>
+
+    <div class="group-head">Nghiệm thu 4 mốc tại nhà (Tiết 9 – Tiết 12)</div>
+    <div id="group-mocs" class="sheet-grid"></div>
+
+    <div class="group-head">Hồ sơ xuyên suốt &amp; An toàn dữ liệu</div>
+    <div id="group-extra" class="sheet-grid"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  Dự án cuối môn Trí tuệ nhân tạo lớp 6 ·
+  <a href="index.html">Trang chủ</a> ·
+  <a href="yeu-cau.html">Yêu cầu</a> ·
+  <a href="san-pham-mau.html">Sản phẩm mẫu</a> ·
+  <a href="quan-ly.html">Quản lý GV</a>
+</footer>
+
+<script src="assets/mascots.js"></script>
+<script src="assets/worksheets.js"></script>
+<script>
+"use strict";
+(function () {
+  if (window.STARTUP_SVGS) {
+    document.getElementById("nav-mascot").innerHTML = window.STARTUP_SVGS.logo;
+  }
+
+  const ws = window.AI6_WORKSHEETS || {};
+  const meta = window.AI6_SHEET_META || [];
+  const tagMap = { pink: "tag-pink", blue: "tag-blue", coral: "tag-coral", yellow: "tag-yellow", lime: "tag-green" };
+
+  function cardHtml(m) {
+    const title = (ws[m.letter] && ws[m.letter].title) || m.code;
+    const badgeLabel = m.letter === "P8.1" ? "Phiếu P8.1 · Đăng ký nhóm" : ("Phụ lục " + m.letter + " · " + m.code);
+    return '<a class="ws-card" href="phieu.html?phieu=' + encodeURIComponent(m.letter) + '" target="_blank" rel="noopener">' +
+      '<div>' +
+        '<div class="ws-top">' +
+          '<span class="tag ' + (tagMap[m.badge] || "tag-yellow") + '">' + badgeLabel + '</span>' +
+          '<span class="ws-period">' + m.period + '</span>' +
+        '</div>' +
+        '<h3>' + title + '</h3>' +
+        '<p>' + m.desc + '</p>' +
+      '</div>' +
+      '<span class="ws-cta"><span>' + (m.letter === "P8.1" ? 'Mở phiếu đăng ký nhóm' : 'Mở phiếu ở tab mới để điền') + '</span><span aria-hidden="true">↗</span></span>' +
+    '</a>';
+  }
+
+  document.getElementById("group-t8").innerHTML = meta.filter((m) => ["P8.1","A","B"].includes(m.letter)).map(cardHtml).join("");
+  document.getElementById("group-mocs").innerHTML = meta.filter((m) => ["C","D","E","F"].includes(m.letter)).map(cardHtml).join("");
+  document.getElementById("group-extra").innerHTML = meta.filter((m) => ["G","H"].includes(m.letter)).map(cardHtml).join("");
+})();
+</script>
+</body>
+</html>

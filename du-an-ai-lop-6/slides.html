@@ -25,7 +25,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 .wordmark,.tools,.navigation,.timer-controls{display:flex;align-items:center;gap:8px}
 .wordmark{font-weight:850;letter-spacing:-.025em}
 .logo{display:grid;place-items:center;background:var(--coral);border-radius:50%;width:31px;height:31px}
-.toolbar button,.controls button{font-size:.87rem}
+.toolbar button,.controls button,.tool-link{font-size:.87rem}
+.tool-link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--paper);background:#1F6F3D;border:1px solid #185830;border-radius:999px;min-height:40px;padding:6px 14px;font-weight:700}
+.tool-link:hover{background:#16542D;color:var(--paper)}
 #viewport{display:grid;place-items:center;min-width:0;padding:12px}
 #deck{width:min(100%, calc((100dvh - 150px) * 16 / 9),1460px);container-type:inline-size}
 .slide{aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #2b3d521c;padding:3.35cqw var(--pad) 3.5cqw;display:flex;flex-direction:column;font-size:2.12cqw;line-height:1.27}
@@ -291,6 +293,8 @@ dialog::backdrop{background:#17161174}
 <header class="toolbar">
   <div class="wordmark"><span class="logo" aria-hidden="true">✦</span><span>Dự án AI lớp 6</span></div>
   <div class="tools">
+    <a class="tool-link" style="background:var(--paper);color:var(--ink);border-color:#827A6B" href="index.html">← Trang chủ dự án</a>
+    <a class="tool-link" href="phieu.html" target="_blank" rel="noopener" title="Mở trang điền &amp; nộp phiếu theo lớp">Điền &amp; nộp phiếu</a>
     <button id="index-open" type="button" title="Mục lục (M)">Mục lục</button>
     <button id="resources-open" type="button">Mẫu &amp; phiếu</button>
     <button id="notes-open" type="button" title="Ghi chú (N)">Ghi chú GV</button>
@@ -308,7 +312,7 @@ dialog::backdrop{background:#17161174}
 <div class="sr-only" id="announcement" role="status"></div>
 <dialog id="resource-dialog" class="resource-dialog" aria-labelledby="resource-title">
   <div class="dialog-head"><h2 id="resource-title">Tài liệu</h2><form method="dialog"><button type="submit">Đóng</button></form></div>
-  <div id="resource-tools" class="document-actions"><button id="resource-print" type="button">In hoặc lưu PDF</button></div>
+  <div id="resource-tools" class="document-actions"><button id="resource-print" type="button">In hoặc lưu PDF</button><a id="resource-online-link" class="tool-link" href="phieu.html" target="_blank" rel="noopener" hidden>Điền &amp; nộp trực tuyến</a></div>
   <div id="resource-content"></div>
 </dialog>
 <noscript>Bật JavaScript để xem bộ trình chiếu.</noscript>
@@ -826,10 +830,15 @@ function resourcePane(id, html, className) {
   }
   return resourceViews.get(id);
 }
-function openResource(title,pane,printable) {
+function openResource(title,pane,printable,onlineLetter="") {
   resourceTitle.textContent = title;
   resourceContent.replaceChildren(pane);
   resourceTools.hidden = !printable;
+  const onlineLink = document.getElementById("resource-online-link");
+  if (onlineLink) {
+    onlineLink.hidden = !onlineLetter;
+    if (onlineLetter) onlineLink.href = "phieu.html?phieu=" + encodeURIComponent(onlineLetter);
+  }
   resourceDialog.classList.toggle("application-dialog",!printable);
   if (!resourceDialog.open) resourceDialog.showModal();
   resourceDialog.scrollTop = 0;
@@ -840,8 +849,8 @@ function showWorksheet(letter) {
   const title = "Phụ lục " + letter + " · " + item.title;
   const pane = resourcePane("form-" + letter,
     '<h2 class="print-heading">Phụ lục ' + letter + '</h2><h3 class="worksheet-title">' + item.title + '</h3>' +
-    '<p class="editing-hint">Bấm vào dòng hoặc ô trống để điền. In hoặc lưu PDF trước khi đóng tệp.</p>' + item.html,"worksheet");
-  openResource(title,pane,true);
+    '<p class="editing-hint">Bấm vào dòng hoặc ô trống để điền. In hoặc lưu PDF trước khi đóng tệp, hoặc bấm “Điền &amp; nộp trực tuyến” để lưu theo lớp vào Google Sheets.</p>' + item.html,"worksheet");
+  openResource(title,pane,true,letter);
 }
 function showSpecimen(id) {
   const specimen = specimens[id];
