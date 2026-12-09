@@ -25,18 +25,18 @@
 .quick-sheets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 14px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 24px;
 }
 .qs-link {
   text-decoration: none;
   color: var(--ink);
   background: var(--paper);
   border-radius: var(--r-m);
-  padding: 14px 16px;
+  padding: 16px 18px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   font-weight: 700;
   font-size: 14.5px;
   transition: background .15s ease, transform .15s ease;
@@ -54,14 +54,68 @@
   font-size: 14px;
   font-weight: 700;
 }
-.qs-meta { display: grid; line-height: 1.3; flex: 1; min-width: 0; }
+.qs-meta { display: grid; gap: 3px; line-height: 1.4; flex: 1; min-width: 0; }
 .qs-meta small { color: var(--muted); font-weight: 600; font-size: 13px; }
+.yc-todo-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.yc-todo-card h3 { font-size: 18px; font-weight: 800; line-height: 1.35; }
+.yc-todo-card p { font-size: 14.5px; line-height: 1.6; }
+.intro-demo {
+  margin-top: 24px;
+  background: var(--banner);
+  border-radius: var(--r-m);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+.intro-demo h3 { font-size: 17.5px; font-weight: 800; line-height: 1.38; }
+.intro-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.intro-step {
+  border-radius: var(--r-s);
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.intro-step strong { font-size: 14px; font-weight: 800; }
+.intro-rule {
+  margin-top: 20px;
+  background: var(--tint-coral);
+  border-radius: var(--r-m);
+  padding: 20px 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+@media (max-width: 860px) {
+  .intro-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .intro-flow { grid-template-columns: 1fr; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hub-card:hover, .qs-link:hover { transform: none; }
 }
 </style>
 </head>
 <body>
+<div class="st-loader-overlay no-print" id="page-loader" role="status" aria-live="polite" aria-label="Đang tải trang">
+  <div class="st-loader-card">
+    <div class="st-spinner" aria-hidden="true"></div>
+    <div class="st-loader-title">Đang tải trang...</div>
+    <p class="st-loader-sub">Dự án AI lớp 6 · Vui lòng chờ trong giây lát</p>
+  </div>
+</div>
 
 <header class="nav">
   <a class="logo" href="index.html">
@@ -84,22 +138,95 @@
     <div class="hero-copy">
       <div class="sub"><b>Dự án cuối môn</b> · Trí tuệ nhân tạo lớp 6</div>
       <h1 class="hero-title">Trợ lí AI trong cuộc sống của em</h1>
-      <p class="muted" style="max-width:440px">
-        Cổng thông tin dự án nhóm khối 6: xem yêu cầu, tham khảo Poster / Mind map / Storyboard mẫu
-        và điền trực tuyến 8 phiếu phụ lục (A–H).
+      <p class="muted" style="max-width:480px">
+        Trong <strong>5 tiết học (Tiết 8 → Tiết 12)</strong>, mỗi nhóm <strong>5–6 bạn</strong> sẽ cùng thiết kế
+        một <strong>“Trợ lí AI”</strong> giải quyết một vấn đề nhỏ gần gũi và trình bày thành <strong>1 sản phẩm khổ A3</strong>
+        (không cần lập trình).
       </p>
       <div class="row" style="margin-top:18px">
         <a class="btn coral" href="yeu-cau.html">Xem yêu cầu &amp; câu hỏi</a>
-        <a class="btn line" href="san-pham-mau.html">Xem sản phẩm mẫu</a>
+        <a class="btn line" href="san-pham-mau.html">Xem sản phẩm mẫu A3</a>
       </div>
       <div class="row" style="margin-top:18px">
-        <span class="tag tag-pink">5 tiết · 4 mốc</span>
-        <span class="tag tag-green">P8.1 &amp; 8 phiếu A–H</span>
+        <span class="tag tag-pink">Nhóm 5–6 HS</span>
+        <span class="tag tag-blue">5 tiết · 4 mốc</span>
+        <span class="tag tag-green">1 sản phẩm A3</span>
         <span class="tag tag-yellow">Thang 10 điểm</span>
       </div>
     </div>
     <div class="hero-art" id="hero-mascot" aria-hidden="true"></div>
   </div>
+
+  <!-- GIỚI THIỆU CHUNG: 3 VIỆC CHÍNH + VÍ DỤ MINH HỌA + YÊU CẦU TỰ CHỌN ĐỀ TÀI KHÁC -->
+  <section class="board">
+    <div class="eyebrow">Giới thiệu chung</div>
+    <h2>Học sinh cần làm gì trong dự án này?</h2>
+    <p class="muted">
+      Dự án giúp các em hiểu <strong>AI nhận thông tin gì, xử lí thế nào và con người kiểm tra lại ra sao</strong> — không cần viết code phức tạp. Mỗi nhóm 5–6 bạn làm lần lượt 3 việc chính từ Tiết 8 đến Tiết 12:
+    </p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card bg-pink yc-todo-card">
+        <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 1 · Tiết 8</span>
+        <h3>Lập nhóm &amp; chọn 1 khó khăn thật</h3>
+        <p>Chốt 5–6 thành viên ở <strong>Phiếu P8.1</strong>. Chọn một việc nhỏ hay gặp ở lớp hoặc ở nhà (quên đồ dùng, nhầm kiến thức, bấm nhầm link lạ…) và ghi vào <strong>Phiếu A (P8.2)</strong>.</p>
+      </div>
+      <div class="card bg-yellow yc-todo-card">
+        <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 2 · Tiết 9–11</span>
+        <h3>Vẽ &amp; trình bày 1 sản phẩm khổ A3</h3>
+        <p>Chọn 1 hình thức: <strong>Poster A3</strong>, <strong>Mind map A3</strong> hoặc <strong>Storyboard 6 khung A3</strong>. Trình bày đủ 4 bước hoạt động của AI, kèm 1 tình huống AI làm đúng và 1 tình huống AI sai.</p>
+      </div>
+      <div class="card bg-green yc-todo-card">
+        <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 3 · Tiết 12</span>
+        <h3>Sửa theo góp ý &amp; tự chấm điểm</h3>
+        <p>Sửa ít nhất 1 chỗ chưa rõ sau góp ý của nhóm bạn (<strong>Phiếu G</strong>), rà sạch họ tên thật/ảnh mặt/SĐT (<strong>Phiếu H2</strong>), rồi nộp bản cuối kèm bảng tự chấm 10 điểm (<strong>Phiếu F</strong>).</p>
+      </div>
+    </div>
+
+    <div class="intro-demo">
+      <div>
+        <span class="tag tag-blue">Ví dụ dễ hiểu để hình dung</span>
+        <h3 style="margin-top:8px">Chủ đề ví dụ: “Trợ lí nhắc đồ mang đi học theo thời khóa biểu”</h3>
+        <p class="muted" style="font-size:14px;margin-top:4px">
+          <strong>Vấn đề:</strong> Sáng vội đi học, bạn Nam lớp 6 hay quên mang vở bài tập hoặc bộ thước kẻ.<br>
+          <strong>Dữ liệu mẫu:</strong> Chỉ dùng bảng thời khóa biểu giả và danh sách đồ dùng học tập (không ghi tên thật, địa chỉ hay giờ đi làm của bố mẹ).
+        </p>
+      </div>
+      <div class="intro-flow">
+        <div class="intro-step" style="background:var(--tint-pink)">
+          <strong>1. Đầu vào</strong>
+          <span>Người dùng chọn “Thứ Tư” (kèm bảng thời khóa biểu mẫu).</span>
+        </div>
+        <div class="intro-step" style="background:var(--tint-blue)">
+          <strong>2. AI xử lí</strong>
+          <span>Đối chiếu các môn học Thứ Tư với danh sách dụng cụ tương ứng.</span>
+        </div>
+        <div class="intro-step" style="background:var(--tint-yellow)">
+          <strong>3. Đầu ra</strong>
+          <span>Nhắc 4 món: SGK Toán, Vở bài tập, Thước eke, Áo thể dục.</span>
+        </div>
+        <div class="intro-step" style="background:var(--tint-green)">
+          <strong>4. Con người kiểm</strong>
+          <span>Nam soi lại sổ báo bài của lớp; nếu AI quên nhắc lịch đổi tiết của cô thì tự bổ sung.</span>
+        </div>
+      </div>
+      <div class="row" style="gap:8px;align-items:center">
+        <strong style="font-size:13.5px">Gợi ý thêm đề tài mới để nhóm tự phát triển:</strong>
+        <span class="tag tag-yellow">Nhắc uống nước &amp; nghỉ mắt khi học</span>
+        <span class="tag tag-pink">Kiểm tra link / tin nhắn lạ trước khi bấm</span>
+        <span class="tag tag-blue">Ôn nhanh từ vựng tiếng Anh theo Unit</span>
+        <span class="tag tag-green">Nhắc lịch trực nhật &amp; chăm cây của tổ</span>
+      </div>
+    </div>
+
+    <div class="intro-rule">
+      <div>
+        <strong>Lưu ý bắt buộc · Tự làm dự án khác ngoài các ví dụ đã cho:</strong>
+        Ba bộ <a href="san-pham-mau.html" style="font-weight:800;text-underline-offset:3px">Sản phẩm mẫu A3</a>
+        (<em>Gợi ý video ôn tập</em>, <em>Phân loại rác</em>, <em>Thời gian biểu cuối tuần</em>) và ví dụ minh họa ở trên chỉ để tham khảo cách trình bày.
+        <strong>Nhóm em KHÔNG chép lại các ví dụ trên web mà phải tự nghĩ một dự án KHÁC</strong> (gần gũi với lớp học, góc học tập hoặc sinh hoạt hằng ngày), chỉ dùng dữ liệu giả và rà an toàn trước khi nộp.
+      </div>
+    </div>
+  </section>
 
   <!-- 3 THẺ CHỨC NĂNG CHÍNH PHẲNG PASTEL -->
   <section class="board">
@@ -135,12 +262,12 @@
     </div>
   </section>
 
-  <!-- LỐI TẮT CHỌN NHANH 8 PHIẾU (BẤM MỞ TAB MỚI) -->
+  <!-- LỐI TẮT CHỌN NHANH PHIẾU -->
   <section class="board">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
       <div>
         <div class="eyebrow">Truy cập nhanh</div>
-        <h2>Chọn nhanh phiếu để điền (mở tab mới)</h2>
+        <h2>Chọn nhanh phiếu để điền</h2>
       </div>
       <a class="btn sm line" href="danh-sach-phieu.html">Xem mô tả từng phiếu →</a>
     </div>
@@ -171,12 +298,20 @@
   const ws = window.AI6_WORKSHEETS || {};
   const meta = window.AI6_SHEET_META || [];
   wrap.innerHTML = meta.map((m) =>
-    '<a class="qs-link" href="phieu.html?phieu=' + encodeURIComponent(m.letter) + '" target="_blank" rel="noopener">' +
+    '<a class="qs-link" href="phieu.html?phieu=' + encodeURIComponent(m.letter) + '">' +
       '<span class="qs-badge">' + (m.short || m.letter) + '</span>' +
       '<span class="qs-meta"><span>' + m.code + ' · ' + m.period + '</span><small>' + ((ws[m.letter] && ws[m.letter].title) || "").replace(/^[^·]+·\s*/, "") + '</small></span>' +
-      '<span aria-hidden="true">↗</span>' +
+      '<span aria-hidden="true">→</span>' +
     '</a>'
   ).join("");
+})();
+(function () {
+  const el = document.getElementById("page-loader");
+  if (!el) return;
+  const hide = () => requestAnimationFrame(() => el.classList.add("is-hidden"));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hide, { once: true });
+  else hide();
+  setTimeout(hide, 800);
 })();
 </script>
 </body>

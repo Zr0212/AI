@@ -5,7 +5,7 @@
 window.STARTUP_SVGS = {
   logo: `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#EF6A66"/><circle cx="10" cy="13" r="2.2" fill="#141414"/><circle cx="20" cy="13" r="2.2" fill="#141414"/><path d="M10 19 Q15 23 20 19" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/></svg>`,
 
-  hero: `<svg style="display:block;width:100%;height:auto;align-self:end" viewBox="600 0 717 750" role="img" aria-label="Mascot xếp khối Startup">
+  hero: `<svg class="hero-svg" viewBox="600 0 717 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mascot xếp khối Startup">
     <rect x="928" y="525" width="82" height="140" fill="#FBE3A0"/>
     <rect x="795" y="435" width="238" height="87" fill="#AEC63C"/>
     <rect x="676" y="523" width="237" height="145" rx="72" fill="#70A3D9"/>

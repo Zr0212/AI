@@ -5,7 +5,7 @@
  */
 window.AI6_CONFIG = {
   // 1. Dán URL Web App Google Apps Script (kết thúc bằng /exec) vào trong dấu ngoặc kép:
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwZm6Stm7-SpA9Cff-iN1_6ddNW5Oj9hJqahA7_mP0X2hvUtXSzjhLYF9z4JFfHyyaiCw/exec",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxBW0WjB2yVt-HWM7_CQivIFaZ3hyJDbY1zT16v0j23Ky36XVXfrmsxv-zkWDCrCZH6yg/exec",
 
   // 2. Danh sách lớp mặc định (đồng bộ theo danh sách khối 6: 6A1 – 6A11):
   DEFAULT_CLASSES: [
@@ -30,11 +30,9 @@ window.AI6_CONFIG = {
 
   // 4. Danh mục hình thức sản phẩm:
   PRODUCT_FORMATS: [
-    "Poster A4",
-    "Mind map (Sơ đồ tư duy)",
-    "Storyboard 6 khung",
-    "Bản chạy thử",
-    "Hình thức khác (Slide / Tờ gấp)"
+    "Poster A3",
+    "Mind map A3",
+    "Storyboard 6 khung A3"
   ]
 };
 

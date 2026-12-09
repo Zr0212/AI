@@ -235,6 +235,46 @@ function doGet(e) {
   }
 }
 
+function saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu) {
+  if (!Array.isArray(fieldsArr)) return fieldsArr;
+  let folder = null;
+  function getFolder() {
+    if (folder) return folder;
+    const fname = "Du_An_AI_Lop_6_Minh_Chung";
+    const it = DriveApp.getFoldersByName(fname);
+    folder = it.hasNext() ? it.next() : DriveApp.createFolder(fname);
+    return folder;
+  }
+
+  return fieldsArr.map(f => {
+    if (!f || f.type !== "files" || !Array.isArray(f.value)) return f;
+    const nextFiles = f.value.map(fileObj => {
+      if (!fileObj || !fileObj.dataUrl || String(fileObj.dataUrl).indexOf("data:") !== 0) return fileObj;
+      try {
+        const m = String(fileObj.dataUrl).match(/^data:([^;]+);base64,(.+)$/);
+        if (m) {
+          const mime = m[1] || fileObj.type || "application/octet-stream";
+          const bytes = Utilities.base64Decode(m[2]);
+          const prefix = (lop + "_" + nhom + "_" + maPhieu + "_").replace(/[^a-zA-Z0-9_-]/g, "");
+          const blob = Utilities.newBlob(bytes, mime, prefix + (fileObj.name || "minh-chung"));
+          const saved = getFolder().createFile(blob);
+          try { saved.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+          return {
+            name: fileObj.name,
+            type: mime,
+            size: fileObj.size || bytes.length,
+            url: saved.getUrl()
+          };
+        }
+      } catch (err) {
+        // Nếu chưa cấp quyền DriveApp: giữ nguyên nếu kích thước còn nhỏ
+      }
+      return fileObj;
+    });
+    return { index: f.index, type: "files", label: f.label, value: nextFiles };
+  });
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
@@ -254,12 +294,27 @@ function doPost(e) {
       const maPhieu = String(data.maPhieu || "").trim().toUpperCase();
       const tenPhieu = String(data.tenPhieu || "").trim();
       const tenDuAn = String(data.tenDuAn || "").trim();
-      const tomTat = String(data.tomTat || "").trim();
-      const fieldsJson = typeof data.fields === "string" ? data.fields : JSON.stringify(data.fields || []);
+      let tomTat = String(data.tomTat || "").trim();
+      let fieldsArr = Array.isArray(data.fields) ? data.fields : [];
 
       if (!lop || !maPhieu) {
         return jsonOut({ ok: false, error: "Thiếu thông tin Lớp hoặc Mã phiếu." });
       }
+
+      fieldsArr = saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu);
+      let fieldsJson = typeof data.fields === "string" ? data.fields : JSON.stringify(fieldsArr);
+      // Bảo vệ giới hạn 50.000 ký tự / ô của Google Sheets nếu chưa cấp quyền Drive
+      if (fieldsJson.length > 46000) {
+        fieldsArr = fieldsArr.map(f => {
+          if (!f || f.type !== "files" || !Array.isArray(f.value)) return f;
+          return {
+            index: f.index, type: "files", label: f.label,
+            value: f.value.map(x => ({ name: x.name, type: x.type, size: x.size, url: x.url || "" }))
+          };
+        });
+        fieldsJson = JSON.stringify(fieldsArr);
+      }
+      if (tomTat.length > 46000) tomTat = tomTat.slice(0, 46000);
 
       const tz = Session.getScriptTimeZone() || "Asia/Ho_Chi_Minh";
       const now = new Date();

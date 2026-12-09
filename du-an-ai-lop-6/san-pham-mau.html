@@ -210,6 +210,13 @@
 </head>
 
 <body>
+<div class="st-loader-overlay no-print" id="page-loader" role="status" aria-live="polite" aria-label="Đang tải trang">
+  <div class="st-loader-card">
+    <div class="st-spinner" aria-hidden="true"></div>
+    <div class="st-loader-title">Đang tải sản phẩm mẫu...</div>
+    <p class="st-loader-sub">Poster · Storyboard · Mind map</p>
+  </div>
+</div>
 
   <header class="nav no-print">
     <a class="logo" href="index.html">
@@ -1955,6 +1962,14 @@
       if (v === "2" || v === "3") showSample(v);
 
       document.getElementById("print-btn").addEventListener("click", () => window.print());
+    })();
+    (function () {
+      const el = document.getElementById("page-loader");
+      if (!el) return;
+      const hide = () => requestAnimationFrame(() => el.classList.add("is-hidden"));
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hide, { once: true });
+      else hide();
+      setTimeout(hide, 800);
     })();
   </script>
 </body>

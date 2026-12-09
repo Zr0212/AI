@@ -15,8 +15,8 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .req {
@@ -25,13 +25,65 @@
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: 20px;
+    }
+
+    .b1-preview {
+      margin-top: 20px;
+      background: var(--tint-sky);
+      border-radius: var(--r-m);
+      padding: 18px 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .b1-preview.is-warn {
+      background: var(--tint-yellow);
+    }
+
+    .b1-preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      font-size: 14.5px;
+    }
+
+    .b1-member-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: 12px;
+    }
+
+    .b1-member-chip {
+      background: var(--banner);
+      border-radius: var(--r-s);
+      padding: 11px 14px;
+      display: grid;
+      gap: 5px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .b1-member-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .b1-member-dob {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .field {
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
 
     .field label {
@@ -42,7 +94,7 @@
     .sheet-picker {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .sheet-card {
@@ -52,13 +104,13 @@
       background: var(--paper);
       color: var(--ink);
       font: inherit;
-      padding: 14px 28px 14px 16px;
+      padding: 16px 30px 16px 18px;
       text-align: left;
-      min-height: 74px;
+      min-height: 78px;
       display: flex;
       align-items: flex-start;
       justify-content: flex-start;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
       transition: background .15s ease, transform .15s ease;
     }
@@ -118,12 +170,12 @@
       background: var(--green);
     }
 
-    /* Khung phiếu phẳng không viền đen */
+    /* Khung phiếu kem bo 20px chuẩn Startup – phân tách rõ với các mục và ô nhập bên trong */
     .worksheet-shell {
-      background: var(--paper);
+      background: var(--cream);
       border: 0;
       border-radius: var(--r-frame);
-      padding: 28px 24px;
+      padding: 32px 30px;
       position: relative;
       overflow: hidden;
     }
@@ -133,9 +185,9 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
       border-bottom: 2px solid var(--ink);
     }
 
@@ -181,11 +233,11 @@
       min-height: 1.5em;
       min-width: 7.5em;
       max-width: 100%;
-      border-bottom: 1.5px dashed var(--line-input);
       overflow-wrap: anywhere;
-      padding: 2px 8px;
-      background: var(--tint-blue);
-      border-radius: 6px 6px 0 0;
+      padding: 3px 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-input);
+      border-radius: var(--r-s);
     }
 
     .worksheet-body input[type="checkbox"] {
@@ -235,20 +287,20 @@
     }
 
     .action-bar {
-      margin-top: 24px;
-      padding-top: 20px;
+      margin-top: 28px;
+      padding-top: 24px;
       border-top: 1.5px solid var(--line-subtle);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .action-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
     }
 
@@ -274,7 +326,7 @@
     /* ===== PHIẾU P8.1: DANH SÁCH NHÓM (5–6 HỌC SINH, KHÓA SAU KHI CHỐT) ===== */
     .p81-wrap {
       display: grid;
-      gap: 20px;
+      gap: 24px;
     }
 
     .p81-class-summary {
@@ -282,29 +334,29 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
+      gap: 14px;
+      padding: 16px 20px;
       border-radius: var(--r-m);
-      background: var(--cream);
+      background: var(--tint-sky);
     }
 
     .p81-group-strip {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(172px, 100%), 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .p81-grp-btn {
       border: 0;
       border-radius: var(--r-m);
-      background: var(--cream);
+      background: var(--tint-sky);
       color: var(--ink);
       font: inherit;
-      padding: 12px 14px;
+      padding: 14px 16px;
       text-align: left;
       cursor: pointer;
       display: grid;
-      gap: 5px;
+      gap: 6px;
       transition: background .15s ease, transform .15s ease;
     }
 
@@ -347,16 +399,16 @@
     }
 
     .p81-selected-box {
-      background: var(--cream);
+      background: var(--tint-sky);
       border-radius: var(--r-m);
-      padding: 18px 20px;
+      padding: 20px 22px;
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
 
     .p81-selected-list {
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
 
     .p81-sel-row {
@@ -364,10 +416,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--paper);
+      gap: 12px;
+      background: var(--banner);
       border-radius: var(--r-s);
-      padding: 10px 14px;
+      padding: 12px 16px;
     }
 
     .p81-sel-info {
@@ -583,6 +635,15 @@
 
 <body>
 
+  <div id="page-loader" class="st-loader-overlay no-print" role="status" aria-live="polite">
+    <div class="st-loader-card">
+      <div id="loader-mascot" aria-hidden="true"></div>
+      <div class="st-spinner" aria-hidden="true"></div>
+      <div id="loader-title" class="st-loader-title">Đang tải cổng phiếu...</div>
+      <p id="loader-sub" class="st-loader-sub">Vui lòng đợi trong giây lát.</p>
+    </div>
+  </div>
+
   <header class="nav no-print">
     <a class="logo" href="index.html">
       <span id="nav-mascot" aria-hidden="true"></span>
@@ -601,11 +662,11 @@
   <main class="wrap">
     <div id="mode-banner" class="banner warn no-print" hidden></div>
 
-    <!-- Bước 1: Chọn lớp, nhóm, họ tên -->
+    <!-- Bước 1: Chọn lớp & nhóm (mặc định người nộp là Nhóm trưởng) -->
     <section class="board no-print">
       <div class="panel-head">
         <span class="tag tag-pink">Bước 1 · Chọn lớp &amp; nhóm</span>
-        <span id="meta-sync-note" class="muted">Thông tin sẽ tự điền vào đầu phiếu</span>
+        <span id="meta-sync-note" class="muted">Người nộp mặc định là Nhóm trưởng của nhóm đã chọn</span>
       </div>
       <div class="info-grid">
         <div class="field">
@@ -617,17 +678,13 @@
           <input id="class-custom" class="st-input" type="text" maxlength="25" placeholder="Ví dụ: 6A9 hoặc 6/1">
         </div>
         <div class="field">
-          <label for="group-input">Chọn hoặc nhập nhóm <span class="req">*</span></label>
-          <input id="group-input" class="st-input" type="text" list="group-list" maxlength="45" placeholder="Ví dụ: Nhóm 1">
-          <datalist id="group-list"></datalist>
-        </div>
-        <div class="field">
-          <label for="student-name">Họ tên học sinh nộp <span class="req">*</span></label>
-          <select id="student-name" class="st-select" disabled>
+          <label for="group-input">Chọn nhóm (có tên nhóm trưởng) <span class="req">*</span></label>
+          <select id="group-input" class="st-select" disabled>
             <option value="">-- Chọn lớp trước --</option>
           </select>
         </div>
       </div>
+      <div id="group-members-preview" class="b1-preview" hidden></div>
     </section>
 
     <!-- Bước 2: Chọn phiếu A–H -->
@@ -645,8 +702,7 @@
         <div class="worksheet-heading">
           <span class="tag tag-yellow" id="ws-badge">Phiếu P8.1</span>
           <h2 id="ws-title">P8.1 · Danh sách nhóm (5–6 thành viên)</h2>
-          <p id="ws-subtitle" class="muted no-print" style="margin-top:4px">Bấm vào các ô màu xanh nhạt để nhập chữ. Bài làm tự động lưu
-            nháp khi em gõ.</p>
+          <p id="ws-subtitle" class="muted no-print" style="margin-top:4px">Bấm vào từng ô bên dưới để điền (có gợi ý chữ mờ màu xám). Bài làm tự động lưu nháp khi em gõ.</p>
         </div>
         <span id="save-status" class="save-status no-print">Sẵn sàng điền</span>
       </div>
@@ -711,6 +767,21 @@
 
     if (window.STARTUP_SVGS) {
       document.getElementById("nav-mascot").innerHTML = window.STARTUP_SVGS.logo;
+      const lm = document.getElementById("loader-mascot");
+      if (lm) lm.innerHTML = window.STARTUP_SVGS.greet || window.STARTUP_SVGS.logo;
+    }
+
+    function showLoader(title, sub) {
+      const el = document.getElementById("page-loader");
+      if (!el) return;
+      if (title) document.getElementById("loader-title").textContent = title;
+      if (sub !== undefined) document.getElementById("loader-sub").textContent = sub;
+      el.classList.remove("is-hidden");
+    }
+
+    function hideLoader() {
+      const el = document.getElementById("page-loader");
+      if (el) el.classList.add("is-hidden");
     }
 
     const api = window.AI6_API;
@@ -747,7 +818,49 @@
       return v === "__OTHER__" ? byId("class-custom").value.trim() : v.trim();
     }
     function getSelectedGroup() { return byId("group-input").value.trim(); }
-    function getStudentName() { return byId("student-name").value.trim(); }
+    function getGroupMembersDetail(lop = getSelectedClass(), nhom = getSelectedGroup()) {
+      if (!lop || !nhom) return { detail: [], leaderObj: null, isDraft: false };
+      const rec = findGroupRecord(lop, nhom);
+      if (rec) {
+        let detail = Array.isArray(rec.membersDetail) && rec.membersDetail.length
+          ? rec.membersDetail
+          : buildP81MembersDetail(lop, Array.isArray(rec.memberIds) ? rec.memberIds : [], rec.leaderId || "");
+        if (!detail.length && rec.members) {
+          detail = String(rec.members).split(/,\s*/).filter(Boolean).map((lbl, idx) => {
+            const m = lbl.match(/^(.*?)\s*\(([^)]+)\)$/);
+            return {
+              id: "", stt: idx + 1,
+              name: m ? m[1].trim() : lbl.trim(),
+              dob: m ? m[2].trim() : "",
+              label: lbl.trim(),
+              role: rec.leader && rec.leader === lbl.trim() ? "Nhóm trưởng" : "Thành viên"
+            };
+          });
+        }
+        const leaderObj = detail.find((m) => (rec.leaderId && m.id === rec.leaderId) || m.role === "Nhóm trưởng")
+          || (rec.leader ? { name: rec.leader.replace(/\s*\(\d{2}\/\d{2}\/\d{4}\)$/, ""), dob: "", label: rec.leader, role: "Nhóm trưởng" } : detail[0] || null);
+        return { detail, leaderObj, isDraft: false };
+      }
+      try {
+        const raw = localStorage.getItem(draftKey("P8.1", lop, nhom));
+        if (raw) {
+          const d = JSON.parse(raw);
+          const ids = Array.isArray(d.memberIds) ? d.memberIds : [];
+          if (ids.length) {
+            const detail = buildP81MembersDetail(lop, ids, d.leaderId || ids[0]);
+            const leaderObj = detail.find((m) => m.id === (d.leaderId || ids[0])) || detail[0] || null;
+            return { detail, leaderObj, isDraft: true };
+          }
+        }
+      } catch { }
+      return { detail: [], leaderObj: null, isDraft: false };
+    }
+    function getDefaultSubmitter(lop = getSelectedClass(), nhom = getSelectedGroup()) {
+      if (!lop || !nhom) return "";
+      const info = getGroupMembersDetail(lop, nhom);
+      if (info.leaderObj && info.leaderObj.label) return info.leaderObj.label;
+      return "Nhóm trưởng " + nhom;
+    }
 
     function draftKey(letter, lop = getSelectedClass(), nhom = getSelectedGroup()) {
       const c = (lop || "chua_lop").toLowerCase().replace(/\s+/g, "_");
@@ -785,7 +898,6 @@
           classSelect: byId("class-select").value,
           classCustom: byId("class-custom").value,
           group: byId("group-input").value,
-          studentName: byId("student-name").value,
           letter: currentLetter
         }));
       } catch { }
@@ -818,59 +930,93 @@
       }
     }
 
-    function renderGroupDatalist() {
-      const lopRaw = getSelectedClass();
-      const lop = lopRaw.toLowerCase();
-      const classGroups = availableGroups
-        .filter((g) => !lop || String(g.lop || "").toLowerCase() === lop)
-        .map((g) => g.name);
-      const suggested = studentsApi.getSuggestedGroups(lopRaw);
-      const base = suggested.length ? suggested : (window.AI6_CONFIG.DEFAULT_GROUPS || []);
-      const merged = [...new Set([...base, ...classGroups])];
-      byId("group-list").innerHTML = merged.map((g) => '<option value="' + esc(g) + '"></option>').join("");
+    function formatGroupOptionLabel(lopRaw, gName) {
+      const info = getGroupMembersDetail(lopRaw, gName);
+      if (info.leaderObj) {
+        const roster = studentsApi.getRoster(lopRaw);
+        const st = info.leaderObj.id ? roster.find((x) => x.id === info.leaderObj.id) : null;
+        const leaderShort = st
+          ? (st.dupName ? (st.name + " - " + st.dob) : st.name)
+          : (info.leaderObj.name || info.leaderObj.label.replace(/\s*\(\d{2}\/\d{2}\/\d{4}\)$/, ""));
+        return gName + (info.isDraft ? " (Nháp: " : " (") + leaderShort + ")";
+      }
+      return gName + " (Chưa chốt nhóm trưởng)";
     }
 
-    function renderStudentDropdown(preferredName) {
-      const sel = byId("student-name");
-      const lop = getSelectedClass();
-      const nhom = getSelectedGroup();
-      const roster = studentsApi.getRoster(lop);
-      const cur = preferredName !== undefined ? preferredName : sel.value;
-
-      if (!lop || !roster.length) {
+    function renderGroupSelect(preferredGroup) {
+      const sel = byId("group-input");
+      const lopRaw = getSelectedClass();
+      const cur = preferredGroup !== undefined ? preferredGroup : sel.value;
+      if (!lopRaw) {
         sel.innerHTML = '<option value="">-- Chọn lớp trước --</option>';
         sel.value = "";
         sel.disabled = true;
         return;
       }
+      const lop = lopRaw.toLowerCase();
+      const classGroups = availableGroups
+        .filter((g) => String(g.lop || "").trim().toLowerCase() === lop)
+        .map((g) => g.name);
+      const suggested = studentsApi.getSuggestedGroups(lopRaw);
+      const base = suggested.length ? suggested : (window.AI6_CONFIG.DEFAULT_GROUPS || []);
+      const merged = [...new Set([...base, ...classGroups])];
+      sel.disabled = false;
+      sel.innerHTML =
+        '<option value="">-- Chọn nhóm --</option>' +
+        merged.map((g) => '<option value="' + esc(g) + '">' + esc(formatGroupOptionLabel(lopRaw, g)) + '</option>').join("");
+      const matched = cur ? merged.find((g) => g.toLowerCase() === String(cur).trim().toLowerCase()) : "";
+      sel.value = matched || "";
+    }
 
-      const rec = findGroupRecord(lop, nhom);
-      const groupMemberIds = (rec && Array.isArray(rec.memberIds) && rec.memberIds.length)
-        ? rec.memberIds
-        : (currentLetter === "P8.1" && p81State.memberIds.length ? p81State.memberIds : []);
-      const groupSet = new Set(groupMemberIds);
-
-      const optHtml = (s) =>
-        '<option value="' + esc(s.label) + '">' +
-          s.stt + '. ' + esc(s.name) + ' (' + esc(s.dob) + ')' + (s.dupName ? ' · Trùng tên' : '') +
-        '</option>';
-
-      let html = '<option value="">-- Chọn họ tên học sinh --</option>';
-      if (nhom && groupSet.size) {
-        const inGrp = roster.filter((s) => groupSet.has(s.id));
-        const others = roster.filter((s) => !groupSet.has(s.id));
-        html += '<optgroup label="Thành viên ' + esc(nhom) + '">' + inGrp.map(optHtml).join("") + '</optgroup>';
-        if (others.length) {
-          html += '<optgroup label="Học sinh khác lớp ' + esc(lop) + '">' + others.map(optHtml).join("") + '</optgroup>';
-        }
-      } else {
-        html += roster.map(optHtml).join("");
+    function renderGroupMembersPreview() {
+      const box = byId("group-members-preview");
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      if (!lop || !nhom) {
+        box.hidden = true;
+        box.innerHTML = "";
+        return;
+      }
+      const info = getGroupMembersDetail(lop, nhom);
+      box.hidden = false;
+      if (!info.detail.length) {
+        box.className = "b1-preview is-warn";
+        box.innerHTML =
+          '<div class="b1-preview-head">' +
+            '<span><strong>' + esc(lop) + ' · ' + esc(nhom) + ':</strong> Chưa có danh sách thành viên (Phiếu P8.1 chưa chốt). Người nộp tạm thời: <strong>Nhóm trưởng ' + esc(nhom) + '</strong>.</span>' +
+            (currentLetter !== "P8.1" ? '<button type="button" class="btn sm yellow" id="b1-goto-p81">Mở P8.1 chốt nhóm →</button>' : '') +
+          '</div>';
+        const btn = byId("b1-goto-p81");
+        if (btn) btn.addEventListener("click", () => selectWorksheet("P8.1"));
+        return;
       }
 
-      sel.innerHTML = html;
-      sel.disabled = false;
-      const validLabels = new Set(roster.map((s) => s.label));
-      sel.value = cur && validLabels.has(cur) ? cur : "";
+      const leaderText = info.leaderObj
+        ? (info.leaderObj.name + (info.leaderObj.dob ? " (" + info.leaderObj.dob + ")" : ""))
+        : "Chưa chọn";
+      box.className = "b1-preview";
+      box.innerHTML =
+        '<div class="b1-preview-head">' +
+          '<div>' +
+            '<strong>Thành viên ' + esc(nhom) + ' · Lớp ' + esc(lop) + '</strong> ' +
+            '<span class="tag ' + (info.isDraft ? 'tag-yellow' : 'tag-green') + '" style="margin-left:6px">' +
+              (info.isDraft ? 'Đang chọn nháp (' + info.detail.length + ' bạn)' : 'Đã chốt ' + info.detail.length + ' bạn') +
+            '</span>' +
+          '</div>' +
+          '<div>Nhóm trưởng (người nộp mặc định): <span class="tag tag-coral">' + esc(leaderText) + '</span></div>' +
+        '</div>' +
+        '<div class="b1-member-list">' +
+          info.detail.map((m, idx) => {
+            const isLeader = info.leaderObj && (m.id ? m.id === info.leaderObj.id : m.role === "Nhóm trưởng");
+            return '<div class="b1-member-chip">' +
+              '<div class="b1-member-top">' +
+                '<span>' + (m.stt || (idx + 1)) + '. ' + esc(m.name) + '</span>' +
+                (isLeader ? '<span class="tag tag-yellow" style="padding:2px 8px;font-size:11px">Nhóm trưởng</span>' : '') +
+              '</div>' +
+              '<div class="b1-member-dob">Ngày sinh: ' + esc(m.dob || "Chưa có") + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>';
     }
 
     function initPicker() {
@@ -890,26 +1036,135 @@
     }
 
     function getEditableEls(root) {
-      return [...root.querySelectorAll('[contenteditable="true"], input[type="checkbox"]')];
+      return [...root.querySelectorAll('.ws-field-ctrl, [contenteditable="true"], input[type="checkbox"]')];
+    }
+    function parseFilesStore(el) {
+      try {
+        const arr = JSON.parse(el.value || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+    function formatBytes(n) {
+      const b = Number(n || 0);
+      if (b < 1024) return b + " B";
+      if (b < 1024 * 1024) return Math.round(b / 1024) + " KB";
+      return (b / (1024 * 1024)).toFixed(1) + " MB";
+    }
+    function renderUploadBox(box) {
+      const store = box.querySelector(".ws-files-store");
+      const listEl = box.querySelector(".ws-file-list");
+      if (!store || !listEl) return;
+      const files = parseFilesStore(store);
+      if (!files.length) {
+        listEl.innerHTML = '<div class="muted" style="font-size:13px">Chưa chọn tệp nào. (Không bắt buộc nếu nộp bản giấy trên lớp.)</div>';
+        return;
+      }
+      listEl.innerHTML = files.map((f, idx) => {
+        const isImg = String(f.type || "").startsWith("image/") && f.dataUrl;
+        const preview = isImg
+          ? '<img class="ws-file-thumb" src="' + esc(f.dataUrl) + '" alt="' + esc(f.name) + '">'
+          : (f.url ? '<a class="btn sm line" href="' + esc(f.url) + '" target="_blank" rel="noopener">Mở tệp ↗</a>' : '');
+        return '<div class="ws-file-card">' +
+          preview +
+          '<div class="ws-file-row">' +
+            '<span class="ws-file-name" title="' + esc(f.name) + '">' + esc(f.name) + ' <small class="muted">(' + formatBytes(f.size) + ')</small></span>' +
+            '<button type="button" class="btn sm coral no-print" style="padding:3px 10px" data-remove-file="' + idx + '">Xóa</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+    function renderAllUploadBoxes(root) {
+      root.querySelectorAll(".ws-upload-box").forEach(renderUploadBox);
+    }
+    async function compressOrReadFile(file) {
+      if (file.type && file.type.startsWith("image/")) {
+        try {
+          const bmp = await new Promise((resolve, reject) => {
+            const img = new Image();
+            const url = URL.createObjectURL(file);
+            img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+            img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+            img.src = url;
+          });
+          const maxDim = 1000;
+          const scale = Math.min(1, maxDim / Math.max(bmp.width || 1, bmp.height || 1));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round((bmp.width || 800) * scale));
+          canvas.height = Math.max(1, Math.round((bmp.height || 600) * scale));
+          canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.76);
+          return { name: file.name, type: "image/jpeg", size: Math.round(dataUrl.length * 0.75), dataUrl };
+        } catch { }
+      }
+      const maxRaw = 1600 * 1024;
+      if (file.size > maxRaw) {
+        throw new Error('Tệp "' + file.name + '" vượt quá 1.5 MB. Hãy chọn tệp nhẹ hơn hoặc chụp ảnh.');
+      }
+      const dataUrl = await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ""));
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+      return { name: file.name, type: file.type || "application/octet-stream", size: file.size, dataUrl };
     }
     function collectFields(root) {
       return getEditableEls(root).map((el, idx) => {
         const label = el.getAttribute("aria-label") || ("Ô " + (idx + 1));
+        if (el.classList.contains("ws-files-store")) {
+          return { index: idx, type: "files", label, value: parseFilesStore(el) };
+        }
         if (el.tagName === "INPUT" && el.type === "checkbox") {
           return { index: idx, type: "checkbox", label, value: el.checked };
         }
-        return { index: idx, type: "text", label, value: el.innerText.replace(/\u00a0/g, " ").trim() };
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
+          return { index: idx, type: "text", label, value: String(el.value || "").trim() };
+        }
+        const raw = (el.textContent || "").replace(/\u00a0/g, " ").trim();
+        const val = raw ? (el.innerText || raw).replace(/\u00a0/g, " ").trim() : "";
+        return { index: idx, type: "text", label, value: val };
+      });
+    }
+    function syncChipHighlights(root) {
+      root.querySelectorAll(".cell-with-chips").forEach((wrap) => {
+        const box = wrap.querySelector('.ws-field-ctrl, [contenteditable="true"]');
+        const cur = box ? ((box.tagName === "INPUT" || box.tagName === "TEXTAREA") ? box.value.trim() : (box.textContent || "").trim()) : "";
+        wrap.querySelectorAll(".ws-chip").forEach((b) => {
+          b.classList.toggle("is-active", cur !== "" && cur === b.dataset.fillVal);
+        });
       });
     }
     function applyFields(root, fields) {
       const els = getEditableEls(root);
-      if (!Array.isArray(fields)) return;
-      fields.forEach((f, i) => {
-        const el = els[typeof f.index === "number" ? f.index : i];
-        if (!el) return;
-        if (el.tagName === "INPUT" && el.type === "checkbox") el.checked = Boolean(f.value);
-        else el.textContent = String(f.value || "");
+      if (!Array.isArray(fields)) {
+        renderAllUploadBoxes(root);
+        return;
+      }
+      const byLabel = new Map();
+      els.forEach((el) => {
+        const lbl = el.getAttribute("aria-label") || "";
+        if (lbl && !byLabel.has(lbl)) byLabel.set(lbl, el);
       });
+      fields.forEach((f, i) => {
+        const byIdx = els[typeof f.index === "number" ? f.index : i];
+        const el = (byIdx && (!f.label || byIdx.getAttribute("aria-label") === f.label))
+          ? byIdx
+          : ((f.label && byLabel.get(f.label)) || byIdx);
+        if (!el) return;
+        if (el.classList.contains("ws-files-store")) {
+          el.value = JSON.stringify(Array.isArray(f.value) ? f.value : []);
+        } else if (el.tagName === "INPUT" && el.type === "checkbox") {
+          el.checked = Boolean(f.value);
+        } else if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
+          el.value = String(f.value || "");
+        } else {
+          el.textContent = String(f.value || "");
+        }
+      });
+      renderAllUploadBoxes(root);
+      syncChipHighlights(root);
     }
 
     function syncHeaderBlanks(force = false) {
@@ -917,20 +1172,31 @@
       const body = byId("worksheet-body");
       const lop = getSelectedClass();
       const nhom = getSelectedGroup();
-      const student = getStudentName();
+      const student = getDefaultSubmitter(lop, nhom);
 
       const matchedGroup = findGroupRecord(lop, nhom);
 
       const fill = (label, val, overwrite) => {
         if (!val) return;
-        const el = body.querySelector('.form-blank[aria-label="' + label + '"]');
-        if (el && (overwrite || !el.textContent.trim())) el.textContent = val;
+        const el = body.querySelector('[aria-label="' + label + '"]');
+        if (!el) return;
+        const isInput = el.tagName === "INPUT" || el.tagName === "TEXTAREA";
+        const cur = isInput ? el.value.trim() : el.textContent.trim();
+        if (overwrite || !cur) {
+          if (isInput) el.value = val;
+          else el.textContent = val;
+        }
       };
       fill("Lớp", lop, force);
       fill("Nhóm", nhom, force);
       fill("Ngày", todayVN(), false);
       if (matchedGroup && matchedGroup.project) fill("Tên dự án", matchedGroup.project, false);
-      if (currentLetter === "B") fill("Tên học sinh", student, force);
+      if (currentLetter === "B") {
+        const stEl = body.querySelector('[aria-label="Tên học sinh"]');
+        const prevVal = stEl && stEl.tagName === "INPUT" ? stEl.value.trim() : "";
+        fill("Tên học sinh", student, force || prevVal.startsWith("Nhóm trưởng "));
+        if (stEl && stEl.tagName === "INPUT") stEl.readOnly = true;
+      }
     }
 
     function refreshDraftDots() {
@@ -957,7 +1223,9 @@
           if (raw) {
             try {
               const d = JSON.parse(raw);
-              has = Array.isArray(d.fields) && d.fields.some((f) => f.type === "checkbox" ? f.value : String(f.value || "").trim() !== "");
+              has = Array.isArray(d.fields) && d.fields.some((f) =>
+                f.type === "checkbox" ? f.value : (f.type === "files" ? (Array.isArray(f.value) && f.value.length > 0) : String(f.value || "").trim() !== "")
+              );
             } catch { }
           }
         }
@@ -1371,7 +1639,7 @@
       const leaderId = p81State.memberIds.includes(p81State.leaderId) ? p81State.leaderId : p81State.memberIds[0];
       const detail = buildP81MembersDetail(lop, p81State.memberIds, leaderId);
       const leaderObj = detail.find((m) => m.id === leaderId) || detail[0];
-      const nguoiNop = getStudentName() || leaderObj.label;
+      const nguoiNop = leaderObj.label;
 
       pendingP81Payload = {
         lop,
@@ -1479,14 +1747,9 @@
         });
         api.saveLocalSubmissions(localSubs);
         localStorage.removeItem(draftKey("P8.1", p.lop, p.nhom));
-        if (!getStudentName()) {
-          renderStudentDropdown(p.nguoiNop);
-          saveProfile();
-        } else {
-          renderStudentDropdown();
-        }
         pushLocalHistory({ id, timestamp, lop: p.lop, nhom: p.nhom, nguoiNop: p.nguoiNop, maPhieu: "P8.1", tenPhieu: ws.title, tenDuAn: "" });
-        renderGroupDatalist();
+        renderGroupSelect(p.nhom);
+        renderGroupMembersPreview();
         renderP81();
         refreshDraftDots();
         showFeedback("ok",
@@ -1500,6 +1763,7 @@
       const btn = byId("btn-submit");
       btn.disabled = true;
       btn.textContent = "Đang chốt & khóa nhóm...";
+      showLoader("Đang chốt & khóa danh sách nhóm...", "Đang lưu danh sách vào Google Sheets.");
       try {
         const res = await api.postCloud({
           action: "submit_p81_group",
@@ -1518,14 +1782,9 @@
         });
         if (Array.isArray(res.groups)) availableGroups = res.groups;
         localStorage.removeItem(draftKey("P8.1", p.lop, p.nhom));
-        if (!getStudentName()) {
-          renderStudentDropdown(p.nguoiNop);
-          saveProfile();
-        } else {
-          renderStudentDropdown();
-        }
         pushLocalHistory({ id: res.id, timestamp: res.timestamp, lop: p.lop, nhom: p.nhom, nguoiNop: p.nguoiNop, maPhieu: "P8.1", tenPhieu: ws.title, tenDuAn: "" });
-        renderGroupDatalist();
+        renderGroupSelect(p.nhom);
+        renderGroupMembersPreview();
         renderP81();
         refreshDraftDots();
         showFeedback("ok",
@@ -1538,6 +1797,7 @@
         );
         await syncPublicMetaFromCloud();
       } finally {
+        hideLoader();
         renderP81();
       }
     }
@@ -1547,7 +1807,7 @@
       const nhom = getSelectedGroup();
       const whoEl = byId("p81-req-who");
       const reasonEl = byId("p81-req-reason");
-      const requester = whoEl ? whoEl.value.trim() : getStudentName();
+      const requester = whoEl ? whoEl.value.trim() : getDefaultSubmitter(lop, nhom);
       const reason = reasonEl ? reasonEl.value.trim() : "";
 
       if (!reason) {
@@ -1580,6 +1840,7 @@
 
       const btn = byId("p81-send-req-btn");
       if (btn) { btn.disabled = true; btn.textContent = "Đang gửi yêu cầu..."; }
+      showLoader("Đang gửi yêu cầu sửa nhóm...", "Thông báo đang được chuyển tới Giáo viên.");
       try {
         const res = await api.postCloud({
           action: "request_group_edit",
@@ -1592,6 +1853,8 @@
       } catch (err) {
         showFeedback("err", '<strong>Chưa gửi được yêu cầu:</strong> ' + esc(err.message || err));
         if (btn) { btn.disabled = false; btn.textContent = "Gửi yêu cầu tới Giáo viên"; }
+      } finally {
+        hideLoader();
       }
     }
 
@@ -1613,7 +1876,7 @@
         renderP81();
       } else {
         byId("ws-badge").textContent = "Phụ lục " + letter;
-        byId("ws-subtitle").textContent = "Bấm vào các ô màu xanh nhạt để nhập chữ. Bài làm tự động lưu nháp khi em gõ.";
+        byId("ws-subtitle").textContent = "Bấm vào từng ô bên dưới để điền (có gợi ý chữ mờ màu xám). Bài làm tự động lưu nháp khi em gõ.";
         byId("btn-submit").disabled = false;
         byId("btn-submit").textContent = "Nộp phiếu lên hệ thống";
         byId("btn-clear-draft").hidden = false;
@@ -1629,10 +1892,12 @@
             st.textContent = "Đã mở nháp (" + (saved.savedAt || "trên máy này") + ")";
             st.className = "save-status saved";
           } catch {
+            renderAllUploadBoxes(byId("worksheet-body"));
             st.textContent = "Sẵn sàng điền";
             st.className = "save-status";
           }
         } else {
+          renderAllUploadBoxes(byId("worksheet-body"));
           st.textContent = "Sẵn sàng điền";
           st.className = "save-status";
         }
@@ -1658,7 +1923,7 @@
       try {
         localStorage.setItem(draftKey(currentLetter), JSON.stringify({
           letter: currentLetter, lop: getSelectedClass(), nhom: getSelectedGroup(),
-          nguoiNop: getStudentName(), savedAt, fields
+          nguoiNop: getDefaultSubmitter(), savedAt, fields
         }));
         const st = byId("save-status");
         st.textContent = "Đã lưu nháp lúc " + savedAt;
@@ -1678,7 +1943,14 @@
     function buildSummary(fields) {
       return fields.reduce((acc, f) => {
         if (f.type === "checkbox") { if (f.value) acc.push("[x] " + f.label); }
-        else if (String(f.value || "").trim()) acc.push(f.label + ": " + String(f.value).trim());
+        else if (f.type === "files") {
+          const files = Array.isArray(f.value) ? f.value : [];
+          if (files.length) {
+            acc.push(f.label + ": " + files.map((x) => x.name + (x.url ? " (" + x.url + ")" : "")).join(", "));
+          }
+        } else if (String(f.value || "").trim()) {
+          acc.push(f.label + ": " + String(f.value).trim());
+        }
         return acc;
       }, []).join("\n");
     }
@@ -1737,17 +2009,18 @@
 
       const lop = getSelectedClass();
       const nhom = getSelectedGroup();
-      const nguoiNop = getStudentName();
+      const nguoiNop = getDefaultSubmitter(lop, nhom);
 
       if (!lop) { showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy chọn <strong>Lớp</strong> ở Bước 1."); byId("class-select").focus(); return; }
-      if (!nhom) { showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy nhập <strong>Nhóm</strong> ở Bước 1."); byId("group-input").focus(); return; }
-      if (!nguoiNop) { showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy chọn <strong>Họ tên học sinh nộp</strong> ở Bước 1."); byId("student-name").focus(); return; }
+      if (!nhom) { showFeedback("err", "<strong>Thiếu thông tin:</strong> Hãy chọn <strong>Nhóm</strong> ở Bước 1."); byId("group-input").focus(); return; }
 
       syncHeaderBlanks(false);
       saveDraftNow();
 
       const fields = collectFields(byId("worksheet-body"));
-      const filled = fields.filter((f) => f.type === "checkbox" ? f.value : String(f.value || "").trim() !== "").length;
+      const filled = fields.filter((f) =>
+        f.type === "checkbox" ? f.value : (f.type === "files" ? (Array.isArray(f.value) && f.value.length > 0) : String(f.value || "").trim() !== "")
+      ).length;
       if (filled <= 3 && !confirm("Phiếu hiện còn khá ít nội dung. Em có chắc muốn nộp ngay không?")) return;
 
       const ws = worksheets[currentLetter];
@@ -1784,6 +2057,7 @@
       const btn = byId("btn-submit");
       btn.disabled = true;
       btn.textContent = "Đang gửi lên Google Sheets...";
+      showLoader("Đang nộp phiếu lên Google Sheets...", "Đang tải nội dung và tệp đính kèm.");
       try {
         const res = await api.postCloud(payload);
         pushLocalHistory({
@@ -1800,6 +2074,7 @@
           '<br>Bản nháp vẫn an toàn trên máy. Hãy thử lại hoặc bấm <strong>Tải bản sao (.txt)</strong>.'
         );
       } finally {
+        hideLoader();
         btn.disabled = false;
         btn.textContent = "Nộp phiếu lên hệ thống";
       }
@@ -1847,9 +2122,11 @@
       if (!api.isCloudEnabled()) {
         banner.hidden = false;
         banner.innerHTML = '<div><strong>Chế độ dùng thử cục bộ:</strong> Chưa gắn link Google Sheets trong <code>assets/config.js</code>. Phiếu vẫn lưu nháp &amp; nộp thử cục bộ (xem được trong <a href="quan-ly.html">Quản lý hệ thống</a> trên cùng máy).</div>';
+        hideLoader();
         return;
       }
       banner.hidden = true;
+      showLoader("Đang đồng bộ danh sách lớp & nhóm...", "Kết nối tới Google Sheets của lớp.");
       try {
         const meta = await api.getCloud({ action: "public_meta" });
         if (Array.isArray(meta.classes) && meta.classes.length) {
@@ -1858,8 +2135,8 @@
         }
         if (Array.isArray(meta.groups)) {
           availableGroups = meta.groups;
-          renderGroupDatalist();
-          renderStudentDropdown();
+          renderGroupSelect(getSelectedGroup());
+          renderGroupMembersPreview();
           if (currentLetter === "P8.1") {
             loadP81DraftForCurrent();
             renderP81();
@@ -1871,6 +2148,8 @@
         byId("meta-sync-note").textContent = "Đã đồng bộ danh sách lớp & nhóm từ hệ thống GV";
       } catch {
         byId("meta-sync-note").textContent = "Đang dùng danh sách lớp mặc định";
+      } finally {
+        hideLoader();
       }
     }
 
@@ -1889,14 +2168,13 @@
       if (urlLop) initialClass = urlLop;
       renderClassDropdown(initialClass);
 
-      if (saved && saved.group) byId("group-input").value = saved.group;
-      if (urlNhom) byId("group-input").value = urlNhom;
+      const preferredGroup = urlNhom || (saved && saved.group) || "";
+      renderGroupSelect(preferredGroup);
+      renderGroupMembersPreview();
 
       if (saved && saved.letter && worksheets[saved.letter]) currentLetter = saved.letter;
       if (urlPhieu && worksheets[urlPhieu]) currentLetter = urlPhieu;
 
-      renderGroupDatalist();
-      renderStudentDropdown(saved && saved.studentName ? saved.studentName : "");
       selectWorksheet(currentLetter);
       renderLocalHistory();
       syncPublicMetaFromCloud();
@@ -1904,31 +2182,64 @@
       byId("class-select").addEventListener("change", () => {
         byId("class-custom-wrap").hidden = byId("class-select").value !== "__OTHER__";
         p81State.search = "";
-        const newLop = getSelectedClass();
         const curGrp = getSelectedGroup();
-        if (curGrp && newLop && !getP81GroupSlots(newLop).some((s) => s.toLowerCase() === curGrp.toLowerCase())) {
-          byId("group-input").value = "";
-        }
-        renderStudentDropdown("");
-        saveProfile(); renderGroupDatalist(); selectWorksheet(currentLetter); syncHeaderBlanks(true);
+        renderGroupSelect(curGrp);
+        renderGroupMembersPreview();
+        saveProfile(); selectWorksheet(currentLetter); syncHeaderBlanks(true);
       });
       byId("class-custom").addEventListener("input", () => {
-        renderStudentDropdown("");
-        saveProfile(); renderGroupDatalist();
+        renderGroupSelect(getSelectedGroup());
+        renderGroupMembersPreview();
+        saveProfile();
         if (currentLetter === "P8.1") renderP81();
         else syncHeaderBlanks(true);
         refreshDraftDots();
       });
       byId("group-input").addEventListener("change", () => {
-        saveProfile(); renderStudentDropdown(); selectWorksheet(currentLetter); syncHeaderBlanks(true);
-      });
-      byId("student-name").addEventListener("change", () => {
-        saveProfile(); syncHeaderBlanks(true);
+        saveProfile(); renderGroupMembersPreview(); selectWorksheet(currentLetter); syncHeaderBlanks(true);
       });
 
-      // Ủy quyền sự kiện cho phiếu P8.1
+      // Ủy quyền sự kiện cho phiếu P8.1, nút chọn nhanh & upload tệp A–H
       byId("worksheet-body").addEventListener("click", (e) => {
-        if (currentLetter !== "P8.1") return;
+        if (currentLetter !== "P8.1") {
+          const remFile = e.target.closest("[data-remove-file]");
+          if (remFile) {
+            const box = remFile.closest(".ws-upload-box");
+            const store = box && box.querySelector(".ws-files-store");
+            if (store) {
+              const files = parseFilesStore(store);
+              files.splice(Number(remFile.dataset.removeFile), 1);
+              store.value = JSON.stringify(files);
+              renderUploadBox(box);
+              saveDraftNow();
+            }
+            return;
+          }
+          const chip = e.target.closest(".ws-chip[data-fill-val]");
+          if (!chip) return;
+          const wrap = chip.closest(".cell-with-chips");
+          const inp = wrap && wrap.querySelector('.ws-field-ctrl, [contenteditable="true"]');
+          if (!inp) return;
+          if (inp.tagName === "INPUT" || inp.tagName === "TEXTAREA") inp.value = chip.dataset.fillVal;
+          else inp.textContent = chip.dataset.fillVal;
+          wrap.querySelectorAll(".ws-chip").forEach((b) => b.classList.toggle("is-active", b === chip));
+          if (currentLetter === "F") {
+            const scoreCells = [...byId("worksheet-body").querySelectorAll('[aria-label^="Điểm (0–2)"]')];
+            const nums = scoreCells.map((el) => {
+              const v = (el.tagName === "INPUT" ? el.value : (el.textContent || "")).trim();
+              return v === "" ? null : Number(v);
+            });
+            if (nums.length === 5 && nums.every((n) => n !== null && !Number.isNaN(n))) {
+              const totalBox = byId("worksheet-body").querySelector('[aria-label="Tổng tự chấm"]');
+              if (totalBox) {
+                if (totalBox.tagName === "INPUT" || totalBox.tagName === "TEXTAREA") totalBox.value = String(nums.reduce((a, b) => a + b, 0));
+                else totalBox.textContent = String(nums.reduce((a, b) => a + b, 0));
+              }
+            }
+          }
+          saveDraftNow();
+          return;
+        }
         const grpBtn = e.target.closest("[data-p81-group]");
         if (grpBtn) {
           byId("group-input").value = grpBtn.dataset.p81Group;
@@ -1936,7 +2247,7 @@
           byId("submit-feedback").hidden = true;
           p81State.reqFormOpen = false;
           loadP81DraftForCurrent();
-          renderStudentDropdown();
+          renderGroupMembersPreview();
           renderP81();
           refreshDraftDots();
           return;
@@ -1945,6 +2256,8 @@
         if (leaderBtn) {
           p81State.leaderId = leaderBtn.dataset.p81Leader;
           saveP81DraftNow();
+          renderGroupSelect(getSelectedGroup());
+          renderGroupMembersPreview();
           renderP81();
           return;
         }
@@ -1954,6 +2267,8 @@
           p81State.memberIds = p81State.memberIds.filter((id) => id !== sid);
           if (p81State.leaderId === sid) p81State.leaderId = p81State.memberIds[0] || "";
           saveP81DraftNow();
+          renderGroupSelect(getSelectedGroup());
+          renderGroupMembersPreview();
           renderP81();
           return;
         }
@@ -1985,10 +2300,11 @@
           }
           return;
         }
+        syncChipHighlights(byId("worksheet-body"));
         scheduleDraftSave();
       });
 
-      byId("worksheet-body").addEventListener("change", (e) => {
+      byId("worksheet-body").addEventListener("change", async (e) => {
         if (currentLetter === "P8.1") {
           const cb = e.target.closest("[data-p81-sid]");
           if (!cb) return;
@@ -2013,18 +2329,46 @@
           }
           byId("submit-feedback").hidden = true;
           saveP81DraftNow();
+          renderGroupSelect(getSelectedGroup());
+          renderGroupMembersPreview();
           renderP81();
+          return;
+        }
+        const fileInp = e.target.closest(".ws-file-input");
+        if (fileInp) {
+          const box = fileInp.closest(".ws-upload-box");
+          const store = box && box.querySelector(".ws-files-store");
+          const maxFiles = Number(box?.dataset.uploadMax || 3);
+          const picked = [...(fileInp.files || [])];
+          if (!store || !picked.length) return;
+          const existing = parseFilesStore(store);
+          for (const f of picked) {
+            if (existing.length >= maxFiles) {
+              showFeedback("err", "<strong>Vượt giới hạn tệp:</strong> Mục này chỉ đính kèm tối đa " + maxFiles + " tệp.");
+              break;
+            }
+            try {
+              const obj = await compressOrReadFile(f);
+              existing.push(obj);
+            } catch (err) {
+              showFeedback("err", esc(err.message || "Không đọc được tệp đã chọn."));
+            }
+          }
+          store.value = JSON.stringify(existing);
+          fileInp.value = "";
+          renderUploadBox(box);
+          saveDraftNow();
           return;
         }
         scheduleDraftSave();
       });
 
       byId("worksheet-body").addEventListener("beforeinput", (e) => {
-        const target = e.target.closest("[contenteditable]");
+        const target = e.target.closest("input, textarea, [contenteditable]");
         if (!target) return;
         if (currentLetter === "B" && target.getAttribute("aria-label") === "Tên học sinh") {
           e.preventDefault();
-          byId("student-name").focus();
+          byId("group-input").focus();
           return;
         }
         if (e.inputType !== "insertFromPaste") return;
@@ -2048,6 +2392,8 @@
           p81State.memberIds = [];
           p81State.leaderId = "";
           localStorage.removeItem(draftKey("P8.1"));
+          renderGroupSelect(getSelectedGroup());
+          renderGroupMembersPreview();
           renderP81();
           refreshDraftDots();
           return;

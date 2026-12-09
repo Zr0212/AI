@@ -23,7 +23,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px 12px;
     }
 
     /* Login Layout */
@@ -56,7 +56,7 @@
 
     .field {
       display: grid;
-      gap: 6px;
+      gap: 8px;
     }
 
     .field label {
@@ -68,7 +68,7 @@
     .admin-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
       justify-content: space-between;
     }
@@ -76,7 +76,7 @@
     .tab-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .tab-btn {
@@ -103,7 +103,7 @@
     /* KPI Cards */
     .kpi-card {
       display: grid;
-      gap: 6px;
+      gap: 10px;
     }
 
     .kpi-label {
@@ -117,14 +117,14 @@
     .form-panel {
       background: var(--paper);
       border-radius: var(--r-m);
-      padding: 22px;
+      padding: 24px;
       border: 0;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
-      gap: 16px;
+      gap: 18px;
       align-items: end;
     }
 
@@ -178,10 +178,6 @@
       width: min(95vw, 960px);
     }
 
-    #quick-setup-dialog {
-      width: min(94vw, 560px);
-    }
-
     .preview-meta {
       display: flex;
       flex-wrap: wrap;
@@ -193,19 +189,19 @@
     }
 
     .grade-box {
-      background: var(--paper);
+      background: var(--banner);
       border: 0;
       border-radius: var(--r-m);
-      padding: 16px;
+      padding: 20px;
       display: grid;
-      gap: 12px;
+      gap: 16px;
     }
 
     /* Readonly worksheet render inside dialog */
     .worksheet-body {
-      background: var(--paper);
+      background: transparent;
       border-radius: var(--r-m);
-      padding: 18px;
+      padding: 4px 0;
       line-height: 1.5;
     }
 
@@ -221,10 +217,10 @@
     .form-blank {
       display: inline-block;
       min-width: 5em;
-      border-bottom: 1.5px solid var(--line-input);
-      padding: 1px 6px;
-      background: var(--tint-blue);
-      border-radius: 4px 4px 0 0;
+      padding: 2px 8px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-subtle);
+      border-radius: var(--r-s);
     }
 
     .worksheet-table {
@@ -327,6 +323,197 @@
       font-size: 13.5px;
     }
 
+    /* Thanh toolbar lọc + tìm kiếm bảng dữ liệu */
+    .gv-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: 14px;
+      align-items: end;
+      background: var(--paper);
+      border-radius: var(--r-m);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    /* Thanh nhắc việc khẩn 1 dòng gọn */
+    .gv-urgent-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: var(--r-m);
+      background: var(--tint-coral);
+      font-size: 14.5px;
+    }
+
+    /* Phân trang bảng dữ liệu */
+    .gv-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--line-subtle);
+      font-size: 14px;
+    }
+
+    .gv-pager-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gv-page-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 700 13.5px var(--font);
+      cursor: pointer;
+    }
+
+    .gv-page-btn:hover:not(:disabled) {
+      background: var(--yellow);
+    }
+
+    .gv-page-btn.is-current {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .gv-page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Nút icon thao tác + tooltip khi hover */
+    .gv-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .gv-icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--paper);
+      transition: transform .14s ease, background .14s ease;
+      flex: none;
+    }
+
+    .gv-icon-btn.line {
+      background: transparent;
+      border-color: var(--line-input);
+    }
+
+    .gv-icon-btn.yellow { background: var(--yellow); }
+    .gv-icon-btn.blue { background: var(--blue); }
+    .gv-icon-btn.green { background: var(--green); }
+    .gv-icon-btn.coral { background: var(--coral); }
+    .gv-icon-btn.pink { background: var(--pink); }
+
+    .gv-icon-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .gv-icon-btn[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(3px);
+      background: var(--ink);
+      color: var(--yellow);
+      font: 700 11.5px var(--font);
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .14s ease, transform .14s ease;
+      z-index: 30;
+    }
+
+    /* Dòng đầu tiên trong bảng đẩy tooltip xuống dưới để không bị cắt mép trên table-wrap */
+    tbody tr:first-child .gv-icon-btn[data-tip]::after {
+      bottom: auto;
+      top: calc(100% + 7px);
+      transform: translateX(-50%) translateY(-3px);
+    }
+
+    .gv-icon-btn[data-tip]:hover::after,
+    .gv-icon-btn[data-tip]:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Biểu đồ thống kê Dashboard */
+    .gv-donut-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .gv-legend {
+      flex: 1 1 200px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .gv-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--paper);
+      border-radius: var(--r-s);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .gv-hbar-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .gv-member-inline {
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .gv-leader-item {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    #notifs-dialog { width: min(94vw, 760px); }
+    #class-edit-dialog { width: min(94vw, 620px); }
+    #group-edit-dialog { width: min(95vw, 860px); }
+
     @media (max-width: 780px) {
       .login-card {
         grid-template-columns: 1fr;
@@ -392,6 +579,15 @@
 
 <body>
 
+  <div id="page-loader" class="st-loader-overlay is-hidden" role="status" aria-live="polite">
+    <div class="st-loader-card">
+      <div id="loader-mascot" aria-hidden="true"></div>
+      <div class="st-spinner" aria-hidden="true"></div>
+      <div id="loader-title" class="st-loader-title">Đang tải dữ liệu...</div>
+      <p id="loader-sub" class="st-loader-sub">Vui lòng đợi trong giây lát.</p>
+    </div>
+  </div>
+
   <header class="nav admin-nav">
     <a class="logo" href="index.html">
       <span id="nav-mascot" aria-hidden="true"></span>
@@ -433,7 +629,6 @@
           </div>
           <div class="tools" style="margin-top:4px">
             <button id="login-submit-btn" class="btn" type="submit" style="flex:1">Đăng nhập quản lý</button>
-            <button id="login-setup-btn" class="btn line" type="button">Gắn URL Google Sheets</button>
           </div>
         </form>
         <div id="login-err" class="banner err" hidden></div>
@@ -461,8 +656,14 @@
             nộp</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings">5. Kết nối Google Sheets</button>
         </div>
-        <button id="btn-refresh-all" class="btn sm" type="button">↻ Tải lại dữ liệu</button>
+        <div class="tools">
+          <button id="btn-notifs" class="btn sm coral" type="button">Thông báo (<span id="notif-unread-count">0</span>)</button>
+          <button id="btn-refresh-all" class="btn sm" type="button">↻ Tải lại dữ liệu</button>
+        </div>
       </div>
+
+      <!-- NHẮC VIỆC KHẨN 1 DÒNG GỌN (KHÔNG ĐẨY BỐ CỤC TAB) -->
+      <div id="gv-urgent-strip" class="gv-urgent-strip" hidden></div>
 
       <!-- TAB 1: TỔNG QUAN & MA TRẬN TIẾN ĐỘ -->
       <div id="tab-dashboard" class="tab-panel" style="display:grid;gap:24px">
@@ -471,6 +672,19 @@
           <div class="card bg-blue kpi-card"><span class="kpi-label">Tổng số nhóm</span><strong class="stat" id="kpi-groups">0</strong></div>
           <div class="card bg-yellow kpi-card"><span class="kpi-label">Tổng lượt nộp phiếu</span><strong class="stat" id="kpi-subs">0</strong></div>
           <div class="card bg-green kpi-card"><span class="kpi-label">Số phiếu đã chấm</span><strong class="stat" id="kpi-graded">0</strong></div>
+        </div>
+
+        <div class="grid g2">
+          <div class="board">
+            <h2>Tỷ lệ chấm bài &amp; Trạng thái phiếu</h2>
+            <p class="muted">Theo dõi tỷ lệ Đạt mốc, Cần bổ sung và Chưa chấm.</p>
+            <div id="status-donut-wrap"></div>
+          </div>
+          <div class="board">
+            <h2>Tiến độ chốt nhóm P8.1 theo lớp (6A1–6A11)</h2>
+            <p class="muted">Số nhóm đã chốt danh sách trên chỉ tiêu từng lớp kèm tổng phiếu nộp.</p>
+            <div id="class-hbar-wrap"></div>
+          </div>
         </div>
 
         <div class="board">
@@ -487,9 +701,12 @@
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
             <div>
               <h2>Ma trận tiến độ nộp phiếu của từng nhóm</h2>
-              <p class="muted">✓ = nhóm đã có ít nhất 1 lượt nộp phiếu đó · Bấm lọc theo lớp để theo dõi từng tiết.</p>
+              <p class="muted">✓ = nhóm đã có ít nhất 1 lượt nộp phiếu đó · Tìm kiếm hoặc lọc theo lớp để theo dõi từng tiết.</p>
             </div>
-            <select id="dash-class-filter" class="st-select" style="width:auto;min-width:190px"></select>
+            <div class="tools">
+              <input id="dash-search" class="st-input" type="search" style="width:210px" placeholder="Tìm nhóm / dự án...">
+              <select id="dash-class-filter" class="st-select" style="width:auto;min-width:190px"></select>
+            </div>
           </div>
           <div id="matrix-wrap" class="table-wrap"></div>
         </div>
@@ -497,73 +714,52 @@
 
       <!-- TAB 2: QUẢN LÝ LỚP HỌC -->
       <div id="tab-classes" class="tab-panel board" hidden>
-        <h2>Quản lý Lớp học</h2>
-        <p class="muted" style="margin-bottom:16px">Danh sách lớp ở đây sẽ tự động xuất hiện trong ô <strong>Chọn
-            lớp</strong> của trang học sinh điền phiếu.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px">
+          <div>
+            <h2>Quản lý Lớp học</h2>
+            <p class="muted">Danh sách 11 lớp khối 6 và các lớp bổ sung sẽ xuất hiện trong ô <strong>Chọn lớp</strong> của học sinh.</p>
+          </div>
+          <button id="btn-add-class" class="btn green sm" type="button">+ Thêm lớp mới</button>
+        </div>
 
-        <form id="class-form" class="form-grid form-panel">
-          <input id="cls-id" type="hidden">
-          <div class="field"><label for="cls-name">Tên lớp *</label><input id="cls-name" class="st-input" required placeholder="VD: 6A1">
+        <div class="gv-filter-bar">
+          <div class="field"><label for="cls-search">Tìm lớp / GV phụ trách</label><input id="cls-search" class="st-input" type="search" placeholder="VD: 6A4, Cô Lan..."></div>
+          <div class="field"><label for="cls-filter-state">Trạng thái hoạt động</label>
+            <select id="cls-filter-state" class="st-select">
+              <option value="">Tất cả lớp</option>
+              <option value="has_groups">Đã có nhóm chốt</option>
+              <option value="empty">Chưa có nhóm chốt</option>
+            </select>
           </div>
-          <div class="field"><label for="cls-teacher">GV phụ trách</label><input id="cls-teacher" class="st-input"
-              placeholder="VD: Cô Lan"></div>
-          <div class="field"><label for="cls-size">Sĩ số</label><input id="cls-size" class="st-input" type="number" min="0" max="80"
-              placeholder="40"></div>
-          <div class="field"><label for="cls-note">Ghi chú / Lịch học</label><input id="cls-note" class="st-input"
-              placeholder="VD: Thứ 3 tiết 2"></div>
-          <div class="tools">
-            <button class="btn green sm" type="submit" id="cls-submit-btn">+ Thêm / Lưu lớp</button>
-            <button class="btn line sm" type="button" id="cls-cancel-btn" hidden>Hủy sửa</button>
-          </div>
-        </form>
+        </div>
 
         <div id="classes-table-wrap" class="table-wrap"></div>
       </div>
 
       <!-- TAB 3: QUẢN LÝ NHÓM -->
       <div id="tab-groups" class="tab-panel board" hidden>
-        <div
-          style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
           <div>
             <h2>Quản lý Nhóm dự án &amp; Phê duyệt P8.1</h2>
-            <p class="muted">Mỗi lớp 8 nhóm (riêng 6A9 có 9 nhóm), mỗi nhóm 5–6 HS. Xem nhóm đã chốt, duyệt yêu cầu sửa, mở khóa hoặc chỉnh sửa thành viên.</p>
+            <p class="muted">Mỗi lớp 8 nhóm (riêng 6A9 có 9 nhóm), mỗi nhóm 5–6 HS. Bấm icon sửa để mở hộp thoại tại chỗ.</p>
           </div>
-          <select id="grp-filter-class" class="st-select" style="width:auto;min-width:190px"></select>
+          <button id="btn-add-group" class="btn green sm" type="button">+ Thêm nhóm mới</button>
         </div>
 
         <div id="grp-requests-banner" class="banner warn" style="margin-bottom:16px" hidden></div>
 
-        <form id="group-form" class="form-grid form-panel">
-          <input id="grp-id" type="hidden">
-          <div class="field"><label for="grp-lop">Lớp *</label><select id="grp-lop" class="st-select" required></select></div>
-          <div class="field"><label for="grp-name">Tên nhóm *</label><input id="grp-name" class="st-input" list="gv-grp-list" required
-              placeholder="VD: Nhóm 1"><datalist id="gv-grp-list"></datalist></div>
-          <div class="field"><label for="grp-project">Tên dự án</label><input id="grp-project" class="st-input"
-              placeholder="VD: Trợ lí ôn từ vựng Anh"></div>
-          <div class="field"><label for="grp-format">Hình thức</label><select id="grp-format" class="st-select"></select></div>
-          <div class="field"><label for="grp-leader">Nhóm trưởng</label>
-            <select id="grp-leader" class="st-select" disabled>
-              <option value="">-- Chọn thành viên trước --</option>
+        <div class="gv-filter-bar">
+          <div class="field"><label for="grp-filter-class">Lọc theo lớp</label><select id="grp-filter-class" class="st-select"></select></div>
+          <div class="field"><label for="grp-filter-lock">Trạng thái khóa P8.1</label>
+            <select id="grp-filter-lock" class="st-select">
+              <option value="">Tất cả trạng thái</option>
+              <option value="req">Chờ GV duyệt sửa</option>
+              <option value="locked">Đã khóa</option>
+              <option value="unlocked">Đang mở sửa</option>
             </select>
           </div>
-          <div class="field"><label for="grp-members">Danh sách thành viên</label><input id="grp-members" class="st-input" readonly
-              placeholder="Tích chọn học sinh ở danh sách lớp bên dưới"></div>
-          <div class="field"><label for="grp-locked">Trạng thái khóa P8.1</label>
-            <select id="grp-locked" class="st-select">
-              <option value="true">Đã khóa (chỉ GV sửa)</option>
-              <option value="false">Mở khóa (HS được sửa)</option>
-            </select>
-          </div>
-          <div class="field"><label for="grp-note">Ghi chú</label><input id="grp-note" class="st-input"
-              placeholder="Thiếu thiết bị / làm bản giấy..."></div>
-
-          <div id="grp-roster-picker" class="gv-roster-box" hidden></div>
-
-          <div class="tools">
-            <button class="btn green sm" type="submit" id="grp-submit-btn">+ Thêm / Lưu nhóm</button>
-            <button class="btn line sm" type="button" id="grp-cancel-btn" hidden>Hủy sửa</button>
-          </div>
-        </form>
+          <div class="field"><label for="grp-search">Tìm nhóm / dự án / học sinh</label><input id="grp-search" class="st-input" type="search" placeholder="Gõ tên nhóm, dự án, thành viên..."></div>
+        </div>
 
         <div id="groups-table-wrap" class="table-wrap"></div>
         <div id="unassigned-wrap" style="margin-top:18px"></div>
@@ -673,21 +869,83 @@
     </div>
   </dialog>
 
-  <!-- Modal gắn URL nhanh từ màn hình đăng nhập -->
-  <dialog id="quick-setup-dialog" class="startup-modal">
+  <!-- Modal Trung tâm Thông báo GV (không đẩy bố cục các tab) -->
+  <dialog id="notifs-dialog" class="startup-modal" aria-labelledby="notifs-dialog-title">
     <div class="modal-head">
-      <h2>Gắn nhanh URL Google Sheets</h2>
+      <div>
+        <h2 id="notifs-dialog-title">Thông báo hoạt động của các nhóm</h2>
+        <p class="muted" id="gv-notif-summary" style="margin-top:4px">Theo dõi nhanh nhóm xin sửa P8.1, bài mới nộp chưa chấm và nhóm mới chốt.</p>
+      </div>
+      <div class="tools">
+        <button type="button" class="btn sm line" id="btn-mark-all-read">Đã xem tất cả</button>
+        <form method="dialog"><button class="btn sm" type="submit" id="btn-close-notifs">Đóng</button></form>
+      </div>
+    </div>
+    <div class="modal-body" id="gv-notifs-board">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div class="tools" id="gv-notif-filters">
+          <button type="button" class="tab-btn" aria-selected="true" data-nf="all">Tất cả</button>
+          <button type="button" class="tab-btn" aria-selected="false" data-nf="edit_request">Xin sửa nhóm</button>
+          <button type="button" class="tab-btn" aria-selected="false" data-nf="ungraded_sub">Bài mới nộp</button>
+          <button type="button" class="tab-btn" aria-selected="false" data-nf="group_locked">Đã chốt P8.1</button>
+        </div>
+        <input id="notif-search" class="st-input" type="search" style="width:220px" placeholder="Tìm theo lớp, nhóm...">
+      </div>
+      <div id="gv-notif-list" class="gv-notif-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal Thêm / Sửa Lớp học -->
+  <dialog id="class-edit-dialog" class="startup-modal" aria-labelledby="class-edit-title">
+    <div class="modal-head">
+      <h2 id="class-edit-title">Thêm / Sửa thông tin lớp học</h2>
       <form method="dialog"><button class="btn sm line" type="submit">Đóng</button></form>
     </div>
     <div class="modal-body">
-      <div class="field">
-        <label for="quick-url">URL ứng dụng web (/exec)</label>
-        <input id="quick-url" class="st-input" type="url" placeholder="https://script.google.com/macros/s/.../exec">
-      </div>
-      <div class="tools">
-        <button id="quick-save" class="btn green sm" type="button">Lưu &amp; Đóng</button>
-        <button id="quick-clear" class="btn coral sm" type="button">Xóa URL tạm</button>
-      </div>
+      <form id="class-form" class="form-grid">
+        <input id="cls-id" type="hidden">
+        <div class="field"><label for="cls-name">Tên lớp *</label><input id="cls-name" class="st-input" required placeholder="VD: 6A1"></div>
+        <div class="field"><label for="cls-teacher">GV phụ trách</label><input id="cls-teacher" class="st-input" placeholder="VD: Cô Lan"></div>
+        <div class="field"><label for="cls-size">Sĩ số</label><input id="cls-size" class="st-input" type="number" min="0" max="80" placeholder="40"></div>
+        <div class="field"><label for="cls-note">Ghi chú / Lịch học</label><input id="cls-note" class="st-input" placeholder="VD: Thứ 3 tiết 2"></div>
+        <div class="tools" style="grid-column:1/-1;justify-content:flex-end;margin-top:6px">
+          <button class="btn line sm" type="button" id="cls-cancel-btn">Hủy</button>
+          <button class="btn green sm" type="submit" id="cls-submit-btn">Lưu thông tin lớp</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal Thêm / Sửa Nhóm dự án P8.1 -->
+  <dialog id="group-edit-dialog" class="startup-modal" aria-labelledby="group-edit-title">
+    <div class="modal-head">
+      <h2 id="group-edit-title">Thêm / Sửa nhóm dự án</h2>
+      <form method="dialog"><button class="btn sm line" type="submit">Đóng</button></form>
+    </div>
+    <div class="modal-body">
+      <form id="group-form" class="form-grid">
+        <input id="grp-id" type="hidden">
+        <div class="field"><label for="grp-lop">Lớp *</label><select id="grp-lop" class="st-select" required></select></div>
+        <div class="field"><label for="grp-name">Tên nhóm *</label><input id="grp-name" class="st-input" list="gv-grp-list" required placeholder="VD: Nhóm 1"><datalist id="gv-grp-list"></datalist></div>
+        <div class="field"><label for="grp-project">Tên dự án</label><input id="grp-project" class="st-input" placeholder="VD: Trợ lí ôn từ vựng Anh"></div>
+        <div class="field"><label for="grp-format">Hình thức</label><select id="grp-format" class="st-select"></select></div>
+        <div class="field"><label for="grp-leader">Nhóm trưởng</label>
+          <select id="grp-leader" class="st-select" disabled><option value="">-- Chọn thành viên trước --</option></select>
+        </div>
+        <div class="field"><label for="grp-members">Danh sách thành viên</label><input id="grp-members" class="st-input" readonly placeholder="Tích chọn học sinh bên dưới"></div>
+        <div class="field"><label for="grp-locked">Trạng thái khóa P8.1</label>
+          <select id="grp-locked" class="st-select">
+            <option value="true">Đã khóa (chỉ GV sửa)</option>
+            <option value="false">Mở khóa (HS được sửa)</option>
+          </select>
+        </div>
+        <div class="field"><label for="grp-note">Ghi chú</label><input id="grp-note" class="st-input" placeholder="Thiếu thiết bị / làm bản giấy..."></div>
+        <div id="grp-roster-picker" class="gv-roster-box" hidden></div>
+        <div class="tools" style="grid-column:1/-1;justify-content:flex-end;margin-top:6px">
+          <button class="btn line sm" type="button" id="grp-cancel-btn">Hủy</button>
+          <button class="btn green sm" type="submit" id="grp-submit-btn">Lưu thông tin nhóm</button>
+        </div>
+      </form>
     </div>
   </dialog>
 
@@ -701,6 +959,20 @@
     if (window.STARTUP_SVGS) {
       document.getElementById("nav-mascot").innerHTML = window.STARTUP_SVGS.logo;
       document.getElementById("login-mascot").innerHTML = window.STARTUP_SVGS.greet;
+      const lm = document.getElementById("loader-mascot");
+      if (lm) lm.innerHTML = window.STARTUP_SVGS.greet || window.STARTUP_SVGS.logo;
+    }
+
+    function showLoader(title, sub) {
+      const el = document.getElementById("page-loader");
+      if (!el) return;
+      if (title) document.getElementById("loader-title").textContent = title;
+      if (sub !== undefined) document.getElementById("loader-sub").textContent = sub;
+      el.classList.remove("is-hidden");
+    }
+    function hideLoader() {
+      const el = document.getElementById("page-loader");
+      if (el) el.classList.add("is-hidden");
     }
 
     const api = window.AI6_API;
@@ -718,6 +990,83 @@
     let activePreviewSub = null;
     let gvPickedMemberIds = [];
     let gvRosterSearch = "";
+    let activeNotifFilter = "all";
+    const pageState = { matrix: 1, classes: 1, groups: 1, subs: 1 };
+    const pageSizeState = { matrix: 10, classes: 12, groups: 10, subs: 10 };
+    const SEEN_NOTIFS_KEY = api.STORAGE_PREFIX + "gv_seen_notifs";
+
+    const ICONS = {
+      copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+      unlock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+      lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+    };
+
+    function iconBtnHtml(cls, attrs, tip, iconKey) {
+      return '<button type="button" class="gv-icon-btn ' + cls + '" ' + attrs + ' data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + (ICONS[iconKey] || '') + '</button>';
+    }
+
+    function formatShortTime(ts) {
+      const raw = String(ts || "").trim();
+      if (!raw) return "—";
+      const m = raw.match(/(\d{1,2}\/\d{1,2})\/\d{4}\s+(\d{1,2}:\d{2})/);
+      const short = m ? (m[1] + " · " + m[2]) : (raw.length > 16 ? raw.slice(0, 16) : raw);
+      return '<span title="' + esc(raw) + '" style="white-space:nowrap">' + esc(short) + '</span>';
+    }
+
+    function paginateList(list, key) {
+      const size = pageSizeState[key] || 10;
+      const totalPages = Math.max(1, Math.ceil(list.length / size));
+      if (pageState[key] > totalPages) pageState[key] = totalPages;
+      if (pageState[key] < 1) pageState[key] = 1;
+      const start = (pageState[key] - 1) * size;
+      return {
+        slice: list.slice(start, start + size),
+        page: pageState[key],
+        size,
+        total: list.length,
+        totalPages,
+        start: list.length ? start + 1 : 0,
+        end: Math.min(list.length, start + size)
+      };
+    }
+
+    function renderPagerHtml(key, pg) {
+      if (!pg.total) return "";
+      const nums = [];
+      for (let i = 1; i <= pg.totalPages; i++) {
+        if (i === 1 || i === pg.totalPages || Math.abs(i - pg.page) <= 1) nums.push(i);
+        else if (nums[nums.length - 1] !== "...") nums.push("...");
+      }
+      return '<div class="gv-pager">' +
+        '<span class="muted">Hiển thị <strong>' + pg.start + '–' + pg.end + '</strong> / ' + pg.total + ' dòng</span>' +
+        '<div class="gv-pager-btns">' +
+          '<button type="button" class="gv-page-btn" data-pg-key="' + key + '" data-pg-go="' + (pg.page - 1) + '"' + (pg.page <= 1 ? ' disabled' : '') + '>‹</button>' +
+          nums.map((n) => n === "..."
+            ? '<span class="muted" style="padding:0 4px">…</span>'
+            : '<button type="button" class="gv-page-btn' + (n === pg.page ? ' is-current' : '') + '" data-pg-key="' + key + '" data-pg-go="' + n + '">' + n + '</button>'
+          ).join("") +
+          '<button type="button" class="gv-page-btn" data-pg-key="' + key + '" data-pg-go="' + (pg.page + 1) + '"' + (pg.page >= pg.totalPages ? ' disabled' : '') + '>›</button>' +
+          '<select class="st-select" data-pg-size="' + key + '" style="width:auto;min-width:128px;padding:6px 42px 6px 14px;font-size:13px">' +
+            [10, 12, 20, 50].map((s) => '<option value="' + s + '"' + (s === pg.size ? ' selected' : '') + '>' + s + '/trang</option>').join("") +
+          '</select>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function getSeenNotifs() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(SEEN_NOTIFS_KEY) || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+    function saveSeenNotifs(setObj) {
+      try { localStorage.setItem(SEEN_NOTIFS_KEY, JSON.stringify([...setObj].slice(-200))); } catch { }
+    }
 
     function esc(s) {
       return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -772,9 +1121,11 @@
       }
 
       showBanner("admin-status-banner", "warn", "Đang tải dữ liệu từ Google Sheets...");
+      showLoader("Đang đồng bộ dữ liệu Giáo viên...", "Đang tải danh sách lớp, nhóm, yêu cầu sửa và bài nộp.");
       try {
         const res = await api.getCloud({ action: "admin_all", key: teacherKey });
-        classes = res.classes && res.classes.length ? res.classes : [];
+        const defaultCls = (window.AI6_CONFIG.DEFAULT_CLASSES || []).map((c) => ({ ...c }));
+        classes = (res.classes && res.classes.length) ? res.classes : defaultCls;
         groups = res.groups || [];
         submissions = res.submissions || [];
         showBanner("admin-status-banner", "ok", "Đã đồng bộ trực tuyến từ Google Sheets: <strong>" + classes.length + " lớp</strong> · <strong>" + groups.length + " nhóm</strong> · <strong>" + submissions.length + " phiếu nộp</strong>.");
@@ -783,6 +1134,8 @@
       } catch (err) {
         showBanner("admin-status-banner", "err", "Lỗi tải dữ liệu: " + esc(err.message || err));
         return false;
+      } finally {
+        hideLoader();
       }
     }
 
@@ -809,8 +1162,144 @@
       if (prevLop && names.includes(prevLop)) grpLop.value = prevLop;
     }
 
+    function buildTeacherNotifications() {
+      const items = [];
+      groups.forEach((g) => {
+        if (g.editRequest && g.editRequest.status === "Chờ GV xử lí") {
+          items.push({
+            nid: "req:" + g.id + ":" + (g.editRequest.requestedAt || ""),
+            type: "edit_request",
+            urgent: true,
+            lop: g.lop,
+            nhom: g.name,
+            groupId: g.id,
+            title: g.lop + " · " + g.name + " xin mở khóa / sửa nhóm P8.1",
+            desc: "Lí do: " + (g.editRequest.reason || "—") + (g.editRequest.requester ? " (Người gửi: " + g.editRequest.requester + ")" : ""),
+            time: g.editRequest.requestedAt || g.updatedAt || ""
+          });
+        } else if (g.locked) {
+          const memLen = Array.isArray(g.memberIds) ? g.memberIds.length : 0;
+          items.push({
+            nid: "lock:" + g.id + ":" + (g.lockedAt || ""),
+            type: "group_locked",
+            urgent: false,
+            lop: g.lop,
+            nhom: g.name,
+            groupId: g.id,
+            title: g.lop + " · " + g.name + " đã chốt & khóa danh sách (" + memLen + " HS)",
+            desc: g.members ? ("Thành viên: " + g.members) : "Đã khóa danh sách P8.1.",
+            time: g.lockedAt || g.updatedAt || ""
+          });
+        }
+      });
+
+      submissions.forEach((s, idx) => {
+        if (!s.gvStatus || s.gvStatus === "Chưa chấm") {
+          const hasFiles = Array.isArray(s.fields) && s.fields.some((f) => f.type === "files" && Array.isArray(f.value) && f.value.length > 0);
+          items.push({
+            nid: "sub:" + s.id,
+            type: "ungraded_sub",
+            urgent: false,
+            lop: s.lop,
+            nhom: s.nhom,
+            subIdx: idx,
+            title: s.lop + " · " + s.nhom + " mới nộp " + (s.maPhieu === "P8.1" ? "Phiếu P8.1" : ("Phụ lục " + s.maPhieu)),
+            desc: "Người nộp: " + (s.nguoiNop || "—") + (s.tenDuAn ? " · Dự án: " + s.tenDuAn : "") + (hasFiles ? " · Có tệp đính kèm" : ""),
+            time: s.timestamp || ""
+          });
+        }
+      });
+
+      items.sort((a, b) => Number(b.urgent) - Number(a.urgent));
+      return items;
+    }
+
+    function renderNotifications() {
+      const items = buildTeacherNotifications();
+      const seen = getSeenNotifs();
+      const unread = items.filter((it) => it.urgent || !seen.has(it.nid));
+
+      byId("notif-unread-count").textContent = String(unread.length);
+      const btn = byId("btn-notifs");
+      btn.className = unread.length ? "btn sm coral" : "btn sm line";
+
+      const reqItems = items.filter((x) => x.type === "edit_request");
+      const subCount = items.filter((x) => x.type === "ungraded_sub").length;
+      const urgentStrip = byId("gv-urgent-strip");
+      if (reqItems.length) {
+        urgentStrip.hidden = false;
+        urgentStrip.innerHTML =
+          '<div><strong>Lưu ý:</strong> Hiện có <strong>' + reqItems.length + ' nhóm xin mở khóa P8.1</strong> (' +
+            reqItems.slice(0, 2).map((x) => esc(x.lop + " · " + x.nhom)).join(", ") +
+            (reqItems.length > 2 ? "…" : "") +
+          ')' + (subCount ? ' và <strong>' + subCount + ' bài mới nộp</strong> chưa chấm.' : '.') + '</div>' +
+          '<div class="tools">' +
+            '<button type="button" class="btn sm yellow" id="btn-strip-open-notifs">Mở thông báo (' + unread.length + ')</button>' +
+            '<button type="button" class="btn sm line" id="btn-strip-goto-groups">Xem Tab Nhóm →</button>' +
+          '</div>';
+      } else {
+        urgentStrip.hidden = true;
+        urgentStrip.innerHTML = "";
+      }
+
+      const kw = normVi(byId("notif-search") ? byId("notif-search").value : "");
+      const shown = items.filter((it) => {
+        if (activeNotifFilter !== "all" && it.type !== activeNotifFilter) return false;
+        if (kw) {
+          const hay = normVi(it.title + " " + it.desc + " " + it.lop + " " + it.nhom);
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+      byId("gv-notif-summary").innerHTML =
+        'Hiện có <strong>' + reqItems.length + '</strong> yêu cầu xin sửa nhóm, ' +
+        '<strong>' + subCount + '</strong> bài mới nộp chờ chấm.';
+
+      const listEl = byId("gv-notif-list");
+      if (!shown.length) {
+        listEl.innerHTML = emptyHtml("Không có thông báo nào phù hợp.");
+        return;
+      }
+
+      listEl.innerHTML = shown.slice(0, 40).map((it) => {
+        const isUnread = !seen.has(it.nid);
+        const tag = it.type === "edit_request"
+          ? '<span class="tag tag-coral" style="padding:3px 10px">Xin sửa nhóm</span>'
+          : (it.type === "ungraded_sub"
+              ? '<span class="tag tag-blue" style="padding:3px 10px">Bài mới nộp</span>'
+              : '<span class="tag tag-green" style="padding:3px 10px">Đã chốt P8.1</span>');
+        let actionBtns = "";
+        if (it.type === "edit_request") {
+          actionBtns =
+            '<button type="button" class="btn sm yellow" data-notif-unlock="' + esc(it.groupId) + '" data-nid="' + esc(it.nid) + '">Mở khóa cho HS sửa</button>' +
+            '<button type="button" class="btn sm line" data-notif-goto-grp="' + esc(it.lop) + '" data-nid="' + esc(it.nid) + '">Xem Tab Nhóm</button>';
+        } else if (it.type === "ungraded_sub") {
+          actionBtns =
+            '<button type="button" class="btn sm green" data-notif-sub="' + it.subIdx + '" data-nid="' + esc(it.nid) + '">Xem &amp; Chấm ngay</button>';
+        } else {
+          actionBtns =
+            '<button type="button" class="btn sm line" data-notif-goto-grp="' + esc(it.lop) + '" data-nid="' + esc(it.nid) + '">Xem nhóm</button>';
+        }
+        if (isUnread) {
+          actionBtns += '<button type="button" class="btn sm line" data-notif-read="' + esc(it.nid) + '">Đã xem</button>';
+        }
+        return '<div class="gv-notif-item' + (it.urgent ? ' is-urgent' : (isUnread ? ' is-unread' : '')) + '">' +
+          '<div class="gv-notif-main">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
+              tag +
+              '<strong>' + esc(it.title) + '</strong>' +
+              (it.time ? '<small class="muted">· ' + formatShortTime(it.time) + '</small>' : '') +
+            '</div>' +
+            '<div class="muted" style="font-size:13.5px">' + esc(it.desc) + '</div>' +
+          '</div>' +
+          '<div class="tools">' + actionBtns + '</div>' +
+        '</div>';
+      }).join("");
+    }
+
     function renderEverything() {
       populateClassSelects();
+      renderNotifications();
       renderDashboard();
       renderClassesTable();
       renderGroupsTable();
@@ -825,9 +1314,52 @@
       byId("kpi-classes").textContent = String(classes.length);
       byId("kpi-groups").textContent = String(groups.length);
       byId("kpi-subs").textContent = String(submissions.length);
-      byId("kpi-graded").textContent = String(submissions.filter((s) => s.gvStatus && s.gvStatus !== "Chưa chấm").length);
+      const gradedCount = submissions.filter((s) => s.gvStatus && s.gvStatus !== "Chưa chấm").length;
+      byId("kpi-graded").textContent = String(gradedCount);
 
-      // Biểu đồ cột Startup (hồng & san hô xen kẽ) theo từng phiếu A-H
+      // 1. Biểu đồ Donut tỷ lệ chấm bài
+      const passedCount = submissions.filter((s) => s.gvStatus === "Đạt mốc").length;
+      const fixCount = submissions.filter((s) => s.gvStatus === "Cần bổ sung").length;
+      const pendingCount = Math.max(0, submissions.length - passedCount - fixCount);
+      const totalSub = submissions.length;
+      let donutBg = "var(--surface-subtle)";
+      if (totalSub > 0) {
+        const p1 = (passedCount / totalSub) * 100;
+        const p2 = p1 + (fixCount / totalSub) * 100;
+        donutBg = `conic-gradient(var(--green) 0 ${p1.toFixed(1)}%, var(--yellow) ${p1.toFixed(1)}% ${p2.toFixed(1)}%, var(--pink) ${p2.toFixed(1)}% 100%)`;
+      }
+      const pctOf = (n) => totalSub ? Math.round((n / totalSub) * 100) + "%" : "0%";
+      byId("status-donut-wrap").innerHTML =
+        '<div class="gv-donut-layout">' +
+          '<div class="donut" style="background:' + donutBg + '">' +
+            '<div class="donut-center">' + totalSub + '<small>lượt nộp</small></div>' +
+          '</div>' +
+          '<div class="gv-legend">' +
+            '<div class="gv-legend-row"><span><span class="chip" style="background:var(--green)"></span>Đạt mốc</span><strong>' + passedCount + ' (' + pctOf(passedCount) + ')</strong></div>' +
+            '<div class="gv-legend-row"><span><span class="chip" style="background:var(--yellow)"></span>Cần bổ sung</span><strong>' + fixCount + ' (' + pctOf(fixCount) + ')</strong></div>' +
+            '<div class="gv-legend-row"><span><span class="chip" style="background:var(--pink)"></span>Chưa chấm</span><strong>' + pendingCount + ' (' + pctOf(pendingCount) + ')</strong></div>' +
+          '</div>' +
+        '</div>';
+
+      // 2. Biểu đồ thanh ngang tiến độ theo từng lớp (6A1 - 6A11)
+      const hbarColors = ["var(--coral)", "var(--blue)", "var(--green)", "var(--pink)"];
+      const clsBarsHtml = (classes.length ? classes : (window.AI6_CONFIG.DEFAULT_CLASSES || [])).map((c, idx) => {
+        const cname = String(c.name || "").trim();
+        const targetGrp = (typeof studentsApi.getSuggestedGroups === "function" && studentsApi.getSuggestedGroups(cname).length) || 8;
+        const lockedCnt = groups.filter((g) => String(g.lop || "").toLowerCase() === cname.toLowerCase() && g.locked !== false).length;
+        const subCnt = submissions.filter((s) => String(s.lop || "").toLowerCase() === cname.toLowerCase()).length;
+        const pct = Math.min(100, Math.round((lockedCnt / targetGrp) * 100));
+        return '<div class="hbar" style="margin:0">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px">' +
+            '<span>' + esc(cname) + '</span>' +
+            '<span class="muted">' + lockedCnt + '/' + targetGrp + ' nhóm P8.1 · ' + subCnt + ' phiếu nộp</span>' +
+          '</div>' +
+          '<div class="hbar-track"><i style="width:' + Math.max(pct, lockedCnt > 0 ? 8 : 0) + '%;background:' + hbarColors[idx % hbarColors.length] + '"></i></div>' +
+        '</div>';
+      }).join("");
+      byId("class-hbar-wrap").innerHTML = '<div class="gv-hbar-grid">' + clsBarsHtml + '</div>';
+
+      // 3. Biểu đồ cột Startup (hồng & san hô xen kẽ) theo từng phiếu A-H
       const counts = {};
       sheetLetters.forEach((l) => { counts[l] = 0; });
       submissions.forEach((s) => {
@@ -850,8 +1382,9 @@
         sheetMeta.map((m) => '<span>' + esc(m.short || m.letter) + '<br><small class="muted">' + esc(m.code) + '</small></span>').join("") +
         '</div>';
 
-      // Ma trận tiến độ nhóm
+      // 4. Ma trận tiến độ nhóm (có tìm kiếm + phân trang)
       const fLop = byId("dash-class-filter").value.trim().toLowerCase();
+      const kw = normVi(byId("dash-search") ? byId("dash-search").value : "");
       const keyMap = new Map();
       groups.forEach((g) => {
         const k = (g.lop + "||" + g.name).toLowerCase();
@@ -867,21 +1400,26 @@
       });
 
       const rows = [...keyMap.values()]
-        .filter((r) => !fLop || r.lop.toLowerCase() === fLop)
+        .filter((r) => {
+          if (fLop && r.lop.toLowerCase() !== fLop) return false;
+          if (kw && !normVi(r.lop + " " + r.nhom + " " + r.project).includes(kw)) return false;
+          return true;
+        })
         .sort((a, b) => (a.lop + a.nhom).localeCompare(b.lop + b.nhom, "vi"));
 
       const wrap = byId("matrix-wrap");
       if (!rows.length) {
-        wrap.innerHTML = emptyHtml("Chưa có dữ liệu nhóm hoặc phiếu nộp nào. Hãy thêm nhóm ở Tab 3 hoặc chờ học sinh nộp bài.");
+        wrap.innerHTML = emptyHtml("Chưa có dữ liệu nhóm hoặc phiếu nộp nào khớp bộ lọc.");
         return;
       }
 
+      const pg = paginateList(rows, "matrix");
       wrap.innerHTML = '<table class="st-table"><thead><tr>' +
         '<th>Lớp</th><th>Nhóm</th><th>Tên dự án</th>' +
         sheetMeta.map((m) => '<th class="matrix-cell" title="' + esc(m.code) + '">' + esc(m.short || m.letter) + '</th>').join("") +
         '</tr></thead><tbody>' +
-        rows.map((r) =>
-          '<tr><td><strong>' + esc(r.lop) + '</strong></td><td>' + esc(r.nhom) + '</td><td>' + esc(r.project || "—") + '</td>' +
+        pg.slice.map((r) =>
+          '<tr><td><span class="tag tag-blue" style="padding:3px 10px">' + esc(r.lop) + '</span></td><td><strong>' + esc(r.nhom) + '</strong></td><td>' + esc(r.project || "—") + '</td>' +
           sheetLetters.map((l) => {
             const st = r.sheets[l];
             if (!st) return '<td class="matrix-cell"><span class="matrix-dot">·</span></td>';
@@ -889,7 +1427,7 @@
             return '<td class="matrix-cell" title="' + esc(st) + '"><span class="tag ' + cls + '" style="padding:3px 9px">✓</span></td>';
           }).join("") +
           '</tr>'
-        ).join("") + '</tbody></table>';
+        ).join("") + '</tbody></table>' + renderPagerHtml("matrix", pg);
     }
 
     /* ============================================================================
@@ -904,31 +1442,46 @@
 
     function renderClassesTable() {
       const wrap = byId("classes-table-wrap");
-      if (!classes.length) {
-        wrap.innerHTML = emptyHtml("Chưa có lớp nào. Hãy thêm lớp ở biểu mẫu phía trên.");
+      const kw = normVi(byId("cls-search") ? byId("cls-search").value : "");
+      const fState = byId("cls-filter-state") ? byId("cls-filter-state").value : "";
+
+      const enriched = classes.map((c) => {
+        const gCount = groups.filter((g) => String(g.lop || "").toLowerCase() === String(c.name || "").toLowerCase()).length;
+        const sCount = submissions.filter((s) => String(s.lop || "").toLowerCase() === String(c.name || "").toLowerCase()).length;
+        const rosterLen = studentsApi.getRoster(c.name).length;
+        return { ...c, gCount, sCount, displaySize: Number(c.size) || rosterLen || 0 };
+      }).filter((c) => {
+        if (kw && !normVi(c.name + " " + (c.teacher || "") + " " + (c.note || "")).includes(kw)) return false;
+        if (fState === "has_groups" && c.gCount === 0) return false;
+        if (fState === "empty" && c.gCount > 0) return false;
+        return true;
+      });
+
+      if (!enriched.length) {
+        wrap.innerHTML = emptyHtml("Không có lớp nào khớp bộ lọc.");
         return;
       }
+      const pg = paginateList(enriched, "classes");
+      const tagBgs = ["tag-pink", "tag-blue", "tag-green", "tag-yellow", "tag-coral"];
       wrap.innerHTML = '<table class="st-table"><thead><tr>' +
         '<th>Lớp</th><th>GV phụ trách</th><th>Sĩ số</th><th>Số nhóm</th><th>Phiếu đã nộp</th><th>Ghi chú</th><th>Thao tác</th>' +
         '</tr></thead><tbody>' +
-        classes.map((c, idx) => {
-          const gCount = groups.filter((g) => String(g.lop || "").toLowerCase() === String(c.name || "").toLowerCase()).length;
-          const sCount = submissions.filter((s) => String(s.lop || "").toLowerCase() === String(c.name || "").toLowerCase()).length;
-          const bg = AVATAR_BGS[idx % AVATAR_BGS.length];
+        pg.slice.map((c, idx) => {
+          const bg = tagBgs[idx % tagBgs.length];
           return '<tr>' +
-            '<td><span class="avatar-cell"><span class="avatar sm ' + bg + '">' + esc(String(c.name || "").slice(0, 3)) + '</span><strong>' + esc(c.name) + '</strong></span></td>' +
+            '<td><span class="tag ' + bg + '">' + esc(c.name) + '</span></td>' +
             '<td>' + esc(c.teacher || "—") + '</td>' +
-            '<td>' + (c.size || "—") + '</td>' +
-            '<td>' + gCount + '</td>' +
-            '<td><span class="tag tag-yellow">' + sCount + '</span></td>' +
+            '<td>' + (c.displaySize || "—") + '</td>' +
+            '<td>' + c.gCount + '</td>' +
+            '<td><span class="tag tag-yellow">' + c.sCount + '</span></td>' +
             '<td>' + esc(c.note || "—") + '</td>' +
-            '<td><div class="tools">' +
-            '<button type="button" class="btn sm line" data-copy-cls="' + esc(c.name) + '">Copy link lớp</button>' +
-            '<button type="button" class="btn sm blue" data-edit-cls="' + esc(c.id) + '">Sửa</button>' +
-            '<button type="button" class="btn sm coral" data-del-cls="' + esc(c.id) + '">Xóa</button>' +
+            '<td><div class="gv-actions">' +
+              iconBtnHtml("line", 'data-copy-cls="' + esc(c.name) + '"', "Copy link điền phiếu của lớp", "copy") +
+              iconBtnHtml("blue", 'data-edit-cls="' + esc(c.id) + '"', "Sửa thông tin lớp", "edit") +
+              iconBtnHtml("coral", 'data-del-cls="' + esc(c.id) + '"', "Xóa lớp", "trash") +
             '</div></td>' +
             '</tr>';
-        }).join("") + '</tbody></table>';
+        }).join("") + '</tbody></table>' + renderPagerHtml("classes", pg);
     }
 
     async function handleSaveClass(e) {
@@ -948,6 +1501,7 @@
         if (idx >= 0) classes[idx] = item; else classes.push(item);
         api.saveLocalClasses(classes);
         resetClassForm();
+        byId("class-edit-dialog").close();
         renderEverything();
         return;
       }
@@ -955,8 +1509,9 @@
       byId("cls-submit-btn").disabled = true;
       try {
         const res = await api.postCloud({ action: "upsert_class", key: teacherKey, ...item });
-        classes = res.classes || classes;
+        classes = (res.classes && res.classes.length) ? res.classes : classes;
         resetClassForm();
+        byId("class-edit-dialog").close();
         renderEverything();
       } catch (err) {
         alert("Lỗi lưu lớp: " + (err.message || err));
@@ -968,8 +1523,8 @@
     function resetClassForm() {
       byId("class-form").reset();
       byId("cls-id").value = "";
-      byId("cls-submit-btn").textContent = "+ Thêm / Lưu lớp";
-      byId("cls-cancel-btn").hidden = true;
+      byId("class-edit-title").textContent = "Thêm lớp học mới";
+      byId("cls-submit-btn").textContent = "Lưu thông tin lớp";
     }
 
     /* ============================================================================
@@ -1084,6 +1639,30 @@
         '</details>';
     }
 
+    function formatMembersCell(g) {
+      let detail = Array.isArray(g.membersDetail) && g.membersDetail.length ? g.membersDetail : [];
+      if (!detail.length && g.members) {
+        const leaderLow = String(g.leader || "").trim().toLowerCase();
+        detail = String(g.members).split(/,\s*/).filter(Boolean).map((lbl) => ({
+          id: "",
+          label: lbl.trim(),
+          role: leaderLow && (lbl.trim().toLowerCase() === leaderLow || lbl.trim().toLowerCase().startsWith(leaderLow + " (")) ? "Nhóm trưởng" : "Thành viên"
+        }));
+      }
+      if (!detail.length) {
+        return g.leader ? '<strong class="gv-leader-item">' + esc(g.leader) + '</strong>' : '<span class="muted">—</span>';
+      }
+      const leaderLow = String(g.leader || "").trim().toLowerCase();
+      return '<div class="gv-member-inline">' + detail.map((m, idx) => {
+        const label = m.label || (m.name + (m.dob ? " (" + m.dob + ")" : ""));
+        const isLeader = (g.leaderId && m.id === g.leaderId) || m.role === "Nhóm trưởng" || (leaderLow && label.toLowerCase() === leaderLow);
+        const sep = idx < detail.length - 1 ? ", " : "";
+        return isLeader
+          ? '<strong class="gv-leader-item" title="Nhóm trưởng">' + esc(label) + '</strong>' + sep
+          : '<span>' + esc(label) + '</span>' + sep;
+      }).join("") + '</div>';
+    }
+
     function renderGroupsTable() {
       const pendingReqs = groups.filter((g) => g.editRequest && g.editRequest.status === "Chờ GV xử lí");
       const reqBanner = byId("grp-requests-banner");
@@ -1091,30 +1670,42 @@
         reqBanner.hidden = false;
         reqBanner.innerHTML = '<div><strong>Có ' + pendingReqs.length + ' yêu cầu sửa nhóm từ học sinh đang chờ duyệt:</strong> ' +
           pendingReqs.map((g) => '<strong>' + esc(g.lop) + ' · ' + esc(g.name) + '</strong> (' + esc(g.editRequest.reason) + ')').join(" ; ") +
-          '. Thầy/Cô có thể bấm <strong>Mở khóa cho HS sửa</strong> hoặc bấm <strong>Sửa</strong> để đổi thành viên trực tiếp.</div>';
+          '. Thầy/Cô có thể bấm icon <strong>Mở khóa</strong> hoặc <strong>Sửa</strong> ngay ở dòng tương ứng.</div>';
       } else {
         reqBanner.hidden = true;
       }
 
       const fLop = byId("grp-filter-class").value.trim().toLowerCase();
-      const list = groups.filter((g) => !fLop || String(g.lop || "").toLowerCase() === fLop);
+      const fLock = byId("grp-filter-lock") ? byId("grp-filter-lock").value : "";
+      const kw = normVi(byId("grp-search") ? byId("grp-search").value : "");
+      const list = groups.filter((g) => {
+        if (fLop && String(g.lop || "").toLowerCase() !== fLop) return false;
+        const hasReq = Boolean(g.editRequest && g.editRequest.status === "Chờ GV xử lí");
+        if (fLock === "req" && !hasReq) return false;
+        if (fLock === "locked" && (g.locked === false || hasReq)) return false;
+        if (fLock === "unlocked" && g.locked !== false) return false;
+        if (kw && !normVi(g.lop + " " + g.name + " " + (g.project || "") + " " + (g.leader || "") + " " + (g.members || "")).includes(kw)) return false;
+        return true;
+      });
       const wrap = byId("groups-table-wrap");
       renderUnassignedStudents(fLop);
 
       if (!list.length) {
-        wrap.innerHTML = emptyHtml("Chưa có nhóm nào" + (fLop ? " trong lớp đang lọc" : "") + ". Học sinh chốt trên phiếu P8.1 hoặc GV thêm nhóm sẽ hiện tại đây.");
+        wrap.innerHTML = emptyHtml("Chưa có nhóm nào" + (fLop || fLock || kw ? " khớp bộ lọc" : "") + ". Học sinh chốt trên phiếu P8.1 hoặc GV thêm nhóm sẽ hiện tại đây.");
         return;
       }
+      const pg = paginateList(list, "groups");
+      const tagBgs = ["tag-pink", "tag-blue", "tag-green", "tag-yellow", "tag-coral"];
       wrap.innerHTML = '<table class="st-table"><thead><tr>' +
-        '<th>Lớp</th><th>Nhóm &amp; Khóa P8.1</th><th>Tên dự án</th><th>Nhóm trưởng &amp; Thành viên (Tên + NS)</th><th>Phiếu đã nộp</th><th>Thao tác</th>' +
+        '<th>Lớp</th><th>Nhóm &amp; Khóa P8.1</th><th>Tên dự án</th><th>Thành viên (Nhóm trưởng in đậm)</th><th>Phiếu đã nộp</th><th>Thao tác</th>' +
         '</tr></thead><tbody>' +
-        list.map((g, idx) => {
+        pg.slice.map((g, idx) => {
           const submittedLetters = [...new Set(
             submissions
               .filter((s) => String(s.lop || "").toLowerCase() === String(g.lop || "").toLowerCase() && String(s.nhom || "").toLowerCase() === String(g.name || "").toLowerCase())
               .map((s) => s.maPhieu)
           )].sort();
-          const bg = AVATAR_BGS[idx % AVATAR_BGS.length];
+          const bg = tagBgs[idx % tagBgs.length];
           const memCount = Array.isArray(g.memberIds) ? g.memberIds.length : 0;
           const hasReq = g.editRequest && g.editRequest.status === "Chờ GV xử lí";
           const lockTag = hasReq
@@ -1123,24 +1714,24 @@
                 ? '<span class="tag tag-green" style="padding:3px 10px">Đã khóa' + (memCount ? ' · ' + memCount + ' HS' : '') + '</span>'
                 : '<span class="tag tag-blue" style="padding:3px 10px">Đang mở sửa</span>');
           return '<tr>' +
-            '<td><span class="avatar-cell"><span class="avatar sm ' + bg + '">' + esc(String(g.lop || "").slice(0, 3)) + '</span><strong>' + esc(g.lop) + '</strong></span></td>' +
+            '<td><span class="tag ' + bg + '">' + esc(g.lop) + '</span></td>' +
             '<td><strong>' + esc(g.name) + '</strong><div style="margin-top:4px">' + lockTag + '</div></td>' +
             '<td>' + esc(g.project || "—") + (g.format ? '<div class="muted" style="font-size:12.5px">' + esc(g.format) + '</div>' : '') + '</td>' +
-            '<td>' + (g.leader ? '<strong>' + esc(g.leader) + '</strong> (NT)<br>' : '') + esc(g.members || "—") +
-            (g.note ? '<div class="muted" style="font-size:12px">' + esc(g.note) + '</div>' : '') +
-            (hasReq ? '<div class="gv-req-note"><strong>Yêu cầu sửa (' + esc(g.editRequest.requestedAt || "") + '):</strong> ' + esc(g.editRequest.reason) + ' — <em>' + esc(g.editRequest.requester || "") + '</em></div>' : '') +
+            '<td>' + formatMembersCell(g) +
+              (g.note ? '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(g.note) + '</div>' : '') +
+              (hasReq ? '<div class="gv-req-note"><strong>Yêu cầu sửa (' + formatShortTime(g.editRequest.requestedAt || "") + '):</strong> ' + esc(g.editRequest.reason) + ' — <em>' + esc(g.editRequest.requester || "") + '</em></div>' : '') +
             '</td>' +
             '<td>' + (submittedLetters.length ? submittedLetters.map((l) => '<span class="tag tag-green" style="margin:2px;padding:3px 10px">' + esc(l) + '</span>').join("") : '<span class="muted">Chưa nộp</span>') + '</td>' +
-            '<td><div class="tools">' +
-            (g.locked
-              ? '<button type="button" class="btn sm yellow" title="Mở khóa cho học sinh sửa lại trên phiếu P8.1" data-toggle-lock="' + esc(g.id) + '" data-next-lock="false">Mở khóa</button>'
-              : '<button type="button" class="btn sm green" data-toggle-lock="' + esc(g.id) + '" data-next-lock="true">Khóa lại</button>') +
-            '<button type="button" class="btn sm blue" data-edit-grp="' + esc(g.id) + '">Sửa</button>' +
-            '<button type="button" class="btn sm line" data-copy-grp="' + esc(g.id) + '">Copy link</button>' +
-            '<button type="button" class="btn sm coral" data-del-grp="' + esc(g.id) + '">Xóa</button>' +
+            '<td><div class="gv-actions">' +
+              (g.locked
+                ? iconBtnHtml("yellow", 'data-toggle-lock="' + esc(g.id) + '" data-next-lock="false"', "Mở khóa cho HS sửa P8.1", "unlock")
+                : iconBtnHtml("green", 'data-toggle-lock="' + esc(g.id) + '" data-next-lock="true"', "Khóa danh sách P8.1 lại", "lock")) +
+              iconBtnHtml("blue", 'data-edit-grp="' + esc(g.id) + '"', "Sửa thông tin & thành viên nhóm", "edit") +
+              iconBtnHtml("line", 'data-copy-grp="' + esc(g.id) + '"', "Copy link điền phiếu của nhóm", "copy") +
+              iconBtnHtml("coral", 'data-del-grp="' + esc(g.id) + '"', "Xóa nhóm", "trash") +
             '</div></td>' +
             '</tr>';
-        }).join("") + '</tbody></table>';
+        }).join("") + '</tbody></table>' + renderPagerHtml("groups", pg);
     }
 
     async function handleToggleGroupLock(id, nextLocked) {
@@ -1204,6 +1795,7 @@
         if (idx >= 0) groups[idx] = item; else groups.push(item);
         api.saveLocalGroups(groups);
         resetGroupForm();
+        byId("group-edit-dialog").close();
         renderEverything();
         return;
       }
@@ -1213,6 +1805,7 @@
         const res = await api.postCloud({ action: "upsert_group", key: teacherKey, ...item });
         groups = res.groups || groups;
         resetGroupForm();
+        byId("group-edit-dialog").close();
         renderEverything();
       } catch (err) {
         alert("Lỗi lưu nhóm: " + (err.message || err));
@@ -1229,8 +1822,8 @@
       gvRosterSearch = "";
       syncGvMembersInputsFromPicked("");
       renderGvRosterPicker();
-      byId("grp-submit-btn").textContent = "+ Thêm / Lưu nhóm";
-      byId("grp-cancel-btn").hidden = true;
+      byId("group-edit-title").textContent = "Thêm nhóm dự án mới";
+      byId("grp-submit-btn").textContent = "Lưu thông tin nhóm";
     }
 
     /* ============================================================================
@@ -1261,26 +1854,29 @@
         wrap.innerHTML = emptyHtml("Không có phiếu nộp nào khớp bộ lọc.");
         return;
       }
+      const pg = paginateList(list, "subs");
       wrap.innerHTML =
-        '<p class="muted" style="margin-bottom:10px">Hiển thị <strong>' + list.length + '</strong> / ' + submissions.length + ' lượt nộp.</p>' +
         '<table class="st-table"><thead><tr>' +
         '<th>Thời gian</th><th>Lớp</th><th>Nhóm</th><th>Người nộp</th><th>Phiếu</th><th>Tên dự án</th><th>Đánh giá GV</th><th>Thao tác</th>' +
         '</tr></thead><tbody>' +
-        list.map((s) => {
+        pg.slice.map((s) => {
           const idx = submissions.indexOf(s);
           const st = s.gvStatus || "Chưa chấm";
           const cls = st === "Đạt mốc" ? "tag-green" : st === "Cần bổ sung" ? "tag-yellow" : "tag-pink";
+          const hasFiles = Array.isArray(s.fields) && s.fields.some((f) => f.type === "files" && Array.isArray(f.value) && f.value.length > 0);
           return '<tr>' +
-            '<td style="white-space:nowrap">' + esc(s.timestamp) + '</td>' +
-            '<td><strong>' + esc(s.lop) + '</strong></td>' +
-            '<td>' + esc(s.nhom) + '</td>' +
+            '<td>' + formatShortTime(s.timestamp) + '</td>' +
+            '<td><span class="tag tag-blue" style="padding:3px 10px">' + esc(s.lop) + '</span></td>' +
+            '<td><strong>' + esc(s.nhom) + '</strong></td>' +
             '<td>' + esc(s.nguoiNop) + '</td>' +
-            '<td><span class="tag tag-blue" style="padding:3px 10px">' + esc(s.maPhieu) + '</span> ' + esc(s.tenPhieu) + '</td>' +
+            '<td title="' + esc(s.tenPhieu) + '"><span class="tag tag-blue" style="padding:3px 10px">' + esc(s.maPhieu) + '</span>' + (hasFiles ? ' <span class="tag tag-yellow" style="padding:2px 8px">Có tệp</span>' : '') + '</td>' +
             '<td>' + esc(s.tenDuAn || "—") + '</td>' +
             '<td><span class="tag ' + cls + '">' + esc(st) + '</span>' + (s.gvScore ? ' <strong>' + esc(s.gvScore) + '</strong>' : '') + '</td>' +
-            '<td><button type="button" class="btn sm" data-preview-sub="' + idx + '">Xem &amp; Chấm</button></td>' +
+            '<td><div class="gv-actions">' +
+              iconBtnHtml("green", 'data-preview-sub="' + idx + '"', "Xem chi tiết & chấm điểm", "eye") +
+            '</div></td>' +
             '</tr>';
-        }).join("") + '</tbody></table>';
+        }).join("") + '</tbody></table>' + renderPagerHtml("subs", pg);
     }
 
     function openPreviewDialog(sub) {
@@ -1313,18 +1909,66 @@
           '</tbody></table></div>';
       } else if (ws && ws.html) {
         body.innerHTML = ws.html;
-        const els = [...body.querySelectorAll('[contenteditable="true"], input[type="checkbox"]')];
+        const els = [...body.querySelectorAll('.ws-field-ctrl, [contenteditable="true"], input[type="checkbox"]')];
+        const byLabel = new Map();
+        els.forEach((el) => {
+          const lbl = el.getAttribute("aria-label") || "";
+          if (lbl && !byLabel.has(lbl)) byLabel.set(lbl, el);
+        });
         if (Array.isArray(sub.fields)) {
           sub.fields.forEach((f, i) => {
-            const el = els[typeof f.index === "number" ? f.index : i];
+            const byIdx = els[typeof f.index === "number" ? f.index : i];
+            const el = (byIdx && (!f.label || byIdx.getAttribute("aria-label") === f.label))
+              ? byIdx
+              : ((f.label && byLabel.get(f.label)) || byIdx);
             if (!el) return;
-            if (el.tagName === "INPUT" && el.type === "checkbox") el.checked = Boolean(f.value);
-            else el.textContent = String(f.value || "");
+            if (el.classList.contains("ws-files-store")) {
+              el.value = JSON.stringify(Array.isArray(f.value) ? f.value : []);
+            } else if (el.tagName === "INPUT" && el.type === "checkbox") {
+              el.checked = Boolean(f.value);
+            } else if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
+              el.value = String(f.value || "");
+            } else {
+              el.textContent = String(f.value || "");
+            }
           });
         }
+        body.querySelectorAll(".ws-chips, .ws-example, .ws-upload-label").forEach((c) => c.remove());
+        body.querySelectorAll(".ws-upload-box").forEach((box) => {
+          const store = box.querySelector(".ws-files-store");
+          const listEl = box.querySelector(".ws-file-list");
+          if (!store || !listEl) return;
+          let files = [];
+          try { files = JSON.parse(store.value || "[]"); } catch { }
+          if (!Array.isArray(files) || !files.length) {
+            listEl.innerHTML = '<div class="muted" style="font-size:13px">Không có tệp đính kèm.</div>';
+            return;
+          }
+          listEl.innerHTML = files.map((f) => {
+            const isImg = String(f.type || "").startsWith("image/") && f.dataUrl;
+            const src = f.dataUrl || f.url || "";
+            return '<div class="ws-file-card">' +
+              (isImg ? '<a href="' + esc(src) + '" target="_blank" rel="noopener"><img class="ws-file-thumb" src="' + esc(src) + '" alt="' + esc(f.name) + '"></a>' : '') +
+              '<div class="ws-file-row">' +
+                '<span class="ws-file-name">' + esc(f.name || "Tệp đính kèm") + '</span>' +
+                (src ? '<a class="btn sm line" href="' + esc(src) + '" download="' + esc(f.name || "minh-chung") + '" target="_blank" rel="noopener">Xem / Tải</a>' : '') +
+              '</div>' +
+            '</div>';
+          }).join("");
+        });
         els.forEach((el) => {
-          if (el.tagName === "INPUT") el.disabled = true;
-          else el.removeAttribute("contenteditable");
+          if (el.classList.contains("ws-files-store")) return;
+          if (el.tagName === "INPUT" && el.type === "checkbox") {
+            el.disabled = true;
+          } else if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
+            const v = String(el.value || "").trim();
+            const ro = document.createElement("div");
+            ro.className = "ws-ro-val" + (v ? "" : " is-empty");
+            ro.textContent = v || "(Chưa điền)";
+            el.replaceWith(ro);
+          } else {
+            el.removeAttribute("contenteditable");
+          }
         });
       } else {
         body.innerHTML = '<pre style="white-space:pre-wrap">' + esc(sub.tomTat) + '</pre>';
@@ -1345,6 +1989,7 @@
         activePreviewSub.gvComment = gvComment;
         api.saveLocalSubmissions(submissions);
         byId("grade-msg").textContent = "✓ Đã lưu đánh giá cục bộ.";
+        renderNotifications();
         renderDashboard();
         renderSubmissionsTable();
         return;
@@ -1363,6 +2008,7 @@
         activePreviewSub.gvScore = gvScore;
         activePreviewSub.gvComment = gvComment;
         byId("grade-msg").textContent = "✓ Đã lưu thành công vào Google Sheets!";
+        renderNotifications();
         renderDashboard();
         renderSubmissionsTable();
       } catch (err) {
@@ -1466,19 +2112,128 @@
       });
 
       byId("btn-refresh-all").addEventListener("click", loadAllData);
-      byId("dash-class-filter").addEventListener("change", renderDashboard);
-      byId("grp-filter-class").addEventListener("change", renderGroupsTable);
-      byId("sub-filter-class").addEventListener("change", renderSubmissionsTable);
-      byId("sub-filter-sheet").addEventListener("change", renderSubmissionsTable);
-      byId("sub-filter-status").addEventListener("change", renderSubmissionsTable);
-      byId("sub-search").addEventListener("input", renderSubmissionsTable);
+      byId("btn-notifs").addEventListener("click", () => {
+        renderNotifications();
+        byId("notifs-dialog").showModal();
+      });
+      byId("gv-urgent-strip").addEventListener("click", (e) => {
+        if (e.target.closest("#btn-strip-open-notifs")) {
+          renderNotifications();
+          byId("notifs-dialog").showModal();
+          return;
+        }
+        if (e.target.closest("#btn-strip-goto-groups")) {
+          document.querySelector('[data-tab="groups"]').click();
+        }
+      });
+      if (byId("notif-search")) {
+        byId("notif-search").addEventListener("input", renderNotifications);
+      }
+      byId("btn-mark-all-read").addEventListener("click", () => {
+        const seen = getSeenNotifs();
+        buildTeacherNotifications().forEach((it) => seen.add(it.nid));
+        saveSeenNotifs(seen);
+        renderNotifications();
+      });
+      byId("gv-notif-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-nf]");
+        if (!btn) return;
+        activeNotifFilter = btn.dataset.nf;
+        byId("gv-notif-filters").querySelectorAll("[data-nf]").forEach((b) =>
+          b.setAttribute("aria-selected", String(b === btn))
+        );
+        renderNotifications();
+      });
+      byId("gv-notif-list").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-nid]");
+        if (btn) {
+          const seen = getSeenNotifs();
+          seen.add(btn.dataset.nid);
+          saveSeenNotifs(seen);
+        }
+        const unlockBtn = e.target.closest("[data-notif-unlock]");
+        if (unlockBtn) {
+          await handleToggleGroupLock(unlockBtn.dataset.notifUnlock, false);
+          return;
+        }
+        const subBtn = e.target.closest("[data-notif-sub]");
+        if (subBtn) {
+          const sub = submissions[Number(subBtn.dataset.notifSub)];
+          byId("notifs-dialog").close();
+          renderNotifications();
+          if (sub) openPreviewDialog(sub);
+          return;
+        }
+        const gotoGrpBtn = e.target.closest("[data-notif-goto-grp]");
+        if (gotoGrpBtn) {
+          byId("notifs-dialog").close();
+          document.querySelector('[data-tab="groups"]').click();
+          byId("grp-filter-class").value = gotoGrpBtn.dataset.notifGotoGrp || "";
+          pageState.groups = 1;
+          renderGroupsTable();
+          renderNotifications();
+          return;
+        }
+        if (e.target.closest("[data-notif-read]")) {
+          renderNotifications();
+        }
+      });
+      byId("dash-class-filter").addEventListener("change", () => { pageState.matrix = 1; renderDashboard(); });
+      if (byId("dash-search")) byId("dash-search").addEventListener("input", () => { pageState.matrix = 1; renderDashboard(); });
+      if (byId("cls-search")) byId("cls-search").addEventListener("input", () => { pageState.classes = 1; renderClassesTable(); });
+      if (byId("cls-filter-state")) byId("cls-filter-state").addEventListener("change", () => { pageState.classes = 1; renderClassesTable(); });
+      byId("grp-filter-class").addEventListener("change", () => { pageState.groups = 1; renderGroupsTable(); });
+      if (byId("grp-filter-lock")) byId("grp-filter-lock").addEventListener("change", () => { pageState.groups = 1; renderGroupsTable(); });
+      if (byId("grp-search")) byId("grp-search").addEventListener("input", () => { pageState.groups = 1; renderGroupsTable(); });
+      byId("sub-filter-class").addEventListener("change", () => { pageState.subs = 1; renderSubmissionsTable(); });
+      byId("sub-filter-sheet").addEventListener("change", () => { pageState.subs = 1; renderSubmissionsTable(); });
+      byId("sub-filter-status").addEventListener("change", () => { pageState.subs = 1; renderSubmissionsTable(); });
+      byId("sub-search").addEventListener("input", () => { pageState.subs = 1; renderSubmissionsTable(); });
       byId("btn-export-csv").addEventListener("click", exportCsv);
 
-      // Form Lớp & Nhóm
+      // Ủy quyền phân trang cho tất cả bảng
+      byId("admin-view").addEventListener("click", (e) => {
+        const pgBtn = e.target.closest("[data-pg-go]");
+        if (!pgBtn) return;
+        const k = pgBtn.dataset.pgKey;
+        pageState[k] = Number(pgBtn.dataset.pgGo) || 1;
+        if (k === "matrix") renderDashboard();
+        else if (k === "classes") renderClassesTable();
+        else if (k === "groups") renderGroupsTable();
+        else if (k === "subs") renderSubmissionsTable();
+      });
+      byId("admin-view").addEventListener("change", (e) => {
+        const szSel = e.target.closest("[data-pg-size]");
+        if (!szSel) return;
+        const k = szSel.dataset.pgSize;
+        pageSizeState[k] = Number(szSel.value) || 10;
+        pageState[k] = 1;
+        if (k === "matrix") renderDashboard();
+        else if (k === "classes") renderClassesTable();
+        else if (k === "groups") renderGroupsTable();
+        else if (k === "subs") renderSubmissionsTable();
+      });
+
+      // Mở modal Thêm / Sửa Lớp & Nhóm (không đẩy lên đầu trang)
+      byId("btn-add-class").addEventListener("click", () => {
+        resetClassForm();
+        byId("class-edit-dialog").showModal();
+        byId("cls-name").focus();
+      });
+      byId("btn-add-group").addEventListener("click", () => {
+        resetGroupForm();
+        const curLop = byId("grp-filter-class").value;
+        if (curLop) {
+          byId("grp-lop").value = curLop;
+          syncGvMembersInputsFromPicked("");
+          renderGvRosterPicker();
+        }
+        byId("group-edit-dialog").showModal();
+      });
       byId("class-form").addEventListener("submit", handleSaveClass);
-      byId("cls-cancel-btn").addEventListener("click", resetClassForm);
+      byId("cls-cancel-btn").addEventListener("click", () => { resetClassForm(); byId("class-edit-dialog").close(); });
       byId("group-form").addEventListener("submit", handleSaveGroup);
-      byId("grp-cancel-btn").addEventListener("click", resetGroupForm);
+      byId("grp-cancel-btn").addEventListener("click", () => { resetGroupForm(); byId("group-edit-dialog").close(); });
       byId("grp-lop").addEventListener("change", () => {
         gvPickedMemberIds = [];
         gvRosterSearch = "";
@@ -1512,8 +2267,8 @@
         if (copyBtn) {
           const link = makeStudentLink(copyBtn.dataset.copyCls, "");
           await navigator.clipboard?.writeText(link).catch(() => { });
-          copyBtn.textContent = "✓ Đã copy link";
-          setTimeout(() => { copyBtn.textContent = "Copy link lớp"; }, 1600);
+          copyBtn.dataset.tip = "Đã copy link!";
+          setTimeout(() => { copyBtn.dataset.tip = "Copy link điền phiếu của lớp"; }, 1600);
           return;
         }
         const editBtn = e.target.closest("[data-edit-cls]");
@@ -1525,8 +2280,9 @@
           byId("cls-teacher").value = c.teacher || "";
           byId("cls-size").value = c.size || "";
           byId("cls-note").value = c.note || "";
+          byId("class-edit-title").textContent = "Chỉnh sửa lớp " + c.name;
           byId("cls-submit-btn").textContent = "Cập nhật lớp";
-          byId("cls-cancel-btn").hidden = false;
+          byId("class-edit-dialog").showModal();
           byId("cls-name").focus();
           return;
         }
@@ -1560,8 +2316,8 @@
           if (!g) return;
           const link = makeStudentLink(g.lop, g.name);
           await navigator.clipboard?.writeText(link).catch(() => { });
-          copyBtn.textContent = "✓ Đã copy";
-          setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
+          copyBtn.dataset.tip = "Đã copy link!";
+          setTimeout(() => { copyBtn.dataset.tip = "Copy link điền phiếu của nhóm"; }, 1600);
           return;
         }
         const editBtn = e.target.closest("[data-edit-grp]");
@@ -1580,8 +2336,9 @@
           gvRosterSearch = "";
           syncGvMembersInputsFromPicked(g.leader || "");
           renderGvRosterPicker();
+          byId("group-edit-title").textContent = "Chỉnh sửa " + g.name + " (" + g.lop + ")";
           byId("grp-submit-btn").textContent = "Cập nhật nhóm";
-          byId("grp-cancel-btn").hidden = false;
+          byId("group-edit-dialog").showModal();
           byId("grp-name").focus();
           return;
         }
@@ -1611,23 +2368,7 @@
       byId("grade-form").addEventListener("submit", handleSaveGrade);
       byId("preview-print-btn").addEventListener("click", () => window.print());
 
-      // Cài đặt URL Google Sheets (tab 5 + quick modal lúc login)
-      byId("login-setup-btn").addEventListener("click", () => {
-        byId("quick-url").value = api.getScriptUrl();
-        byId("quick-setup-dialog").showModal();
-      });
-      byId("quick-save").addEventListener("click", () => {
-        api.setOverrideUrl(byId("quick-url").value.trim());
-        byId("quick-setup-dialog").close();
-        updateLoginBanner();
-      });
-      byId("quick-clear").addEventListener("click", () => {
-        api.setOverrideUrl("");
-        byId("quick-url").value = "";
-        byId("quick-setup-dialog").close();
-        updateLoginBanner();
-      });
-
+      // Cài đặt URL Google Sheets (tab 5)
       byId("cfg-save-btn").addEventListener("click", async () => {
         const u = byId("cfg-url").value.trim();
         if (!u.startsWith("https://script.google.com/")) {

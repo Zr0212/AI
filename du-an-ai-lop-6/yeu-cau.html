@@ -66,11 +66,11 @@
   font: inherit;
   border: 0;
   border-radius: var(--r-m);
-  padding: 22px;
+  padding: 24px;
   color: var(--ink);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   transition: transform .15s ease;
 }
 .step-card:hover { transform: translateY(-2px); }
@@ -85,11 +85,11 @@
   font-weight: 700;
   font-size: 14px;
 }
-.step-card h3 { font-size: 18px; font-weight: 700; }
-.step-card p { font-size: 15px; line-height: 1.48; }
+.step-card h3 { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.step-card p { font-size: 15px; line-height: 1.58; }
 
 /* 7 câu hỏi theo component .pillrow chuẩn Startup */
-.q-list { display: grid; gap: 13px; margin-top: 20px; }
+.q-list { display: grid; gap: 16px; margin-top: 22px; }
 .q-pill {
   width: 100%;
   text-align: left;
@@ -97,10 +97,11 @@
   color: var(--ink);
   border: 0;
   border-radius: var(--r-pill);
-  padding: 12px 156px 12px 12px;
+  padding: 15px 156px 15px 15px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
+  line-height: 1.5;
   transition: transform .15s ease;
 }
 .q-pill:hover { transform: translateY(-2px); }
@@ -116,8 +117,8 @@
   font-size: 13px;
   font-weight: 700;
 }
-.q-pill strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.32; }
-.q-pill span { display: block; font-size: 14px; font-weight: 500; color: color-mix(in srgb, var(--ink) 80%, transparent); }
+.q-pill strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.4; margin-bottom: 3px; }
+.q-pill span { display: block; font-size: 14px; font-weight: 500; line-height: 1.5; color: color-mix(in srgb, var(--ink) 80%, transparent); }
 
 /* 11 nội dung 3 cột phẳng */
 .kp-cluster {
@@ -127,22 +128,23 @@
   color: var(--ink);
   border: 0;
   border-radius: var(--r-m);
-  padding: 22px;
+  padding: 24px;
   background: var(--paper);
   display: grid;
-  gap: 14px;
+  gap: 16px;
   align-content: start;
   transition: transform .15s ease;
 }
 .kp-cluster:hover { transform: translateY(-2px); }
-.kp-items { list-style: none; padding: 0; display: grid; gap: 10px; }
+.kp-items { list-style: none; padding: 0; display: grid; gap: 12px; }
 .kp-items li {
   background: var(--cream);
   border-radius: var(--r-s);
-  padding: 11px 13px;
+  padding: 13px 15px;
   font-size: 14.5px;
+  line-height: 1.52;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
 }
 .kp-items b {
@@ -162,7 +164,7 @@
 .sub-box {
   background: var(--paper);
   border-radius: var(--r-m);
-  padding: 24px;
+  padding: 26px;
 }
 .dossier-box {
   width: 100%;
@@ -254,6 +256,13 @@
 </style>
 </head>
 <body>
+<div class="st-loader-overlay no-print" id="page-loader" role="status" aria-live="polite" aria-label="Đang tải trang">
+  <div class="st-loader-card">
+    <div class="st-spinner" aria-hidden="true"></div>
+    <div class="st-loader-title">Đang tải trang...</div>
+    <p class="st-loader-sub">Yêu cầu & Lộ trình · Vui lòng chờ trong giây lát</p>
+  </div>
+</div>
 
 <header class="nav">
   <a class="logo" href="index.html">
@@ -272,7 +281,7 @@
 
 <main class="wrap">
   <!-- KHỐI 1: 4 BƯỚC & 7 CÂU HỎI -->
-  <section class="board">
+  <section class="board" id="yeu-cau-chi-tiet">
     <div class="eyebrow">Yêu cầu dự án nhóm (5–6 học sinh)</div>
     <h1 class="sec-title">Nhóm cần làm gì &amp; phải trả lời được câu hỏi nào?</h1>
     <p class="sec-sub">Chọn một vấn đề <strong>đủ nhỏ và gần gũi</strong>. Tránh chọn quá rộng như “AI giúp học mọi môn”.</p>
@@ -290,8 +299,8 @@
       </button>
       <button type="button" class="step-card bg-blue" data-popup="step-3">
         <span class="step-num">3</span>
-        <h3>Làm Bản 1 &amp; Thử</h3>
-        <p>Chọn Poster, Mind map, Storyboard hoặc Bản chạy thử. Minh họa đủ <strong>2 tình huống</strong>.</p>
+        <h3>Làm Bản 1 (khổ A3)</h3>
+        <p>Chọn 1 hình thức A3: <strong>Poster</strong>, <strong>Mind map</strong> hoặc <strong>Storyboard</strong>. Minh họa đủ 2 tình huống.</p>
       </button>
       <button type="button" class="step-card bg-green" data-popup="step-4">
         <span class="step-num">4</span>
@@ -320,7 +329,7 @@
       <button type="button" class="kp-cluster" data-popup="kp-c1">
         <span class="tag tag-pink">Cụm 1 · Nhu cầu (1–4)</span>
         <ol class="kp-items">
-          <li><b>1</b><span>Tên dự án &amp; loại sản phẩm (<em>Ý tưởng minh họa</em> hay <em>Bản chạy thử</em>).</span></li>
+          <li><b>1</b><span>Tên dự án &amp; hình thức sản phẩm A3 (<em>Poster</em>, <em>Mind map</em> hay <em>Storyboard</em>).</span></li>
           <li><b>2</b><span>Vấn đề cụ thể cần giải quyết.</span></li>
           <li><b>3</b><span>Người sử dụng trợ lí AI.</span></li>
           <li><b>4</b><span>Mục tiêu &amp; dấu hiệu hoàn thành.</span></li>
@@ -365,7 +374,7 @@
           </div>
         </div>
         <button type="button" class="dossier-box" data-popup="dossier-guide">
-          <strong>Hồ sơ cuối (6 món):</strong> Bản cuối + P12 tự chấm · Bản 1 &amp; góp ý · Nhật kí nhóm (G) · Danh sách nguồn ≥ 2 nguồn (H1) · Phiếu rà dữ liệu (H2) · Minh chứng chạy thử / Video 2–3 phút (theo yêu cầu GV).
+          <strong>Hồ sơ cuối:</strong> Bản cuối A3 + P12 tự chấm · Bản 1 &amp; góp ý · Nhật kí nhóm (G) · Danh sách nguồn ≥ 2 nguồn (H1) · Phiếu rà dữ liệu (H2) · Ảnh chụp / bản thuyết trình (nếu có).
         </button>
       </div>
 
@@ -457,7 +466,7 @@ const POPUPS = {
       </div>
       <div class="m-tip"><strong>Mẹo:</strong> Dùng phiếu <strong>P8.2 (Phụ lục A)</strong> ở Tiết 8 để ghi ngắn gọn từng cụm từ khóa.</div>
     `,
-    actions: [{ label: "Mở phiếu A (P8.2) ↗", href: "phieu.html?phieu=A", blank: true, cls: "" }]
+    actions: [{ label: "Mở phiếu A (P8.2) →", href: "phieu.html?phieu=A", cls: "" }]
   },
   "step-2": {
     group: ["step-1","step-2","step-3","step-4"],
@@ -476,8 +485,8 @@ const POPUPS = {
       <div class="m-tip"><strong>Ví dụ gắn nguồn chuẩn (Phụ lục H1):</strong> Mở đọc thật <code>[N1]</code> Khan Academy (quy đồng phân số) và <code>[N2]</code> UNICEF VN (an toàn mạng), ghi rõ chi tiết đã dùng trong sản phẩm.</div>
     `,
     actions: [
-      { label: "Mở phiếu D (P10) ↗", href: "phieu.html?phieu=D", blank: true, cls: "line" },
-      { label: "Mở phiếu H (Nguồn) ↗", href: "phieu.html?phieu=H", blank: true, cls: "" }
+      { label: "Mở phiếu D (P10) →", href: "phieu.html?phieu=D", cls: "line" },
+      { label: "Mở phiếu H (Nguồn) →", href: "phieu.html?phieu=H", cls: "" }
     ]
   },
   "step-3": {
@@ -486,12 +495,11 @@ const POPUPS = {
     title: "Chọn hình thức phù hợp & Minh họa đủ 2 tình huống đối chiếu",
     body: `
       <table class="st-table">
-        <thead><tr><th>Hình thức</th><th>Nên chọn khi</th><th>Giấy / Máy</th></tr></thead>
+        <thead><tr><th>Hình thức A3</th><th>Nên chọn khi</th><th>Cách làm</th></tr></thead>
         <tbody>
-          <tr><td><strong>Poster A4</strong></td><td>Muốn nhìn trọn ý tưởng trên 1 trang có sơ đồ, biểu đồ.</td><td>Giấy A4 / Máy</td></tr>
-          <tr><td><strong>Mind map</strong></td><td>Thích vẽ 6 nhánh màu, dùng từ khóa ngắn (2–5 chữ).</td><td>Giấy ngang / Máy</td></tr>
-          <tr><td><strong>Storyboard</strong></td><td>Thích vẽ truyện tranh 6 khung có bóng thoại.</td><td>Giấy A4 / Máy</td></tr>
-          <tr><td><strong>Bản chạy thử</strong></td><td>Có máy tính chạy công cụ GV cho phép với dữ liệu mẫu.</td><td>Cần máy tính</td></tr>
+          <tr><td><strong>Poster A3</strong></td><td>Muốn nhìn trọn ý tưởng trên 1 trang có sơ đồ, biểu đồ.</td><td>Giấy A3 / Thiết kế trên máy</td></tr>
+          <tr><td><strong>Mind map A3</strong></td><td>Thích vẽ nhánh màu phân tầng, dùng từ khóa ngắn (2–5 chữ).</td><td>Giấy A3 ngang / Máy</td></tr>
+          <tr><td><strong>Storyboard A3</strong></td><td>Thích kể câu chuyện 6 khung có nhân vật và bóng thoại.</td><td>Giấy A3 / Thiết kế trên máy</td></tr>
         </tbody>
       </table>
       <div class="m-compare">
@@ -500,8 +508,8 @@ const POPUPS = {
       </div>
     `,
     actions: [
-      { label: "Xem 4 sản phẩm mẫu", href: "san-pham-mau.html", cls: "green" },
-      { label: "Mở phiếu E (P11) ↗", href: "phieu.html?phieu=E", blank: true, cls: "" }
+      { label: "Xem sản phẩm mẫu A3", href: "san-pham-mau.html", cls: "green" },
+      { label: "Mở phiếu E (P11) →", href: "phieu.html?phieu=E", cls: "" }
     ]
   },
   "step-4": {
@@ -521,8 +529,8 @@ const POPUPS = {
       <div class="m-tip"><strong>Ví dụ chỉnh sửa tốt ở G2:</strong> Bản 1 khung 5 mới ghi “An bỏ V04”. Bản cuối sửa thành: “An so tiêu đề ‘Cài trò chơi mới’ với chủ đề ‘An toàn mạng’, thấy lệch nên loại và hỏi GV.”</div>
     `,
     actions: [
-      { label: "Mở phiếu G (Nhật kí) ↗", href: "phieu.html?phieu=G", blank: true, cls: "line" },
-      { label: "Mở phiếu F (P12) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" }
+      { label: "Mở phiếu G (Nhật kí) →", href: "phieu.html?phieu=G", cls: "line" },
+      { label: "Mở phiếu F (P12) →", href: "phieu.html?phieu=F", cls: "" }
     ]
   },
 
@@ -611,8 +619,8 @@ const POPUPS = {
       </div>
     `,
     actions: [
-      { label: "Mở phiếu G (Chỉnh sửa) ↗", href: "phieu.html?phieu=G", blank: true, cls: "line" },
-      { label: "Mở phiếu H (Nguồn) ↗", href: "phieu.html?phieu=H", blank: true, cls: "" }
+      { label: "Mở phiếu G (Chỉnh sửa) →", href: "phieu.html?phieu=G", cls: "line" },
+      { label: "Mở phiếu H (Nguồn) →", href: "phieu.html?phieu=H", cls: "" }
     ]
   },
 
@@ -624,7 +632,7 @@ const POPUPS = {
       <table class="st-table">
         <thead><tr><th>#</th><th>Nội dung cần có</th><th>Ví dụ minh họa đạt chuẩn</th></tr></thead>
         <tbody>
-          <tr><td><strong>1</strong></td><td>Tên dự án &amp; loại sản phẩm</td><td>Trợ lí gợi ý video ôn tập · <em>Ý tưởng minh họa</em>.</td></tr>
+          <tr><td><strong>1</strong></td><td>Tên dự án &amp; hình thức sản phẩm</td><td>Trợ lí gợi ý video ôn tập · <em>Poster A3</em>.</td></tr>
           <tr><td><strong>2</strong></td><td>Vấn đề cụ thể</td><td>Danh sách nhiều video lẫn giải trí nên khó chọn đúng bài.</td></tr>
           <tr><td><strong>3</strong></td><td>Người sử dụng</td><td>Bạn An, học sinh lớp 6 tự ôn Toán.</td></tr>
           <tr><td><strong>4</strong></td><td>Mục tiêu &amp; dấu hiệu xong</td><td>Chọn được ≥ 1 video đúng chủ đề &amp; nêu rõ căn cứ từ mô tả.</td></tr>
@@ -664,7 +672,7 @@ const POPUPS = {
         </tbody>
       </table>
     `,
-    actions: [{ label: "Mở phiếu H (Nguồn & Rà dữ liệu) ↗", href: "phieu.html?phieu=H", blank: true, cls: "" }]
+    actions: [{ label: "Mở phiếu H (Nguồn & Rà dữ liệu) →", href: "phieu.html?phieu=H", cls: "" }]
   },
 
   "ms-8": {
@@ -683,8 +691,8 @@ const POPUPS = {
       <div class="m-ex ok"><strong>✓ Ví dụ hoàn thành tốt Tiết 8:</strong> Nhóm 2 chọn làm <em>Poster A4 giấy</em> về “Trợ lí gợi ý video ôn tập”. Việc đầu tiên: An hỏi 4 bạn về nhu cầu; Bình đọc nguồn Khan Academy; Chi phác khung Poster; Dũng kiểm mục an toàn.</div>
     `,
     actions: [
-      { label: "Mở phiếu A (P8.2) ↗", href: "phieu.html?phieu=A", blank: true, cls: "coral" },
-      { label: "Mở phiếu B (P8.3) ↗", href: "phieu.html?phieu=B", blank: true, cls: "" }
+      { label: "Mở phiếu A (P8.2) →", href: "phieu.html?phieu=A", cls: "coral" },
+      { label: "Mở phiếu B (P8.3) →", href: "phieu.html?phieu=B", cls: "" }
     ]
   },
   "ms-9": {
@@ -703,7 +711,7 @@ const POPUPS = {
       </div>
       <div class="m-ex ok"><strong>✓ Ví dụ dẫn chứng nhu cầu đạt chuẩn:</strong> “Nhóm hỏi 4 bạn lớp 6A1: có 3/4 bạn mất hơn 10 phút tìm video ôn Toán vì bị lẫn nhiều clip giải trí (ghi ở trang 1 sổ nháp nhóm).”</div>
     `,
-    actions: [{ label: "Mở phiếu C (P9) ↗", href: "phieu.html?phieu=C", blank: true, cls: "" }]
+    actions: [{ label: "Mở phiếu C (P9) →", href: "phieu.html?phieu=C", cls: "" }]
   },
   "ms-10": {
     group: ["ms-8","ms-9","ms-10","ms-11","ms-12"],
@@ -721,8 +729,8 @@ const POPUPS = {
       <div class="m-ex ok"><strong>✓ Ví dụ gắn nguồn đúng chuẩn:</strong> <code>[N1]</code> Khan Academy (Cộng phân số khác mẫu) → dùng ý “quy đồng mẫu số” viết mô tả video V01 ở ô Ví dụ trên Poster.</div>
     `,
     actions: [
-      { label: "Mở phiếu D (P10) ↗", href: "phieu.html?phieu=D", blank: true, cls: "" },
-      { label: "Mở phiếu H (Nguồn H1) ↗", href: "phieu.html?phieu=H", blank: true, cls: "line" }
+      { label: "Mở phiếu D (P10) →", href: "phieu.html?phieu=D", cls: "" },
+      { label: "Mở phiếu H (Nguồn H1) →", href: "phieu.html?phieu=H", cls: "line" }
     ]
   },
   "ms-11": {
@@ -742,8 +750,8 @@ const POPUPS = {
       <div class="m-ex ok"><strong>✓ Ví dụ góp ý cụ thể:</strong> “Nhóm 3 góp ý: Khung 5 Storyboard mới ghi ‘An bỏ V04’, nên ghi thêm An đã đọc tiêu đề thấy lệch chủ đề An toàn mạng.”</div>
     `,
     actions: [
-      { label: "Mở phiếu E (P11) ↗", href: "phieu.html?phieu=E", blank: true, cls: "" },
-      { label: "Mở phiếu G (Nhật kí G1) ↗", href: "phieu.html?phieu=G", blank: true, cls: "line" }
+      { label: "Mở phiếu E (P11) →", href: "phieu.html?phieu=E", cls: "" },
+      { label: "Mở phiếu G (Nhật kí G1) →", href: "phieu.html?phieu=G", cls: "line" }
     ]
   },
   "ms-12": {
@@ -762,7 +770,7 @@ const POPUPS = {
       <div class="m-ex ok"><strong>✓ Ví dụ 1 dòng sửa ở G2:</strong> <em>Bản 1 (khung 5):</em> “An bỏ video”. → <em>Góp ý:</em> Chưa rõ căn cứ. → <em>Bản cuối:</em> “An so tiêu đề ‘Cài trò chơi mới’ với chủ đề ‘An toàn mạng’, thấy lệch nên bỏ và hỏi GV.”</div>
     `,
     actions: [
-      { label: "Mở phiếu F (P12 & Tự chấm) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" },
+      { label: "Mở phiếu F (P12 & Tự chấm) →", href: "phieu.html?phieu=F", cls: "" },
       { label: "Xem 6 món hồ sơ cuối", popup: "dossier-guide", cls: "green" }
     ]
   },
@@ -779,7 +787,7 @@ const POPUPS = {
           <li><strong>Nhật kí đóng góp &amp; Chỉnh sửa (Phụ lục G: G1 + G2).</strong></li>
           <li><strong>Danh sách nguồn ≥ 2 nguồn đã đọc (Phụ lục H1)</strong> khớp mã N1, N2.</li>
           <li><strong>Phiếu rà dữ liệu cá nhân &amp; quyền xem (Phụ lục H2).</strong></li>
-          <li><strong>Minh chứng bổ sung (nếu có):</strong> ảnh/nhật kí lượt thử (nếu làm bản chạy thử) hoặc video 2–3 phút theo yêu cầu GV ở P8.3.</li>
+          <li><strong>Ảnh chụp / Tệp đính kèm sản phẩm A3:</strong> ảnh chụp rõ bản giấy A3 hoặc tệp PDF trình bày để lưu hồ sơ và chấm điểm.</li>
         </ol>
       </div>
       <div class="m-tip">
@@ -843,7 +851,7 @@ const POPUPS = {
       <div class="m-rubric-row"><span class="tag tag-green">2 điểm</span><span>Có nhật kí đóng góp rõ từng bạn (G1), lưu đủ Bản 1 + góp ý và có ≥ 1 chỉnh sửa kèm lí do rõ (G2).</span></div>
       <div class="m-tip"><strong>Ví dụ minh chứng ghi vào P12:</strong> “Bản 1 đính kèm + Phụ lục G1, G2”.</div>
     `,
-    actions: [{ label: "Mở phiếu F (P12 tự chấm) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" }]
+    actions: [{ label: "Mở phiếu F (P12 tự chấm) →", href: "phieu.html?phieu=F", cls: "" }]
   },
   "rub-all": {
     badge: "Bảng Rubric tổng hợp · 10 điểm",
@@ -860,7 +868,7 @@ const POPUPS = {
         </tbody>
       </table>
     `,
-    actions: [{ label: "Mở phiếu F (P12 tự chấm) ↗", href: "phieu.html?phieu=F", blank: true, cls: "" }]
+    actions: [{ label: "Mở phiếu F (P12 tự chấm) →", href: "phieu.html?phieu=F", cls: "" }]
   }
 };
 
@@ -931,6 +939,14 @@ const POPUPS = {
   modal.addEventListener("click", (e) => {
     if (e.target === modal) modal.close();
   });
+})();
+(function () {
+  const el = document.getElementById("page-loader");
+  if (!el) return;
+  const hide = () => requestAnimationFrame(() => el.classList.add("is-hidden"));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hide, { once: true });
+  else hide();
+  setTimeout(hide, 800);
 })();
 </script>
 </body>
