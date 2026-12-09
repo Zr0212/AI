@@ -14,7 +14,7 @@
  */
 
 // BẮT BUỘC ĐỔI mật khẩu bí mật này trực tiếp trên Google Apps Script (không push mật khẩu thật lên GitHub)
-const TEACHER_KEY = "DOI_MAT_KHAU_BI_MAT_CUA_BAN";
+const TEACHER_KEY = "gv6ai";
 
 const SHEET_MASTER  = "Tong_Hop_Phieu";
 const SHEET_CLASSES = "Quan_Ly_Lop";
