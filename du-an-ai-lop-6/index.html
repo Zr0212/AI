@@ -57,12 +57,19 @@
 .qs-meta { display: grid; gap: 3px; line-height: 1.4; flex: 1; min-width: 0; }
 .qs-meta small { color: var(--muted); font-weight: 600; font-size: 13px; }
 .yc-todo-card {
-  display: grid;
-  gap: 12px;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform .15s ease, filter .15s ease;
 }
-.yc-todo-card h3 { font-size: 18px; font-weight: 800; line-height: 1.35; }
-.yc-todo-card p { font-size: 14.5px; line-height: 1.6; }
+.yc-todo-card:hover { transform: translateY(-2px); filter: brightness(0.98); }
+.yc-todo-card:focus-visible,
+.intro-step:focus-visible,
+.qs-link:focus-visible,
+.hub-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.yc-todo-card h3 { font-size: 18px; font-weight: 800; line-height: 1.35; margin-top: 10px; }
+.yc-todo-card p { font-size: 14.5px; line-height: 1.6; margin-top: 6px; }
 .intro-demo {
   margin-top: 24px;
   background: var(--banner);
@@ -85,8 +92,17 @@
   display: grid;
   gap: 6px;
   align-content: start;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .15s ease, filter .15s ease;
 }
+.intro-step:hover { transform: translateY(-2px); filter: brightness(0.97); }
 .intro-step strong { font-size: 14px; font-weight: 800; }
+.topic-chip {
+  text-decoration: none;
+  transition: transform .15s ease, filter .15s ease;
+}
+.topic-chip:hover { transform: translateY(-2px); filter: brightness(0.95); }
 .intro-rule {
   margin-top: 20px;
   background: var(--tint-coral);
@@ -104,7 +120,7 @@
   .intro-flow { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hub-card:hover, .qs-link:hover { transform: none; }
+  .hub-card:hover, .qs-link:hover, .yc-todo-card:hover, .intro-step:hover, .topic-chip:hover { transform: none; }
 }
 </style>
 </head>
@@ -165,21 +181,30 @@
       Dự án giúp các em hiểu <strong>AI nhận thông tin gì, xử lí thế nào và con người kiểm tra lại ra sao</strong> — không cần viết code phức tạp. Mỗi nhóm 5–6 bạn làm lần lượt 3 việc chính từ Tiết 8 đến Tiết 12:
     </p>
     <div class="grid g3" style="margin-top:16px">
-      <div class="card bg-pink yc-todo-card">
-        <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 1 · Tiết 8</span>
-        <h3>Lập nhóm &amp; chọn 1 khó khăn thật</h3>
-        <p>Chốt 5–6 thành viên ở <strong>Phiếu P8.1</strong>. Chọn một việc nhỏ hay gặp ở lớp hoặc ở nhà (quên đồ dùng, nhầm kiến thức, bấm nhầm link lạ…) và ghi vào <strong>Phiếu A (P8.2)</strong>.</p>
-      </div>
-      <div class="card bg-yellow yc-todo-card">
-        <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 2 · Tiết 9–11</span>
-        <h3>Vẽ &amp; trình bày 1 sản phẩm khổ A3</h3>
-        <p>Chọn 1 hình thức: <strong>Poster A3</strong>, <strong>Mind map A3</strong> hoặc <strong>Storyboard 6 khung A3</strong>. Trình bày đủ 4 bước hoạt động của AI, kèm 1 tình huống AI làm đúng và 1 tình huống AI sai.</p>
-      </div>
-      <div class="card bg-green yc-todo-card">
-        <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 3 · Tiết 12</span>
-        <h3>Sửa theo góp ý &amp; tự chấm điểm</h3>
-        <p>Sửa ít nhất 1 chỗ chưa rõ sau góp ý của nhóm bạn (<strong>Phiếu G</strong>), rà sạch họ tên thật/ảnh mặt/SĐT (<strong>Phiếu H2</strong>), rồi nộp bản cuối kèm bảng tự chấm 10 điểm (<strong>Phiếu F</strong>).</p>
-      </div>
+      <a class="card bg-pink yc-todo-card" href="phieu.html?phieu=P8.1">
+        <div>
+          <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 1 · Tiết 8</span>
+          <h3>Lập nhóm &amp; chọn 1 khó khăn thật</h3>
+          <p>Chốt 5–6 thành viên ở <strong>Phiếu P8.1</strong>. Chọn một việc nhỏ hay gặp ở lớp hoặc ở nhà (quên đồ dùng, nhầm kiến thức, bấm nhầm link lạ…) và ghi vào <strong>Phiếu A (P8.2)</strong>.</p>
+        </div>
+        <span class="hub-go">Mở Phiếu P8.1 &amp; A →</span>
+      </a>
+      <a class="card bg-yellow yc-todo-card" href="san-pham-mau.html">
+        <div>
+          <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 2 · Tiết 9–11</span>
+          <h3>Vẽ &amp; trình bày 1 sản phẩm khổ A3</h3>
+          <p>Chọn 1 hình thức: <strong>Poster A3</strong>, <strong>Mind map A3</strong> hoặc <strong>Storyboard 6 khung A3</strong>. Trình bày đủ 4 bước hoạt động của AI, kèm 1 tình huống AI làm đúng và 1 tình huống AI sai.</p>
+        </div>
+        <span class="hub-go">Xem Sản phẩm mẫu A3 →</span>
+      </a>
+      <a class="card bg-green yc-todo-card" href="phieu.html?phieu=F">
+        <div>
+          <span class="tag" style="background:var(--ink);color:var(--cream);width:fit-content">Việc 3 · Tiết 12</span>
+          <h3>Sửa theo góp ý &amp; tự chấm điểm</h3>
+          <p>Sửa ít nhất 1 chỗ chưa rõ sau góp ý của nhóm bạn (<strong>Phiếu G</strong>), rà sạch họ tên thật/ảnh mặt/SĐT (<strong>Phiếu H2</strong>), rồi nộp bản cuối kèm bảng tự chấm 10 điểm (<strong>Phiếu F</strong>).</p>
+        </div>
+        <span class="hub-go">Mở Phiếu P12 tự chấm →</span>
+      </a>
     </div>
 
     <div class="intro-demo">
@@ -192,29 +217,29 @@
         </p>
       </div>
       <div class="intro-flow">
-        <div class="intro-step" style="background:var(--tint-pink)">
+        <a class="intro-step" style="background:var(--tint-pink)" href="yeu-cau.html">
           <strong>1. Đầu vào</strong>
           <span>Người dùng chọn “Thứ Tư” (kèm bảng thời khóa biểu mẫu).</span>
-        </div>
-        <div class="intro-step" style="background:var(--tint-blue)">
+        </a>
+        <a class="intro-step" style="background:var(--tint-blue)" href="yeu-cau.html">
           <strong>2. AI xử lí</strong>
           <span>Đối chiếu các môn học Thứ Tư với danh sách dụng cụ tương ứng.</span>
-        </div>
-        <div class="intro-step" style="background:var(--tint-yellow)">
+        </a>
+        <a class="intro-step" style="background:var(--tint-yellow)" href="yeu-cau.html">
           <strong>3. Đầu ra</strong>
           <span>Nhắc 4 món: SGK Toán, Vở bài tập, Thước eke, Áo thể dục.</span>
-        </div>
-        <div class="intro-step" style="background:var(--tint-green)">
+        </a>
+        <a class="intro-step" style="background:var(--tint-green)" href="yeu-cau.html">
           <strong>4. Con người kiểm</strong>
           <span>Nam soi lại sổ báo bài của lớp; nếu AI quên nhắc lịch đổi tiết của cô thì tự bổ sung.</span>
-        </div>
+        </a>
       </div>
       <div class="row" style="gap:8px;align-items:center">
         <strong style="font-size:13.5px">Gợi ý thêm đề tài mới để nhóm tự phát triển:</strong>
-        <span class="tag tag-yellow">Nhắc uống nước &amp; nghỉ mắt khi học</span>
-        <span class="tag tag-pink">Kiểm tra link / tin nhắn lạ trước khi bấm</span>
-        <span class="tag tag-blue">Ôn nhanh từ vựng tiếng Anh theo Unit</span>
-        <span class="tag tag-green">Nhắc lịch trực nhật &amp; chăm cây của tổ</span>
+        <a class="tag tag-yellow topic-chip" href="phieu.html?phieu=A">Nhắc uống nước &amp; nghỉ mắt khi học ↗</a>
+        <a class="tag tag-pink topic-chip" href="phieu.html?phieu=A">Kiểm tra link / tin nhắn lạ trước khi bấm ↗</a>
+        <a class="tag tag-blue topic-chip" href="phieu.html?phieu=A">Ôn nhanh từ vựng tiếng Anh theo Unit ↗</a>
+        <a class="tag tag-green topic-chip" href="phieu.html?phieu=A">Nhắc lịch trực nhật &amp; chăm cây của tổ ↗</a>
       </div>
     </div>
 

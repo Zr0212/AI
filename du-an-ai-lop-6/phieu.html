@@ -170,6 +170,73 @@
       background: var(--green);
     }
 
+    .sheet-status-mini {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 9px;
+      border-radius: var(--r-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      width: fit-content;
+      background: var(--tint-blue);
+      color: var(--ink);
+    }
+
+    .sheet-status-mini.is-ok {
+      background: var(--green);
+    }
+
+    .sheet-status-mini.is-warn {
+      background: var(--yellow);
+    }
+
+    .submitted-panel {
+      background: var(--tint-sky);
+      border-radius: var(--r-m);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .submitted-panel.is-ok {
+      background: var(--tint-green);
+    }
+
+    .submitted-panel.is-warn {
+      background: var(--tint-yellow);
+    }
+
+    .submitted-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .submitted-grade-box {
+      background: var(--banner);
+      border-radius: var(--r-s);
+      padding: 12px 16px;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .submitted-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+    }
+
+    .submitted-controls select {
+      flex: 1 1 280px;
+      max-width: 100%;
+    }
+
     /* Khung phiếu kem bo 20px chuẩn Startup – phân tách rõ với các mục và ô nhập bên trong */
     .worksheet-shell {
       background: var(--cream);
@@ -707,17 +774,19 @@
         <span id="save-status" class="save-status no-print">Sẵn sàng điền</span>
       </div>
 
+      <div id="submitted-data-bar" class="submitted-panel no-print" hidden></div>
+
       <div id="worksheet-body" class="worksheet-body"></div>
 
       <div id="submit-feedback" class="banner no-print" style="margin-top:16px" hidden></div>
 
       <div class="action-bar no-print">
         <div class="action-group">
-          <button id="btn-submit" class="btn green" type="button">Nộp phiếu lên hệ thống</button>
-          <button id="btn-print" class="btn" type="button">In / Lưu PDF</button>
-          <button id="btn-download-txt" class="btn line" type="button">Tải bản sao (.txt)</button>
+          <button id="btn-submit" class="btn green" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span class="btn-lbl">Nộp phiếu</span></button>
+          <button id="btn-print" class="btn" type="button" title="In / Lưu PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>In / PDF</span></button>
+          <button id="btn-download-txt" class="btn line" type="button" title="Tải bản sao (.txt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>.txt</span></button>
         </div>
-        <button id="btn-clear-draft" class="btn coral sm" type="button">Xóa nội dung phiếu này</button>
+        <button id="btn-clear-draft" class="btn coral sm icon-only" type="button" title="Xóa nội dung phiếu này" aria-label="Xóa nội dung phiếu này"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
       </div>
     </article>
 
@@ -743,7 +812,7 @@
   <dialog id="p81-confirm-dialog" class="startup-modal no-print" aria-labelledby="p81-confirm-title">
     <div class="modal-head">
       <h2 id="p81-confirm-title">Xác nhận chốt &amp; khóa nhóm</h2>
-      <form method="dialog"><button class="btn sm line" type="submit">Đóng</button></form>
+      <form method="dialog"><button class="btn sm line icon-only" type="submit" title="Đóng" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form>
     </div>
     <div class="modal-body">
       <div id="p81-confirm-meta" class="banner warn"></div>
@@ -752,8 +821,8 @@
         <div><strong>Lưu ý quan trọng:</strong> Sau khi chốt, danh sách nhóm sẽ bị <strong>KHÓA</strong> và học sinh <strong>không thể tự sửa</strong>. Nếu cần đổi thành viên phải gửi yêu cầu để Giáo viên mở khóa hoặc chỉnh sửa.</div>
       </div>
       <div class="row" style="justify-content:flex-end">
-        <button id="p81-confirm-cancel" class="btn line" type="button">Quay lại kiểm tra</button>
-        <button id="p81-confirm-ok" class="btn green" type="button">Xác nhận chốt &amp; Khóa nhóm</button>
+        <button id="p81-confirm-cancel" class="btn line" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Quay lại</span></button>
+        <button id="p81-confirm-ok" class="btn green" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Chốt &amp; Khóa</span></button>
       </div>
     </div>
   </dialog>
@@ -792,10 +861,33 @@
     const HISTORY_KEY = api.STORAGE_PREFIX + "student_history";
     const byId = (id) => document.getElementById(id);
 
+    const BTN_ICONS = {
+      lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+      edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+      send: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+      star: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      refresh: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
+      download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
+    };
+    function setBtnLabel(btn, text) {
+      if (!btn) return;
+      const lbl = btn.querySelector(".btn-lbl");
+      if (lbl) lbl.textContent = text;
+      else btn.textContent = text;
+    }
+
     let currentLetter = "P8.1";
     let saveTimer = null;
     let availableClasses = api.getLocalClasses();
     let availableGroups = api.getLocalGroups();
+    let cloudSubmissionIndex = [];
+    const cloudGroupSubsCache = new Map();
+    const cloudGroupSubsInflight = new Map();
+    let cloudGroupEndpointUnsupported = false;
+    let userEditedCurrentForm = false;
     let p81State = { memberIds: [], leaderId: "", search: "", reqFormOpen: false };
     let pendingP81Payload = null;
 
@@ -813,9 +905,21 @@
       const d = new Date();
       return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
     }
+    function normalizeClassName(raw) {
+      const clean = String(raw || "").trim();
+      if (!clean) return "";
+      const known = [
+        ...(studentsApi.CLASSES || []),
+        ...availableClasses.map((c) => c.name || c.id)
+      ].filter(Boolean);
+      const hit = known.find((n) => String(n).trim().toLowerCase() === clean.toLowerCase());
+      if (hit) return String(hit).trim();
+      return clean.replace(/^6a(\d+)$/i, "6A$1");
+    }
     function getSelectedClass() {
       const v = byId("class-select").value;
-      return v === "__OTHER__" ? byId("class-custom").value.trim() : v.trim();
+      const raw = v === "__OTHER__" ? byId("class-custom").value : v;
+      return normalizeClassName(raw);
     }
     function getSelectedGroup() { return byId("group-input").value.trim(); }
     function getGroupMembersDetail(lop = getSelectedClass(), nhom = getSelectedGroup()) {
@@ -868,6 +972,112 @@
       return api.STORAGE_PREFIX + "draft__" + c + "__" + g + "__" + letter;
     }
 
+    function submittedKey(letter, lop = getSelectedClass(), nhom = getSelectedGroup()) {
+      const c = (lop || "chua_lop").toLowerCase().replace(/\s+/g, "_");
+      const g = (nhom || "chua_nhom").toLowerCase().replace(/\s+/g, "_");
+      return api.STORAGE_PREFIX + "submitted__" + c + "__" + g + "__" + letter;
+    }
+
+    function saveSubmittedLocalCache(subObj) {
+      if (!subObj || !subObj.maPhieu || !subObj.lop || !subObj.nhom) return;
+      try {
+        const k = submittedKey(subObj.maPhieu, subObj.lop, subObj.nhom);
+        const cur = JSON.parse(localStorage.getItem(k) || "[]");
+        const arr = Array.isArray(cur) ? cur : [];
+        const filtered = arr.filter((x) => x && x.id !== subObj.id);
+        filtered.unshift(subObj);
+        localStorage.setItem(k, JSON.stringify(filtered.slice(0, 5)));
+      } catch { }
+    }
+
+    function hasMeaningfulWorksheetData(fields) {
+      if (!Array.isArray(fields)) return false;
+      const metaLabels = new Set(["Lớp", "Nhóm", "Ngày", "Tên học sinh", "Tên dự án"]);
+      return fields.some((f) => {
+        if (!f) return false;
+        if (f.type === "checkbox") return Boolean(f.value);
+        if (f.type === "files") return Array.isArray(f.value) && f.value.length > 0;
+        const val = String(f.value || "").trim();
+        if (!val) return false;
+        if (metaLabels.has(String(f.label || "").trim())) return false;
+        return true;
+      });
+    }
+
+    function parseSubTimeMs(ts) {
+      const s = String(ts || "").trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (m) {
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)).getTime();
+      }
+      const p = Date.parse(s);
+      return Number.isNaN(p) ? 0 : p;
+    }
+
+    function getMergedGroupSubmissions(lop, nhom, letter) {
+      const cLow = String(lop || "").trim().toLowerCase();
+      const gLow = String(nhom || "").trim().toLowerCase();
+      if (!cLow || !gLow) return [];
+      const codeUp = letter ? String(letter).trim().toUpperCase() : "";
+      const cacheKey = cLow + "||" + gLow;
+
+      const byId = new Map();
+      const ingest = (arr, priority) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((s) => {
+          if (!s) return;
+          if (String(s.lop || "").trim().toLowerCase() !== cLow) return;
+          if (String(s.nhom || "").trim().toLowerCase() !== gLow) return;
+          const mp = String(s.maPhieu || "").trim().toUpperCase();
+          if (codeUp && mp !== codeUp) return;
+          const sid = String(s.id || (mp + "__" + (s.timestamp || "")));
+          const prev = byId.get(sid);
+          if (!prev || priority >= prev._prio) {
+            byId.set(sid, { ...s, maPhieu: mp, _prio: priority });
+          }
+        });
+      };
+
+      try {
+        if (codeUp) {
+          ingest(JSON.parse(localStorage.getItem(submittedKey(codeUp, lop, nhom)) || "[]"), 1);
+        }
+      } catch { }
+      ingest(api.getLocalSubmissions(), 2);
+      ingest(cloudGroupSubsCache.get(cacheKey), 3);
+
+      return [...byId.values()].sort((a, b) => parseSubTimeMs(b.timestamp) - parseSubTimeMs(a.timestamp));
+    }
+
+    async function fetchGroupSubmissionsFromCloud(lop, nhom, forceRefresh = false) {
+      if (!api.isCloudEnabled() || !lop || !nhom || cloudGroupEndpointUnsupported) return [];
+      const cacheKey = lop.trim().toLowerCase() + "||" + nhom.trim().toLowerCase();
+      if (!forceRefresh && cloudGroupSubsCache.has(cacheKey)) {
+        return cloudGroupSubsCache.get(cacheKey);
+      }
+      if (!forceRefresh && cloudGroupSubsInflight.has(cacheKey)) {
+        return cloudGroupSubsInflight.get(cacheKey);
+      }
+      const p = (async () => {
+        try {
+          const res = await api.getCloud({ action: "group_submissions", lop, nhom });
+          const items = Array.isArray(res.items) ? res.items : [];
+          cloudGroupSubsCache.set(cacheKey, items);
+          return items;
+        } catch (err) {
+          const msg = String(err && err.message || err || "");
+          if (msg.includes("Action không hợp lệ") || msg.includes("TEACHER_KEY") || msg.includes("Sai mã giáo viên")) {
+            cloudGroupEndpointUnsupported = true;
+          }
+          return cloudGroupSubsCache.get(cacheKey) || [];
+        } finally {
+          cloudGroupSubsInflight.delete(cacheKey);
+        }
+      })();
+      cloudGroupSubsInflight.set(cacheKey, p);
+      return p;
+    }
+
     function findGroupRecord(lop, nhom) {
       const c = String(lop || "").trim().toLowerCase();
       const g = String(nhom || "").trim().toLowerCase();
@@ -906,18 +1116,26 @@
     function renderClassDropdown(preferredClass) {
       const sel = byId("class-select");
       const cur = preferredClass !== undefined ? preferredClass : sel.value;
-      const names = [...new Set([
+      const classMap = new Map();
+      [
         ...(studentsApi.CLASSES || []),
         ...availableClasses.map((c) => c.name || c.id)
-      ].filter(Boolean))];
+      ].forEach((item) => {
+        const clean = String(item || "").trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!classMap.has(key)) classMap.set(key, clean);
+      });
+      const names = [...classMap.values()];
       sel.innerHTML =
         '<option value="">-- Chọn lớp --</option>' +
         names.map((n) => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join("") +
         '<option value="__OTHER__">Lớp khác (tự nhập)...</option>';
 
       if (cur && cur !== "__OTHER__") {
-        if (names.includes(cur)) {
-          sel.value = cur;
+        const matched = names.find((n) => n.toLowerCase() === String(cur).trim().toLowerCase());
+        if (matched) {
+          sel.value = matched;
           byId("class-custom-wrap").hidden = true;
         } else {
           sel.value = "__OTHER__";
@@ -984,7 +1202,7 @@
         box.innerHTML =
           '<div class="b1-preview-head">' +
             '<span><strong>' + esc(lop) + ' · ' + esc(nhom) + ':</strong> Chưa có danh sách thành viên (Phiếu P8.1 chưa chốt). Người nộp tạm thời: <strong>Nhóm trưởng ' + esc(nhom) + '</strong>.</span>' +
-            (currentLetter !== "P8.1" ? '<button type="button" class="btn sm yellow" id="b1-goto-p81">Mở P8.1 chốt nhóm →</button>' : '') +
+            (currentLetter !== "P8.1" ? '<button type="button" class="btn sm yellow" id="b1-goto-p81" title="Mở P8.1 chốt nhóm">' + BTN_ICONS.lock + '<span>Mở P8.1</span></button>' : '') +
           '</div>';
         const btn = byId("b1-goto-p81");
         if (btn) btn.addEventListener("click", () => selectWorksheet("P8.1"));
@@ -1024,7 +1242,7 @@
         const title = (worksheets[m.letter] && worksheets[m.letter].title) || m.code;
         return '<button type="button" class="sheet-card" data-letter="' + m.letter + '" aria-pressed="false">' +
           '<span class="sheet-letter">' + esc(m.short || m.letter) + '</span>' +
-          '<span class="sheet-meta"><strong>' + esc(title) + '</strong><span>' + esc(m.period + " · " + m.code) + '</span></span>' +
+          '<span class="sheet-meta"><strong>' + esc(title) + '</strong><span>' + esc(m.period + " · " + m.code) + '</span><span class="sheet-status-mini" hidden></span></span>' +
           '<span class="draft-dot" hidden title="Có bản nháp / đã chốt"></span>' +
           '</button>';
       }).join("");
@@ -1065,12 +1283,12 @@
         const isImg = String(f.type || "").startsWith("image/") && f.dataUrl;
         const preview = isImg
           ? '<img class="ws-file-thumb" src="' + esc(f.dataUrl) + '" alt="' + esc(f.name) + '">'
-          : (f.url ? '<a class="btn sm line" href="' + esc(f.url) + '" target="_blank" rel="noopener">Mở tệp ↗</a>' : '');
+          : (f.url ? '<a class="btn sm line" href="' + esc(f.url) + '" target="_blank" rel="noopener" title="Mở tệp">' + BTN_ICONS.external + '<span>Mở</span></a>' : '<span class="tag tag-blue" style="padding:2px 9px;width:fit-content">Đã lưu trên hệ thống</span>');
         return '<div class="ws-file-card">' +
           preview +
           '<div class="ws-file-row">' +
             '<span class="ws-file-name" title="' + esc(f.name) + '">' + esc(f.name) + ' <small class="muted">(' + formatBytes(f.size) + ')</small></span>' +
-            '<button type="button" class="btn sm coral no-print" style="padding:3px 10px" data-remove-file="' + idx + '">Xóa</button>' +
+            '<button type="button" class="btn sm coral icon-only no-print" data-remove-file="' + idx + '" title="Xóa tệp" aria-label="Xóa tệp">' + BTN_ICONS.trash + '</button>' +
           '</div>' +
         '</div>';
       }).join("");
@@ -1190,13 +1408,38 @@
       fill("Lớp", lop, force);
       fill("Nhóm", nhom, force);
       fill("Ngày", todayVN(), false);
-      if (matchedGroup && matchedGroup.project) fill("Tên dự án", matchedGroup.project, false);
+      const anyGroupSubs = getMergedGroupSubmissions(lop, nhom, "");
+      const subProject = (anyGroupSubs.find((s) => s.tenDuAn) || {}).tenDuAn || "";
+      const projectName = (matchedGroup && matchedGroup.project) || subProject;
+      if (projectName) fill("Tên dự án", projectName, false);
       if (currentLetter === "B") {
         const stEl = body.querySelector('[aria-label="Tên học sinh"]');
         const prevVal = stEl && stEl.tagName === "INPUT" ? stEl.value.trim() : "";
         fill("Tên học sinh", student, force || prevVal.startsWith("Nhóm trưởng "));
         if (stEl && stEl.tagName === "INPUT") stEl.readOnly = true;
       }
+    }
+
+    function getSubmissionSummaryBadge(lop, nhom, letter) {
+      const subs = getMergedGroupSubmissions(lop, nhom, letter);
+      if (subs.length) {
+        const s = subs[0];
+        return {
+          gvStatus: s.gvStatus || "Đã nộp",
+          gvScore: s.gvScore || "",
+          count: subs.length
+        };
+      }
+      const cLow = String(lop || "").trim().toLowerCase();
+      const gLow = String(nhom || "").trim().toLowerCase();
+      const lUp = String(letter || "").trim().toUpperCase();
+      const idxHit = cloudSubmissionIndex.find((x) =>
+        String(x.lop || "").trim().toLowerCase() === cLow &&
+        String(x.nhom || "").trim().toLowerCase() === gLow &&
+        String(x.maPhieu || "").trim().toUpperCase() === lUp
+      );
+      if (idxHit) return idxHit;
+      return null;
     }
 
     function refreshDraftDots() {
@@ -1227,6 +1470,23 @@
                 f.type === "checkbox" ? f.value : (f.type === "files" ? (Array.isArray(f.value) && f.value.length > 0) : String(f.value || "").trim() !== "")
               );
             } catch { }
+          }
+        }
+        const badgeEl = btn.querySelector(".sheet-status-mini");
+        const sum = (lop && nhom) ? getSubmissionSummaryBadge(lop, nhom, letter) : null;
+        if (badgeEl) {
+          if (sum) {
+            const st = sum.gvStatus || "Đã nộp";
+            const cls = st === "Đạt mốc" ? "is-ok" : (st === "Cần bổ sung" ? "is-warn" : "");
+            badgeEl.className = "sheet-status-mini " + cls;
+            badgeEl.textContent = (st === "Chưa chấm" ? "Đã nộp · Chờ chấm" : st) +
+              (sum.gvScore ? (" · " + sum.gvScore) : "") +
+              (sum.count > 1 ? (" (" + sum.count + " bản)") : "");
+            badgeEl.hidden = false;
+            has = true;
+          } else {
+            badgeEl.hidden = true;
+            badgeEl.textContent = "";
           }
         }
         btn.querySelector(".draft-dot").hidden = !has;
@@ -1361,7 +1621,7 @@
 
       if (!lop || !roster.length) {
         btnSubmit.disabled = true;
-        btnSubmit.textContent = "Chốt & Khóa danh sách nhóm";
+        setBtnLabel(btnSubmit, "Chốt & Khóa");
         btnClear.hidden = true;
         st.textContent = "Chưa chọn lớp";
         st.className = "save-status";
@@ -1412,7 +1672,7 @@
 
       if (!nhom) {
         btnSubmit.disabled = true;
-        btnSubmit.textContent = "Chốt & Khóa danh sách nhóm";
+        setBtnLabel(btnSubmit, "Chốt & Khóa");
         btnClear.hidden = true;
         st.textContent = "Hãy chọn 1 nhóm";
         st.className = "save-status";
@@ -1434,7 +1694,7 @@
         const req = rec.editRequest && rec.editRequest.status === "Chờ GV xử lí" ? rec.editRequest : null;
 
         btnSubmit.disabled = true;
-        btnSubmit.textContent = "Nhóm đã khóa — không thể sửa";
+        setBtnLabel(btnSubmit, "Đã khóa");
         btnClear.hidden = true;
         st.textContent = "Đã chốt & khóa (" + detail.length + " HS)";
         st.className = "save-status saved";
@@ -1466,7 +1726,7 @@
                   '<strong>Cần đổi thành viên hoặc chọn nhầm?</strong>' +
                   '<div class="muted">Danh sách đã khóa, học sinh không thể tự sửa. Hãy gửi yêu cầu để Giáo viên mở khóa hoặc sửa giúp.</div>' +
                 '</div>' +
-                '<button type="button" class="btn coral sm" id="p81-toggle-req-btn">' + (p81State.reqFormOpen ? 'Ẩn biểu mẫu' : 'Gửi yêu cầu Giáo viên sửa') + '</button>' +
+                '<button type="button" class="btn coral sm" id="p81-toggle-req-btn" title="' + (p81State.reqFormOpen ? 'Ẩn biểu mẫu' : 'Gửi yêu cầu Giáo viên sửa') + '">' + (p81State.reqFormOpen ? (BTN_ICONS.close + '<span>Ẩn</span>') : (BTN_ICONS.edit + '<span>Xin sửa</span>')) + '</button>' +
               '</div>' +
               (p81State.reqFormOpen
                 ? '<div style="display:grid;gap:12px;margin-top:4px">' +
@@ -1481,8 +1741,8 @@
                       '<input id="p81-req-reason" class="st-input" type="text" maxlength="300" placeholder="VD: Chọn nhầm bạn Nguyễn Minh Châu (10/01/2015), xin đổi sang (11/08/2015)...">' +
                     '</div>' +
                     '<div class="row">' +
-                      '<button type="button" class="btn green sm" id="p81-send-req-btn">Gửi yêu cầu tới Giáo viên</button>' +
-                      '<button type="button" class="btn line sm" id="p81-cancel-req-btn">Hủy</button>' +
+                      '<button type="button" class="btn green sm" id="p81-send-req-btn" title="Gửi yêu cầu tới Giáo viên">' + BTN_ICONS.send + '<span class="btn-lbl">Gửi</span></button>' +
+                      '<button type="button" class="btn line sm" id="p81-cancel-req-btn">' + BTN_ICONS.close + '<span>Hủy</span></button>' +
                     '</div>' +
                   '</div>'
                 : '') +
@@ -1522,9 +1782,10 @@
       const detail = buildP81MembersDetail(lop, p81State.memberIds, p81State.leaderId);
 
       btnSubmit.disabled = false;
-      btnSubmit.textContent = "Chốt & Khóa danh sách nhóm";
+      setBtnLabel(btnSubmit, "Chốt & Khóa");
       btnClear.hidden = false;
-      btnClear.textContent = "Bỏ chọn toàn bộ";
+      btnClear.title = "Bỏ chọn toàn bộ";
+      btnClear.setAttribute("aria-label", "Bỏ chọn toàn bộ");
       st.textContent = validCount
         ? "Đủ " + count + " thành viên — sẵn sàng chốt"
         : "Đã chọn " + count + " / " + studentsApi.GROUP_MIN + "–" + studentsApi.GROUP_MAX + " HS";
@@ -1550,9 +1811,9 @@
                     '</div>' +
                     '<div class="p81-sel-actions">' +
                       (m.role !== "Nhóm trưởng"
-                        ? '<button type="button" class="btn sm line" data-p81-leader="' + esc(m.id) + '">Chọn nhóm trưởng</button>'
+                        ? '<button type="button" class="btn sm line" data-p81-leader="' + esc(m.id) + '" title="Chọn làm nhóm trưởng">' + BTN_ICONS.star + '<span>Trưởng</span></button>'
                         : '') +
-                      '<button type="button" class="btn sm coral" data-p81-remove="' + esc(m.id) + '">Bỏ</button>' +
+                      '<button type="button" class="btn sm coral icon-only" data-p81-remove="' + esc(m.id) + '" title="Bỏ thành viên khỏi nhóm" aria-label="Bỏ thành viên khỏi nhóm">' + BTN_ICONS.trash + '</button>' +
                     '</div>' +
                   '</div>'
                 ).join("") +
@@ -1762,7 +2023,7 @@
       // Chế độ Google Sheets
       const btn = byId("btn-submit");
       btn.disabled = true;
-      btn.textContent = "Đang chốt & khóa nhóm...";
+      setBtnLabel(btn, "Đang chốt...");
       showLoader("Đang chốt & khóa danh sách nhóm...", "Đang lưu danh sách vào Google Sheets.");
       try {
         const res = await api.postCloud({
@@ -1839,7 +2100,7 @@
       }
 
       const btn = byId("p81-send-req-btn");
-      if (btn) { btn.disabled = true; btn.textContent = "Đang gửi yêu cầu..."; }
+      if (btn) { btn.disabled = true; setBtnLabel(btn, "Đang gửi..."); }
       showLoader("Đang gửi yêu cầu sửa nhóm...", "Thông báo đang được chuyển tới Giáo viên.");
       try {
         const res = await api.postCloud({
@@ -1852,15 +2113,183 @@
         showFeedback("ok", '<strong>Đã gửi yêu cầu sửa nhóm lên hệ thống!</strong> Hãy báo Giáo viên kiểm tra mục Quản lý Nhóm để mở khóa hoặc chỉnh sửa.');
       } catch (err) {
         showFeedback("err", '<strong>Chưa gửi được yêu cầu:</strong> ' + esc(err.message || err));
-        if (btn) { btn.disabled = false; btn.textContent = "Gửi yêu cầu tới Giáo viên"; }
+        if (btn) { btn.disabled = false; setBtnLabel(btn, "Gửi"); }
       } finally {
         hideLoader();
+      }
+    }
+
+    function renderSubmittedDataBar(letter, opts = {}) {
+      const bar = byId("submitted-data-bar");
+      if (!bar) return;
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      if (!lop || !nhom || letter === "P8.1") {
+        bar.hidden = true;
+        bar.innerHTML = "";
+        return;
+      }
+
+      const subs = getMergedGroupSubmissions(lop, nhom, letter);
+      const idxHit = getSubmissionSummaryBadge(lop, nhom, letter);
+      const isLoading = Boolean(opts.loading);
+
+      if (!subs.length && !idxHit && !isLoading) {
+        if (cloudGroupEndpointUnsupported) {
+          bar.hidden = false;
+          bar.className = "submitted-panel no-print is-warn";
+          bar.innerHTML =
+            '<div class="submitted-head">' +
+              '<strong>Chưa tải được bài đã nộp từ Google Sheets</strong>' +
+              '<button type="button" class="btn sm line icon-only" id="btn-reload-submitted" title="Thử tải lại dữ liệu" aria-label="Thử tải lại dữ liệu">' + BTN_ICONS.refresh + '</button>' +
+            '</div>' +
+            '<div class="muted" style="font-size:13.5px">Web App Google Apps Script hiện tại đang chạy phiên bản cũ (chưa bật <code>group_submissions</code>). Giáo viên cần dán nội dung mới từ <code>google-apps-script.gs</code> và chọn <strong>Triển khai → Quản lý các lần triển khai → Chỉnh sửa → Phiên bản mới</strong> để học sinh tự nạp lại bài đã nộp.</div>';
+          return;
+        }
+        bar.hidden = true;
+        bar.innerHTML = "";
+        return;
+      }
+
+      if (isLoading && !subs.length) {
+        bar.hidden = false;
+        bar.className = "submitted-panel no-print";
+        bar.innerHTML = '<div class="submitted-head"><strong>Đang kiểm tra bài đã nộp của ' + esc(nhom + " · " + lop) + '...</strong><span class="tag tag-blue">Đang đồng bộ</span></div>';
+        return;
+      }
+
+      if (!subs.length && idxHit) {
+        const st = idxHit.gvStatus || "Đã nộp";
+        const pCls = st === "Đạt mốc" ? "is-ok" : (st === "Cần bổ sung" ? "is-warn" : "");
+        const tagCls = st === "Đạt mốc" ? "tag-green" : (st === "Cần bổ sung" ? "tag-yellow" : "tag-blue");
+        bar.hidden = false;
+        bar.className = "submitted-panel no-print " + pCls;
+        bar.innerHTML =
+          '<div class="submitted-head">' +
+            '<div><strong>Nhóm đã nộp Phụ lục ' + esc(letter) + '</strong> · <span class="tag ' + tagCls + '">' + esc(st) + (idxHit.gvScore ? (' · ' + esc(idxHit.gvScore)) : '') + '</span></div>' +
+            '<button type="button" class="btn sm line icon-only" id="btn-reload-submitted" title="Thử tải lại dữ liệu" aria-label="Thử tải lại dữ liệu">' + BTN_ICONS.refresh + '</button>' +
+          '</div>' +
+          '<div class="muted" style="font-size:13.5px">Hệ thống ghi nhận nhóm đã nộp ' + (idxHit.count || 1) + ' bản lên Google Sheets. Nếu nội dung chi tiết chưa tự tải về máy này, Giáo viên cần cập nhật lại bản triển khai mới của <code>google-apps-script.gs</code> (thêm <code>group_submissions</code>) để học sinh nạp lại bài từ mọi thiết bị.</div>';
+        return;
+      }
+
+      const activeId = opts.selectedId || subs[0].id;
+      const activeSub = subs.find((s) => s.id === activeId) || subs[0];
+      const st = activeSub.gvStatus || "Chưa chấm";
+      const pCls = st === "Đạt mốc" ? "is-ok" : (st === "Cần bổ sung" ? "is-warn" : "");
+      const tagCls = st === "Đạt mốc" ? "tag-green" : (st === "Cần bổ sung" ? "tag-yellow" : "tag-pink");
+
+      let draftInfo = null;
+      try {
+        const rawDraft = localStorage.getItem(draftKey(letter));
+        if (rawDraft) {
+          const parsedDraft = JSON.parse(rawDraft);
+          if (hasMeaningfulWorksheetData(parsedDraft.fields)) draftInfo = parsedDraft;
+        }
+      } catch { }
+
+      const gradeHtml = (st !== "Chưa chấm" || activeSub.gvScore || activeSub.gvComment)
+        ? '<div class="submitted-grade-box">' +
+            '<div><strong>Đánh giá của Giáo viên:</strong> <span class="tag ' + tagCls + '" style="padding:2px 10px">' + esc(st) + '</span>' +
+            (activeSub.gvScore ? (' · Điểm: <span class="tag tag-coral" style="padding:2px 10px">' + esc(activeSub.gvScore) + '</span>') : '') +
+            '</div>' +
+            (activeSub.gvComment ? ('<div><strong>Nhận xét:</strong> ' + esc(activeSub.gvComment) + '</div>') : '') +
+          '</div>'
+        : '<div class="muted" style="font-size:13.5px"><strong>Trạng thái:</strong> Đã nộp lên hệ thống (Chờ Giáo viên chấm điểm &amp; nhận xét).</div>';
+
+      const optionsHtml = subs.map((s, i) => {
+        const verLabel = i === 0 ? "Bản mới nhất" : ("Bản cũ #" + (subs.length - i));
+        const scPart = s.gvScore ? (" · " + s.gvScore) : "";
+        return '<option value="' + esc(s.id) + '"' + (opts.mode === "draft" ? "" : (s.id === activeSub.id ? " selected" : "")) + '>' +
+          esc(verLabel + " (" + (s.timestamp || s.id) + ") · " + (s.gvStatus || "Chưa chấm") + scPart) +
+        '</option>';
+      }).join("") + (draftInfo ? ('<option value="__DRAFT__"' + (opts.mode === "draft" ? " selected" : "") + '>Bản nháp đang sửa trên máy này (lưu lúc ' + esc(draftInfo.savedAt || "") + ')</option>') : '');
+
+      bar.hidden = false;
+      bar.className = "submitted-panel no-print " + pCls;
+      bar.innerHTML =
+        '<div class="submitted-head">' +
+          '<div>' +
+            '<strong>Dữ liệu đã nộp · ' + esc(nhom) + ' (' + esc(lop) + ')</strong> ' +
+            '<span class="tag ' + tagCls + '" style="margin-left:6px">' + esc(st) + (activeSub.gvScore ? (' · ' + esc(activeSub.gvScore)) : '') + '</span>' +
+          '</div>' +
+          '<span class="muted" style="font-size:13px">Mã: <code>' + esc(activeSub.id) + '</code> · Người nộp: <strong>' + esc(activeSub.nguoiNop || "—") + '</strong></span>' +
+        '</div>' +
+        gradeHtml +
+        '<div class="submitted-controls">' +
+          '<label for="submitted-version-select" style="font-weight:700;font-size:13.5px">Chọn bản dữ liệu hiển thị:</label>' +
+          '<select id="submitted-version-select" class="st-select">' + optionsHtml + '</select>' +
+          '<button type="button" class="btn sm green" id="btn-apply-submitted" title="Nạp bản này vào phiếu">' + BTN_ICONS.download + '<span>Nạp bài</span></button>' +
+          '<button type="button" class="btn sm line icon-only" id="btn-reload-submitted" title="Làm mới dữ liệu" aria-label="Làm mới dữ liệu">' + BTN_ICONS.refresh + '</button>' +
+        '</div>';
+    }
+
+    function applySelectedSubmissionToForm(subOrDraftId, letter) {
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      const st = byId("save-status");
+      if (subOrDraftId === "__DRAFT__") {
+        const raw = localStorage.getItem(draftKey(letter));
+        if (raw) {
+          try {
+            const saved = JSON.parse(raw);
+            byId("worksheet-body").innerHTML = worksheets[letter].html;
+            applyFields(byId("worksheet-body"), saved.fields);
+            syncHeaderBlanks(false);
+            st.textContent = "Đang xem bản nháp (" + (saved.savedAt || "trên máy này") + ")";
+            st.className = "save-status saved";
+            renderSubmittedDataBar(letter, { mode: "draft" });
+          } catch { }
+        }
+        return;
+      }
+      const subs = getMergedGroupSubmissions(lop, nhom, letter);
+      const target = subs.find((s) => s.id === subOrDraftId) || subs[0];
+      if (!target) return;
+      byId("worksheet-body").innerHTML = worksheets[letter].html;
+      applyFields(byId("worksheet-body"), target.fields);
+      syncHeaderBlanks(false);
+      st.textContent = "Đã nạp bài đã nộp (" + (target.id || "hệ thống") + ")";
+      st.className = "save-status saved";
+      renderSubmittedDataBar(letter, { selectedId: target.id, mode: "submitted" });
+    }
+
+    async function loadAndApplySubmittedIfAvailable(letter, forceRefresh = false) {
+      if (letter === "P8.1") return;
+      const lop = getSelectedClass();
+      const nhom = getSelectedGroup();
+      if (!lop || !nhom) {
+        renderSubmittedDataBar(letter);
+        return;
+      }
+      const cacheKey = lop.trim().toLowerCase() + "||" + nhom.trim().toLowerCase();
+      const needFetch = api.isCloudEnabled() && !cloudGroupEndpointUnsupported && (forceRefresh || !cloudGroupSubsCache.has(cacheKey));
+      if (needFetch) {
+        renderSubmittedDataBar(letter, { loading: true });
+        await fetchGroupSubmissionsFromCloud(lop, nhom, forceRefresh);
+      }
+      if (currentLetter !== letter || getSelectedClass() !== lop || getSelectedGroup() !== nhom) return;
+
+      refreshDraftDots();
+      const subs = getMergedGroupSubmissions(lop, nhom, letter);
+      let hasLocalEdits = false;
+      try {
+        const raw = localStorage.getItem(draftKey(letter));
+        if (raw) hasLocalEdits = hasMeaningfulWorksheetData(JSON.parse(raw).fields);
+      } catch { }
+
+      if (subs.length && !hasLocalEdits && !userEditedCurrentForm) {
+        applySelectedSubmissionToForm(subs[0].id, letter);
+      } else {
+        syncHeaderBlanks(false);
+        renderSubmittedDataBar(letter, { mode: hasLocalEdits ? "draft" : "submitted" });
       }
     }
 
     function selectWorksheet(letter) {
       if (!worksheets[letter]) return;
       currentLetter = letter;
+      userEditedCurrentForm = false;
       saveProfile();
 
       for (const btn of byId("sheet-picker").querySelectorAll("[data-letter]")) {
@@ -1871,37 +2300,48 @@
       byId("submit-feedback").hidden = true;
 
       if (letter === "P8.1") {
+        renderSubmittedDataBar("P8.1");
         p81State.reqFormOpen = false;
         loadP81DraftForCurrent();
         renderP81();
       } else {
         byId("ws-badge").textContent = "Phụ lục " + letter;
-        byId("ws-subtitle").textContent = "Bấm vào từng ô bên dưới để điền (có gợi ý chữ mờ màu xám). Bài làm tự động lưu nháp khi em gõ.";
+        byId("ws-subtitle").textContent = "Bấm vào từng ô bên dưới để điền (có gợi ý chữ mờ màu xám). Nếu nhóm đã nộp phiếu này, dữ liệu đã nộp và nhận xét của Giáo viên sẽ tự động hiện phía trên.";
         byId("btn-submit").disabled = false;
-        byId("btn-submit").textContent = "Nộp phiếu lên hệ thống";
+        setBtnLabel(byId("btn-submit"), "Nộp phiếu");
         byId("btn-clear-draft").hidden = false;
-        byId("btn-clear-draft").textContent = "Xóa nội dung phiếu này";
+        byId("btn-clear-draft").title = "Xóa nội dung phiếu này";
+        byId("btn-clear-draft").setAttribute("aria-label", "Xóa nội dung phiếu này");
         byId("worksheet-body").innerHTML = ws.html;
 
         const raw = localStorage.getItem(draftKey(letter));
         const st = byId("save-status");
+        let appliedLocalDraft = false;
         if (raw) {
           try {
             const saved = JSON.parse(raw);
-            applyFields(byId("worksheet-body"), saved.fields);
-            st.textContent = "Đã mở nháp (" + (saved.savedAt || "trên máy này") + ")";
+            if (hasMeaningfulWorksheetData(saved.fields)) {
+              applyFields(byId("worksheet-body"), saved.fields);
+              st.textContent = "Đã mở nháp (" + (saved.savedAt || "trên máy này") + ")";
+              st.className = "save-status saved";
+              appliedLocalDraft = true;
+            }
+          } catch { }
+        }
+        if (!appliedLocalDraft) {
+          const subs = getMergedGroupSubmissions(getSelectedClass(), getSelectedGroup(), letter);
+          if (subs.length) {
+            applyFields(byId("worksheet-body"), subs[0].fields);
+            st.textContent = "Đã nạp bài đã nộp (" + (subs[0].id || "hệ thống") + ")";
             st.className = "save-status saved";
-          } catch {
+          } else {
             renderAllUploadBoxes(byId("worksheet-body"));
             st.textContent = "Sẵn sàng điền";
             st.className = "save-status";
           }
-        } else {
-          renderAllUploadBoxes(byId("worksheet-body"));
-          st.textContent = "Sẵn sàng điền";
-          st.className = "save-status";
         }
         syncHeaderBlanks(false);
+        loadAndApplySubmittedIfAvailable(letter, false);
       }
 
       refreshDraftDots();
@@ -2039,14 +2479,18 @@
         const id = "LOCAL-" + currentLetter + "-" + Date.now().toString().slice(-5);
         const timestamp = todayVN() + " " + nowTimeVN();
         const localSubs = api.getLocalSubmissions();
-        localSubs.unshift({
+        const subRecord = {
           id, timestamp, lop, nhom, nguoiNop,
           maPhieu: currentLetter, tenPhieu: ws.title, tenDuAn: payload.tenDuAn,
           gvStatus: "Chưa chấm", gvScore: "", gvComment: "",
           tomTat: payload.tomTat, fields
-        });
+        };
+        localSubs.unshift(subRecord);
         api.saveLocalSubmissions(localSubs);
+        saveSubmittedLocalCache(subRecord);
         pushLocalHistory({ id, timestamp, lop, nhom, nguoiNop, maPhieu: currentLetter, tenPhieu: ws.title, tenDuAn: payload.tenDuAn });
+        refreshDraftDots();
+        renderSubmittedDataBar(currentLetter, { selectedId: id, mode: "submitted" });
         showFeedback("ok",
           '<strong>Đã lưu bài nộp (chế độ cục bộ trên máy này)!</strong> Mã: <code>' + esc(id) + '</code> · ' + esc(timestamp) +
           '. Giáo viên có thể mở trang <a href="quan-ly.html">Quản lý hệ thống</a> trên cùng trình duyệt này để xem thử, hoặc gắn URL Google Sheets trong <code>assets/config.js</code> để thu bài từ nhiều máy.'
@@ -2056,14 +2500,29 @@
 
       const btn = byId("btn-submit");
       btn.disabled = true;
-      btn.textContent = "Đang gửi lên Google Sheets...";
+      setBtnLabel(btn, "Đang gửi...");
       showLoader("Đang nộp phiếu lên Google Sheets...", "Đang tải nội dung và tệp đính kèm.");
       try {
         const res = await api.postCloud(payload);
+        const subRecord = {
+          id: res.id, timestamp: res.timestamp, lop, nhom, nguoiNop,
+          maPhieu: currentLetter, tenPhieu: ws.title, tenDuAn: payload.tenDuAn,
+          gvStatus: "Chưa chấm", gvScore: "", gvComment: "",
+          tomTat: payload.tomTat, fields
+        };
+        saveSubmittedLocalCache(subRecord);
+        const cacheKey = lop.trim().toLowerCase() + "||" + nhom.trim().toLowerCase();
+        if (cloudGroupSubsCache.has(cacheKey)) {
+          cloudGroupSubsCache.set(cacheKey, [subRecord, ...cloudGroupSubsCache.get(cacheKey)]);
+        } else {
+          cloudGroupSubsCache.set(cacheKey, [subRecord]);
+        }
         pushLocalHistory({
           id: res.id, timestamp: res.timestamp, lop, nhom, nguoiNop,
           maPhieu: currentLetter, tenPhieu: ws.title, tenDuAn: payload.tenDuAn
         });
+        refreshDraftDots();
+        renderSubmittedDataBar(currentLetter, { selectedId: res.id, mode: "submitted" });
         showFeedback("ok",
           '<strong>Nộp phiếu thành công!</strong> Mã xác nhận: <code>' + esc(res.id) + '</code> · ' +
           'Thời gian: <strong>' + esc(res.timestamp) + '</strong> · Đã lưu vào sheet <code>' + esc(res.sheet || lop) + '</code>.'
@@ -2076,7 +2535,7 @@
       } finally {
         hideLoader();
         btn.disabled = false;
-        btn.textContent = "Nộp phiếu lên hệ thống";
+        setBtnLabel(btn, "Nộp phiếu");
       }
     }
 
@@ -2103,7 +2562,7 @@
         "PHIẾU DỰ ÁN AI LỚP 6 — BẢN SAO LƯU",
         "========================================",
         (currentLetter === "P8.1" ? "Phiếu: " : "Phụ lục: ") + currentLetter + " · " + ws.title,
-        "Lớp: " + lop + " | Nhóm: " + nhom + " | Người nộp: " + (getStudentName() || "(Chưa ghi)"),
+        "Lớp: " + lop + " | Nhóm: " + nhom + " | Người nộp: " + (getDefaultSubmitter(lop, nhom) || "(Chưa ghi)"),
         "Thời điểm tải: " + todayVN() + " " + nowTimeVN(),
         "========================================",
         "",
@@ -2133,6 +2592,9 @@
           availableClasses = meta.classes;
           renderClassDropdown(getSelectedClass());
         }
+        if (Array.isArray(meta.submissionIndex)) {
+          cloudSubmissionIndex = meta.submissionIndex;
+        }
         if (Array.isArray(meta.groups)) {
           availableGroups = meta.groups;
           renderGroupSelect(getSelectedGroup());
@@ -2143,6 +2605,7 @@
             refreshDraftDots();
           } else {
             syncHeaderBlanks(false);
+            loadAndApplySubmittedIfAvailable(currentLetter, false);
           }
         }
         byId("meta-sync-note").textContent = "Đã đồng bộ danh sách lớp & nhóm từ hệ thống GV";
@@ -2204,6 +2667,7 @@
         if (currentLetter !== "P8.1") {
           const remFile = e.target.closest("[data-remove-file]");
           if (remFile) {
+            userEditedCurrentForm = true;
             const box = remFile.closest(".ws-upload-box");
             const store = box && box.querySelector(".ws-files-store");
             if (store) {
@@ -2217,6 +2681,7 @@
           }
           const chip = e.target.closest(".ws-chip[data-fill-val]");
           if (!chip) return;
+          userEditedCurrentForm = true;
           const wrap = chip.closest(".cell-with-chips");
           const inp = wrap && wrap.querySelector('.ws-field-ctrl, [contenteditable="true"]');
           if (!inp) return;
@@ -2300,9 +2765,35 @@
           }
           return;
         }
+        userEditedCurrentForm = true;
         syncChipHighlights(byId("worksheet-body"));
         scheduleDraftSave();
       });
+
+      const submittedBarEl = byId("submitted-data-bar");
+      if (submittedBarEl) {
+        submittedBarEl.addEventListener("change", (e) => {
+          const sel = e.target.closest("#submitted-version-select");
+          if (!sel) return;
+          userEditedCurrentForm = false;
+          applySelectedSubmissionToForm(sel.value, currentLetter);
+        });
+        submittedBarEl.addEventListener("click", (e) => {
+          if (e.target.closest("#btn-apply-submitted")) {
+            const sel = byId("submitted-version-select");
+            if (sel) {
+              userEditedCurrentForm = false;
+              applySelectedSubmissionToForm(sel.value, currentLetter);
+            }
+            return;
+          }
+          if (e.target.closest("#btn-reload-submitted")) {
+            userEditedCurrentForm = false;
+            cloudGroupEndpointUnsupported = false;
+            loadAndApplySubmittedIfAvailable(currentLetter, true);
+          }
+        });
+      }
 
       byId("worksheet-body").addEventListener("change", async (e) => {
         if (currentLetter === "P8.1") {
@@ -2335,6 +2826,7 @@
           return;
         }
         const fileInp = e.target.closest(".ws-file-input");
+        userEditedCurrentForm = true;
         if (fileInp) {
           const box = fileInp.closest(".ws-upload-box");
           const store = box && box.querySelector(".ws-files-store");

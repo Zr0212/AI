@@ -227,6 +227,9 @@ h1.sec-title { font-weight: 800; }
 .btn.green { background: var(--green); color: var(--ink); }
 .btn.yellow { background: var(--yellow); color: var(--ink); }
 .btn.sm { padding: 8px 17px; font-size: 13.5px; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.icon-only { width: 40px; height: 40px; padding: 0; }
+.btn.sm.icon-only { width: 34px; height: 34px; padding: 0; }
 .btn[disabled], .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
 
 /* Tag viên thuốc trạng thái (chữ đen trên nền pastel) */

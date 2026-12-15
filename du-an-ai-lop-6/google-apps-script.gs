@@ -101,6 +101,15 @@ function readAllClasses(ss) {
   }));
 }
 
+function normalizeClassName(ss, rawLop) {
+  const clean = String(rawLop || "").trim();
+  if (!clean) return "";
+  const classes = readAllClasses(ss);
+  const hit = classes.find(c => String(c.name || "").trim().toLowerCase() === clean.toLowerCase());
+  if (hit) return String(hit.name).trim();
+  return clean.replace(/^6a(\d+)$/i, "6A$1");
+}
+
 function parseJsonSafe(raw, fallback) {
   try {
     if (!raw) return fallback;
@@ -139,6 +148,72 @@ function readAllGroups(ss) {
       lockedAt: String(r[13] || "")
     };
   });
+}
+
+function readSubmissionSummaryIndex(ss) {
+  const sh = ss.getSheetByName(SHEET_MASTER);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 10).getValues();
+  const map = {};
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const lop = String(r[2] || "").trim();
+    const nhom = String(r[3] || "").trim();
+    const maPhieu = String(r[5] || "").trim().toUpperCase();
+    if (!lop || !nhom || !maPhieu) continue;
+    const key = lop.toLowerCase() + "||" + nhom.toLowerCase() + "||" + maPhieu;
+    const prev = map[key];
+    map[key] = {
+      lop: lop,
+      nhom: nhom,
+      maPhieu: maPhieu,
+      tenDuAn: String(r[7] || (prev && prev.tenDuAn) || ""),
+      gvStatus: String(r[8] || "Chưa chấm"),
+      gvScore: String(r[9] || ""),
+      timestamp: String(r[1] || ""),
+      count: prev ? prev.count + 1 : 1
+    };
+  }
+  return Object.keys(map).map(k => map[k]);
+}
+
+function readGroupSubmissions(ss, filterLop, filterNhom, filterPhieu) {
+  const sh = ss.getSheetByName(SHEET_MASTER);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const fLop = String(filterLop || "").trim().toLowerCase();
+  const fNhom = String(filterNhom || "").trim().toLowerCase();
+  const fPhieu = String(filterPhieu || "").trim().toUpperCase();
+  if (!fLop || !fNhom) return [];
+
+  const metaRows = sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues();
+  const out = [];
+  for (let i = metaRows.length - 1; i >= 0; i--) {
+    const m = metaRows[i];
+    if (String(m[2] || "").trim().toLowerCase() !== fLop) continue;
+    if (String(m[3] || "").trim().toLowerCase() !== fNhom) continue;
+    const maPhieu = String(m[5] || "").trim().toUpperCase();
+    if (fPhieu && maPhieu !== fPhieu) continue;
+
+    const r = sh.getRange(i + 2, 1, 1, SUB_HEADERS.length).getValues()[0];
+    let fields = [];
+    try { fields = JSON.parse(String(r[12] || "[]")); } catch (e) { fields = []; }
+    out.push({
+      id: String(r[0] || ""),
+      timestamp: String(r[1] || ""),
+      lop: String(r[2] || ""),
+      nhom: String(r[3] || ""),
+      nguoiNop: String(r[4] || ""),
+      maPhieu: maPhieu,
+      tenPhieu: String(r[6] || ""),
+      tenDuAn: String(r[7] || ""),
+      gvStatus: String(r[8] || "Chưa chấm"),
+      gvScore: String(r[9] || ""),
+      gvComment: String(r[10] || ""),
+      tomTat: String(r[11] || ""),
+      fields: fields
+    });
+  }
+  return out;
 }
 
 function readAllSubmissions(ss, filterLop, filterPhieu) {
@@ -205,7 +280,22 @@ function doGet(e) {
         lockedAt: g.lockedAt,
         editRequest: g.editRequest
       }));
-      return jsonOut({ ok: true, classes: classes, groups: groups });
+      const submissionIndex = readSubmissionSummaryIndex(ss);
+      return jsonOut({ ok: true, classes: classes, groups: groups, submissionIndex: submissionIndex });
+    }
+
+    // Học sinh tải các phiếu đã nộp của đúng Lớp & Nhóm để hiển thị / nạp lại dữ liệu khi bấm lại phiếu
+    if (action === "group_submissions") {
+      const lop = String(p.lop || "").trim();
+      const nhom = String(p.nhom || "").trim();
+      const maPhieu = String(p.maPhieu || "").trim();
+      if (!lop || !nhom) {
+        return jsonOut({ ok: false, error: "Thiếu thông tin Lớp hoặc Nhóm." });
+      }
+      return jsonOut({
+        ok: true,
+        items: readGroupSubmissions(ss, lop, nhom, maPhieu)
+      });
     }
 
     // Các thao tác giáo viên đều yêu cầu TEACHER_KEY
@@ -288,7 +378,7 @@ function doPost(e) {
 
     // 1. HỌC SINH NỘP PHIẾU (không cần mã GV)
     if (action === "submit_worksheet") {
-      const lop = String(data.lop || "").trim();
+      const lop = normalizeClassName(ss, data.lop);
       const nhom = String(data.nhom || "").trim();
       const nguoiNop = String(data.nguoiNop || "").trim();
       const maPhieu = String(data.maPhieu || "").trim().toUpperCase();
@@ -350,7 +440,7 @@ function doPost(e) {
 
     // 1B. HỌC SINH CHỐT & KHÓA DANH SÁCH NHÓM P8.1 (5–6 HS, KHÔNG CHO SỬA SAU KHI KHÓA)
     if (action === "submit_p81_group") {
-      const lop = String(data.lop || "").trim();
+      const lop = normalizeClassName(ss, data.lop);
       const nhom = String(data.nhom || "").trim();
       const nguoiNop = String(data.nguoiNop || data.leader || "").trim();
       const memberIds = Array.isArray(data.memberIds) ? data.memberIds.map(String).filter(Boolean) : [];
@@ -456,7 +546,7 @@ function doPost(e) {
 
     // 1C. HỌC SINH GỬI YÊU CẦU GIÁO VIÊN SỬA NHÓM ĐÃ KHÓA
     if (action === "request_group_edit") {
-      const lop = String(data.lop || "").trim();
+      const lop = normalizeClassName(ss, data.lop);
       const nhom = String(data.nhom || "").trim();
       const requester = String(data.requester || "").trim();
       const reason = String(data.reason || "").trim();

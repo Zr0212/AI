@@ -5,7 +5,7 @@
  */
 window.AI6_CONFIG = {
   // 1. Dán URL Web App Google Apps Script (kết thúc bằng /exec) vào trong dấu ngoặc kép:
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxBW0WjB2yVt-HWM7_CQivIFaZ3hyJDbY1zT16v0j23Ky36XVXfrmsxv-zkWDCrCZH6yg/exec",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzqeBghw03o0nHwL3VjKmblZB5UiSjYdiLrZAobcsB-YgxTmbEwP4gkfqvtcSJN9quAog/exec",
 
   // 2. Danh sách lớp mặc định (đồng bộ theo danh sách khối 6: 6A1 – 6A11):
   DEFAULT_CLASSES: [
