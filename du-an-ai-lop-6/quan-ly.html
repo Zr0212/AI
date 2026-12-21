@@ -2454,7 +2454,7 @@
       const pg = paginateList(list, "subs");
       wrap.innerHTML =
         '<table class="st-table"><thead><tr>' +
-        '<th>Thời gian</th><th>Lớp</th><th>Nhóm</th><th>Người nộp</th><th>Phiếu &amp; Phiên bản</th><th>Tên dự án</th><th>Đánh giá GV</th><th>Thao tác</th>' +
+        '<th>Thời gian</th><th>Lớp</th><th>Nhóm</th><th>Người nộp</th><th>Phiếu &amp; Phiên bản</th><th>Tên dự án</th><th>Điểm GV</th><th>Thao tác</th>' +
         '</tr></thead><tbody>' +
         pg.slice.map((s) => {
           const idx = submissions.indexOf(s);
@@ -2476,7 +2476,7 @@
             '<td>' + esc(s.nguoiNop) + '</td>' +
             '<td title="' + esc(s.tenPhieu) + '"><span class="tag tag-blue" style="padding:3px 10px">' + esc(s.maPhieu) + '</span>' + verTag + (hasFiles ? ' <span class="tag tag-yellow" style="padding:2px 8px">Có tệp</span>' : '') + '</td>' +
             '<td>' + esc(s.tenDuAn || "—") + '</td>' +
-            '<td><span class="tag ' + cls + '">' + esc(st) + '</span>' + (s.gvScore ? ' <strong>' + esc(s.gvScore) + '</strong>' : '') + '</td>' +
+            '<td><span class="tag ' + cls + '" title="' + esc(st) + '">' + esc(s.gvScore || st) + '</span></td>' +
             '<td><div class="gv-actions">' +
               iconBtnHtml("green", 'data-preview-sub="' + idx + '"', "Xem chi tiết & chấm điểm", "eye") +
               (totalVers > 1
@@ -2530,7 +2530,7 @@
             '<div class="gv-ver-tags">' +
               '<span class="tag ' + (item.isLatest ? 'tag-green' : 'tag-blue') + '" style="padding:3px 10px">Phiên bản ' + item.verNum + (item.isLatest ? ' · Mới nhất' : '') + '</span>' +
               '<strong>' + esc(s.timestamp || "Chưa rõ thời gian") + '</strong>' +
-              '<span class="tag ' + stCls + '" style="padding:3px 10px">' + esc(st) + (s.gvScore ? ' · ' + esc(s.gvScore) : '') + '</span>' +
+              '<span class="tag ' + stCls + '" style="padding:3px 10px" title="' + esc(st) + '">' + esc(s.gvScore || st) + '</span>' +
               (hasFiles ? '<span class="tag tag-yellow" style="padding:3px 9px">Có tệp</span>' : '') +
             '</div>' +
             '<div class="tools" style="gap:8px">' +

@@ -1478,9 +1478,9 @@
           if (sum) {
             const st = sum.gvStatus || "Đã nộp";
             const cls = st === "Đạt mốc" ? "is-ok" : (st === "Cần bổ sung" ? "is-warn" : "");
+            const stLabel = sum.gvScore ? String(sum.gvScore) : (st === "Chưa chấm" ? "Đã nộp · Chờ chấm" : st);
             badgeEl.className = "sheet-status-mini " + cls;
-            badgeEl.textContent = (st === "Chưa chấm" ? "Đã nộp · Chờ chấm" : st) +
-              (sum.gvScore ? (" · " + sum.gvScore) : "") +
+            badgeEl.textContent = stLabel +
               (sum.count > 1 ? (" (" + sum.count + " bản)") : "");
             badgeEl.hidden = false;
             has = true;
@@ -2166,7 +2166,7 @@
         bar.className = "submitted-panel no-print " + pCls;
         bar.innerHTML =
           '<div class="submitted-head">' +
-            '<div><strong>Nhóm đã nộp Phụ lục ' + esc(letter) + '</strong> · <span class="tag ' + tagCls + '">' + esc(st) + (idxHit.gvScore ? (' · ' + esc(idxHit.gvScore)) : '') + '</span></div>' +
+            '<div><strong>Nhóm đã nộp Phụ lục ' + esc(letter) + '</strong> · <span class="tag ' + tagCls + '" title="' + esc(st) + '">' + esc(idxHit.gvScore || st) + '</span></div>' +
             '<button type="button" class="btn sm line icon-only" id="btn-reload-submitted" title="Thử tải lại dữ liệu" aria-label="Thử tải lại dữ liệu">' + BTN_ICONS.refresh + '</button>' +
           '</div>' +
           '<div class="muted" style="font-size:13.5px">Hệ thống ghi nhận nhóm đã nộp ' + (idxHit.count || 1) + ' bản lên Google Sheets. Nếu nội dung chi tiết chưa tự tải về máy này, Giáo viên cần cập nhật lại bản triển khai mới của <code>google-apps-script.gs</code> (thêm <code>group_submissions</code>) để học sinh nạp lại bài từ mọi thiết bị.</div>';
@@ -2190,18 +2190,16 @@
 
       const gradeHtml = (st !== "Chưa chấm" || activeSub.gvScore || activeSub.gvComment)
         ? '<div class="submitted-grade-box">' +
-            '<div><strong>Đánh giá của Giáo viên:</strong> <span class="tag ' + tagCls + '" style="padding:2px 10px">' + esc(st) + '</span>' +
-            (activeSub.gvScore ? (' · Điểm: <span class="tag tag-coral" style="padding:2px 10px">' + esc(activeSub.gvScore) + '</span>') : '') +
-            '</div>' +
+            '<div><strong>' + (activeSub.gvScore ? 'Điểm:' : 'Trạng thái:') + '</strong> <span class="tag ' + tagCls + '" style="padding:2px 10px" title="' + esc(st) + '">' + esc(activeSub.gvScore || st) + '</span></div>' +
             (activeSub.gvComment ? ('<div><strong>Nhận xét:</strong> ' + esc(activeSub.gvComment) + '</div>') : '') +
           '</div>'
         : '<div class="muted" style="font-size:13.5px"><strong>Trạng thái:</strong> Đã nộp lên hệ thống (Chờ Giáo viên chấm điểm &amp; nhận xét).</div>';
 
       const optionsHtml = subs.map((s, i) => {
         const verLabel = i === 0 ? "Bản mới nhất" : ("Bản cũ #" + (subs.length - i));
-        const scPart = s.gvScore ? (" · " + s.gvScore) : "";
+        const gradeLabel = s.gvScore ? s.gvScore : (s.gvStatus || "Chưa chấm");
         return '<option value="' + esc(s.id) + '"' + (opts.mode === "draft" ? "" : (s.id === activeSub.id ? " selected" : "")) + '>' +
-          esc(verLabel + " (" + (s.timestamp || s.id) + ") · " + (s.gvStatus || "Chưa chấm") + scPart) +
+          esc(verLabel + " (" + (s.timestamp || s.id) + ") · " + gradeLabel) +
         '</option>';
       }).join("") + (draftInfo ? ('<option value="__DRAFT__"' + (opts.mode === "draft" ? " selected" : "") + '>Bản nháp đang sửa trên máy này (lưu lúc ' + esc(draftInfo.savedAt || "") + ')</option>') : '');
 
@@ -2211,7 +2209,7 @@
         '<div class="submitted-head">' +
           '<div>' +
             '<strong>Dữ liệu đã nộp · ' + esc(nhom) + ' (' + esc(lop) + ')</strong> ' +
-            '<span class="tag ' + tagCls + '" style="margin-left:6px">' + esc(st) + (activeSub.gvScore ? (' · ' + esc(activeSub.gvScore)) : '') + '</span>' +
+            '<span class="tag ' + tagCls + '" style="margin-left:6px" title="' + esc(st) + '">' + esc(activeSub.gvScore || st) + '</span>' +
           '</div>' +
           '<span class="muted" style="font-size:13px">Mã: <code>' + esc(activeSub.id) + '</code> · Người nộp: <strong>' + esc(activeSub.nguoiNop || "—") + '</strong></span>' +
         '</div>' +
