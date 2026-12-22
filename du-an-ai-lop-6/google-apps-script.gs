@@ -709,7 +709,8 @@ function doPost(e) {
     if (action === "grade_submission") {
       const subId = String(data.id || "").trim();
       const gvStatus = safeCell(data.gvStatus || "Đạt mốc");
-      const gvScore = safeCell(data.gvScore || "");
+      const rawScore = String(data.gvScore || "").trim().replace(/^'+/, "");
+      const gvScore = /^\d+(?:[.,]\d+)?\/\d+$/.test(rawScore) ? "'" + rawScore : safeCell(rawScore);
       const gvComment = safeCell(data.gvComment || "");
       if (!subId) return jsonOut({ ok: false, error: "Thiếu mã phiếu nộp." });
 

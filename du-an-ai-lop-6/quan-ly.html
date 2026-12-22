@@ -1510,7 +1510,7 @@
         const defaultCls = (window.AI6_CONFIG.DEFAULT_CLASSES || []).map((c) => ({ ...c }));
         classes = (res.classes && res.classes.length) ? res.classes : defaultCls;
         groups = res.groups || [];
-        submissions = res.submissions || [];
+        submissions = (res.submissions || []).map((s) => ({ ...s, gvScore: normalizeScoreText(s.gvScore) }));
         const uniqueSubsCount = getLatestSubmissionEntries().length;
         showBanner("admin-status-banner", "ok", "Đã đồng bộ trực tuyến từ Google Sheets: <strong>" + classes.length + " lớp</strong> · <strong>" + groups.length + " nhóm</strong> · <strong>" + uniqueSubsCount + " phiếu nộp</strong>.");
         renderEverything();
@@ -1716,8 +1716,21 @@
     /* ============================================================================
      * TAB 1: DASHBOARD, BÁO CÁO THỐNG KÊ & MA TRẬN TIẾN ĐỘ
      * ============================================================================ */
-    function parseScoreNum(raw) {
+    function normalizeScoreText(raw) {
       const s = String(raw == null ? "" : raw).trim();
+      if (!s) return "";
+      if (/^\d+(?:[.,]\d+)?(?:\s*\/\s*10)?$/.test(s)) return s;
+      if (/GMT|202\d/.test(s)) {
+        const d = new Date(s);
+        if (!Number.isNaN(d.getTime()) && d.getMonth() === 9 && d.getDate() >= 1 && d.getDate() <= 10) {
+          return d.getDate() + "/10";
+        }
+      }
+      return s;
+    }
+
+    function parseScoreNum(raw) {
+      const s = normalizeScoreText(raw);
       if (!s) return null;
       const m = s.match(/^(\d+(?:[.,]\d+)?)\s*(?:\/\s*10)?$/);
       if (!m) return null;

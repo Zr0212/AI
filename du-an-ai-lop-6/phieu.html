@@ -1014,6 +1014,19 @@
       return Number.isNaN(p) ? 0 : p;
     }
 
+    function normalizeScoreText(raw) {
+      const s = String(raw == null ? "" : raw).trim();
+      if (!s) return "";
+      if (/^\d+(?:[.,]\d+)?(?:\s*\/\s*10)?$/.test(s)) return s;
+      if (/GMT|202\d/.test(s)) {
+        const d = new Date(s);
+        if (!Number.isNaN(d.getTime()) && d.getMonth() === 9 && d.getDate() >= 1 && d.getDate() <= 10) {
+          return d.getDate() + "/10";
+        }
+      }
+      return s;
+    }
+
     function getMergedGroupSubmissions(lop, nhom, letter) {
       const cLow = String(lop || "").trim().toLowerCase();
       const gLow = String(nhom || "").trim().toLowerCase();
@@ -1033,7 +1046,7 @@
           const sid = String(s.id || (mp + "__" + (s.timestamp || "")));
           const prev = byId.get(sid);
           if (!prev || priority >= prev._prio) {
-            byId.set(sid, { ...s, maPhieu: mp, _prio: priority });
+            byId.set(sid, { ...s, gvScore: normalizeScoreText(s.gvScore), maPhieu: mp, _prio: priority });
           }
         });
       };
@@ -1438,7 +1451,7 @@
         String(x.nhom || "").trim().toLowerCase() === gLow &&
         String(x.maPhieu || "").trim().toUpperCase() === lUp
       );
-      if (idxHit) return idxHit;
+      if (idxHit) return { ...idxHit, gvScore: normalizeScoreText(idxHit.gvScore) };
       return null;
     }
 
