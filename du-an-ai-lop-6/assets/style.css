@@ -993,11 +993,79 @@ dialog.startup-modal::backdrop { background: color-mix(in srgb, var(--ink) 42%, 
   gap: 8px;
 }
 
+.ws-file-preview {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+}
+
 .ws-file-thumb {
   width: 100%;
-  height: 112px;
+  height: 150px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 8px;
+  background: var(--paper);
+  display: block;
+  cursor: zoom-in;
+}
+
+.ws-file-embed {
+  width: 100%;
+  height: 160px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  display: block;
+}
+
+.ws-file-doc-preview {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 12px;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+  background: var(--tint-sky);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ws-file-text-snippet {
+  width: 100%;
+  height: 120px;
+  padding: 10px 12px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+  background: #fff;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ws-file-audio-box {
+  width: 100%;
+  padding: 14px 10px;
+  display: grid;
+  gap: 8px;
+  background: var(--tint-blue);
+}
+
+.ws-file-missing {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
   background: var(--paper);
 }
 
@@ -1009,12 +1077,43 @@ dialog.startup-modal::backdrop { background: color-mix(in srgb, var(--ink) 42%, 
   font-size: 13px;
 }
 
-.ws-file-name {
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.ws-file-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
+}
+
+.ws-file-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.ws-lightbox-body {
+  padding: 18px 22px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  max-height: 76vh;
+  overflow: auto;
+}
+
+.ws-lightbox-img {
+  max-width: 100%;
+  max-height: 68vh;
+  border-radius: 10px;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.ws-lightbox-frame {
+  width: min(860px, 100%);
+  height: 68vh;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
 }
 
 .ws-ro-val {

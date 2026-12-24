@@ -1288,29 +1288,23 @@
       const listEl = box.querySelector(".ws-file-list");
       if (!store || !listEl) return;
       const files = parseFilesStore(store);
-      if (!files.length) {
-        listEl.innerHTML = '<div class="muted" style="font-size:13px">Chưa chọn tệp nào. (Không bắt buộc nếu nộp bản giấy trên lớp.)</div>';
-        return;
+      if (window.AI6_FILES) {
+        window.AI6_FILES.renderFileList(listEl, files, {
+          editable: true,
+          emptyText: "Chưa chọn tệp nào. (Không bắt buộc nếu nộp bản giấy trên lớp.)"
+        });
       }
-      listEl.innerHTML = files.map((f, idx) => {
-        const isImg = String(f.type || "").startsWith("image/") && f.dataUrl;
-        const preview = isImg
-          ? '<img class="ws-file-thumb" src="' + esc(f.dataUrl) + '" alt="' + esc(f.name) + '">'
-          : (f.url ? '<a class="btn sm line" href="' + esc(f.url) + '" target="_blank" rel="noopener" title="Mở tệp">' + BTN_ICONS.external + '<span>Mở</span></a>' : '<span class="tag tag-blue" style="padding:2px 9px;width:fit-content">Đã lưu trên hệ thống</span>');
-        return '<div class="ws-file-card">' +
-          preview +
-          '<div class="ws-file-row">' +
-            '<span class="ws-file-name" title="' + esc(f.name) + '">' + esc(f.name) + ' <small class="muted">(' + formatBytes(f.size) + ')</small></span>' +
-            '<button type="button" class="btn sm coral icon-only no-print" data-remove-file="' + idx + '" title="Xóa tệp" aria-label="Xóa tệp">' + BTN_ICONS.trash + '</button>' +
-          '</div>' +
-        '</div>';
-      }).join("");
     }
     function renderAllUploadBoxes(root) {
       root.querySelectorAll(".ws-upload-box").forEach(renderUploadBox);
     }
     async function compressOrReadFile(file) {
-      if (file.type && file.type.startsWith("image/")) {
+      const maxRaw = 15 * 1024 * 1024;
+      if (file.size > maxRaw) {
+        throw new Error('Tệp "' + file.name + '" vượt quá 15 MB. Hãy chọn hoặc nén tệp nhẹ hơn.');
+      }
+      const isCompressibleImg = file.type && file.type.startsWith("image/") && !/svg|gif/i.test(file.type);
+      if (isCompressibleImg) {
         try {
           const bmp = await new Promise((resolve, reject) => {
             const img = new Image();
@@ -1319,19 +1313,15 @@
             img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
             img.src = url;
           });
-          const maxDim = 1000;
+          const maxDim = 1600;
           const scale = Math.min(1, maxDim / Math.max(bmp.width || 1, bmp.height || 1));
           const canvas = document.createElement("canvas");
           canvas.width = Math.max(1, Math.round((bmp.width || 800) * scale));
           canvas.height = Math.max(1, Math.round((bmp.height || 600) * scale));
           canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.76);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
           return { name: file.name, type: "image/jpeg", size: Math.round(dataUrl.length * 0.75), dataUrl };
         } catch { }
-      }
-      const maxRaw = 1600 * 1024;
-      if (file.size > maxRaw) {
-        throw new Error('Tệp "' + file.name + '" vượt quá 1.5 MB. Hãy chọn tệp nhẹ hơn hoặc chụp ảnh.');
       }
       const dataUrl = await new Promise((resolve, reject) => {
         const r = new FileReader();
@@ -2371,16 +2361,26 @@
       }
       const fields = collectFields(byId("worksheet-body"));
       const savedAt = nowTimeVN();
+      const payload = {
+        letter: currentLetter, lop: getSelectedClass(), nhom: getSelectedGroup(),
+        nguoiNop: getDefaultSubmitter(), savedAt, fields
+      };
       try {
-        localStorage.setItem(draftKey(currentLetter), JSON.stringify({
-          letter: currentLetter, lop: getSelectedClass(), nhom: getSelectedGroup(),
-          nguoiNop: getDefaultSubmitter(), savedAt, fields
-        }));
-        const st = byId("save-status");
-        st.textContent = "Đã lưu nháp lúc " + savedAt;
-        st.className = "save-status saved";
-        refreshDraftDots();
-      } catch { }
+        localStorage.setItem(draftKey(currentLetter), JSON.stringify(payload));
+      } catch {
+        // Nếu tệp quá lớn vượt bộ nhớ localStorage, vẫn lưu bản nháp chữ & metadata tệp
+        try {
+          const compactFields = fields.map((f) => {
+            if (!f || f.type !== "files" || !Array.isArray(f.value)) return f;
+            return { ...f, value: f.value.map((x) => (x && x.dataUrl && x.dataUrl.length > 350000 ? { name: x.name, type: x.type, size: x.size, url: x.url || "", chunkFileId: x.chunkFileId || "" } : x)) };
+          });
+          localStorage.setItem(draftKey(currentLetter), JSON.stringify({ ...payload, fields: compactFields }));
+        } catch { }
+      }
+      const st = byId("save-status");
+      st.textContent = "Đã lưu nháp lúc " + savedAt;
+      st.className = "save-status saved";
+      refreshDraftDots();
     }
 
     function scheduleDraftSave() {
@@ -2841,7 +2841,7 @@
         if (fileInp) {
           const box = fileInp.closest(".ws-upload-box");
           const store = box && box.querySelector(".ws-files-store");
-          const maxFiles = Number(box?.dataset.uploadMax || 3);
+          const maxFiles = Math.max(Number(box?.dataset.uploadMax || 0), 10);
           const picked = [...(fileInp.files || [])];
           if (!store || !picked.length) return;
           const existing = parseFilesStore(store);

@@ -160,3 +160,341 @@ window.AI6_API = (function () {
     getCloud
   };
 })();
+
+window.AI6_FILES = (function () {
+  const blobCache = new Map();
+  const chunkCache = new Map();
+  const chunkInflight = new Map();
+
+  const SVG = {
+    eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    file: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function formatBytes(n) {
+    const b = Number(n || 0);
+    if (!b) return "0 B";
+    if (b < 1024) return b + " B";
+    if (b < 1024 * 1024) return Math.round(b / 1024) + " KB";
+    return (b / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function detectKind(f) {
+    const mime = String(f?.type || "").toLowerCase();
+    const name = String(f?.name || "").toLowerCase();
+    const extMatch = name.match(/\.([a-z0-9]{1,8})$/i);
+    let ext = extMatch ? extMatch[1].toUpperCase() : "";
+    if (!ext && mime.includes("/")) {
+      const sub = mime.split("/")[1].split("+")[0].toUpperCase();
+      if (sub.length <= 6) ext = sub;
+    }
+    if (mime.startsWith("image/") || /\.(jpe?g|png|gif|webp|bmp|svg|heic|heif)$/i.test(name)) {
+      return { kind: "image", ext: ext || "ẢNH" };
+    }
+    if (mime === "application/pdf" || /\.pdf$/i.test(name)) {
+      return { kind: "pdf", ext: "PDF" };
+    }
+    if (mime.startsWith("video/") || /\.(mp4|webm|mov|m4v|avi)$/i.test(name)) {
+      return { kind: "video", ext: ext || "VIDEO" };
+    }
+    if (mime.startsWith("audio/") || /\.(mp3|wav|m4a|ogg|aac)$/i.test(name)) {
+      return { kind: "audio", ext: ext || "AUDIO" };
+    }
+    if (mime.startsWith("text/") || mime === "application/json" || /\.(txt|csv|json|html?|md|rtf)$/i.test(name)) {
+      return { kind: "text", ext: ext || "TXT" };
+    }
+    if (/\.(docx?|odt)$/i.test(name) || mime.includes("word")) return { kind: "doc", ext: ext || "WORD" };
+    if (/\.(pptx?|odp)$/i.test(name) || mime.includes("presentation")) return { kind: "slide", ext: ext || "PPT" };
+    if (/\.(xlsx?|ods)$/i.test(name) || mime.includes("sheet") || mime.includes("excel")) return { kind: "sheet", ext: ext || "EXCEL" };
+    if (/\.(zip|rar|7z|tar|gz)$/i.test(name) || mime.includes("zip") || mime.includes("compressed")) return { kind: "archive", ext: ext || "ZIP" };
+    return { kind: "other", ext: ext || "TỆP" };
+  }
+
+  function getDriveId(f) {
+    if (f?.fileId) return String(f.fileId);
+    const u = String(f?.url || "");
+    const m = u.match(/\/d\/([a-zA-Z0-9_-]{10,})/) || u.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+    return m ? m[1] : "";
+  }
+
+  function dataUrlToBlobUrl(dataUrl) {
+    const raw = String(dataUrl || "");
+    if (!raw.startsWith("data:")) return raw;
+    if (blobCache.has(raw)) return blobCache.get(raw);
+    try {
+      const comma = raw.indexOf(",");
+      if (comma < 0) return raw;
+      const header = raw.slice(5, comma);
+      const body = raw.slice(comma + 1);
+      const mime = header.split(";")[0] || "application/octet-stream";
+      const isB64 = header.includes(";base64");
+      let bytes;
+      if (isB64) {
+        const bin = atob(body);
+        bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      } else {
+        bytes = new TextEncoder().encode(decodeURIComponent(body));
+      }
+      const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+      blobCache.set(raw, url);
+      return url;
+    } catch {
+      return raw;
+    }
+  }
+
+  function decodeTextSnippet(dataUrl) {
+    try {
+      const raw = String(dataUrl || "");
+      const comma = raw.indexOf(",");
+      if (comma < 0) return "";
+      const header = raw.slice(5, comma);
+      const body = raw.slice(comma + 1);
+      let text = "";
+      if (header.includes(";base64")) {
+        const bin = atob(body);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        text = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+      } else {
+        text = decodeURIComponent(body);
+      }
+      return text.slice(0, 400);
+    } catch {
+      return "";
+    }
+  }
+
+  function resolveSources(f) {
+    const effectiveDataUrl = f?.dataUrl || (f?.chunkFileId && chunkCache.get(f.chunkFileId)) || "";
+    const driveId = getDriveId(f);
+    const info = detectKind(f);
+    if (effectiveDataUrl) {
+      const bUrl = dataUrlToBlobUrl(effectiveDataUrl);
+      return {
+        hasSource: true,
+        viewUrl: bUrl,
+        downloadUrl: bUrl,
+        thumbUrl: info.kind === "image" ? bUrl : "",
+        frameUrl: info.kind === "pdf" ? bUrl : "",
+        dataUrl: effectiveDataUrl,
+        isExternal: false
+      };
+    }
+    const rawUrl = String(f?.url || "");
+    if (driveId) {
+      return {
+        hasSource: true,
+        viewUrl: rawUrl || ("https://drive.google.com/file/d/" + driveId + "/view"),
+        downloadUrl: String(f?.downloadUrl || ("https://drive.google.com/uc?export=download&id=" + driveId)),
+        thumbUrl: info.kind === "image" ? String(f?.thumbUrl || ("https://drive.google.com/thumbnail?id=" + driveId + "&sz=w1200")) : "",
+        frameUrl: "https://drive.google.com/file/d/" + driveId + "/preview",
+        dataUrl: "",
+        isExternal: true
+      };
+    }
+    if (rawUrl) {
+      return {
+        hasSource: true,
+        viewUrl: rawUrl,
+        downloadUrl: String(f?.downloadUrl || rawUrl),
+        thumbUrl: info.kind === "image" ? String(f?.thumbUrl || rawUrl) : "",
+        frameUrl: info.kind === "pdf" ? rawUrl : "",
+        dataUrl: "",
+        isExternal: true
+      };
+    }
+    return { hasSource: false, viewUrl: "", downloadUrl: "", thumbUrl: "", frameUrl: "", dataUrl: "", isExternal: false };
+  }
+
+  async function fetchChunkedFile(fid) {
+    if (!fid) return "";
+    if (chunkCache.has(fid)) return chunkCache.get(fid);
+    if (chunkInflight.has(fid)) return chunkInflight.get(fid);
+    const p = (async () => {
+      try {
+        const res = await window.AI6_API.getCloud({ action: "file_data", fid });
+        const dUrl = String(res?.dataUrl || "");
+        if (dUrl) chunkCache.set(fid, dUrl);
+        return dUrl;
+      } catch {
+        return "";
+      } finally {
+        chunkInflight.delete(fid);
+      }
+    })();
+    chunkInflight.set(fid, p);
+    return p;
+  }
+
+  function triggerDownload(f) {
+    const src = resolveSources(f);
+    if (!src.hasSource) return;
+    const a = document.createElement("a");
+    a.href = src.downloadUrl;
+    a.download = f?.name || ("minh-chung." + detectKind(f).ext.toLowerCase());
+    if (src.isExternal) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
+  function ensureLightbox() {
+    let dlg = document.getElementById("ai6-file-lightbox");
+    if (dlg) return dlg;
+    dlg = document.createElement("dialog");
+    dlg.id = "ai6-file-lightbox";
+    dlg.className = "startup-modal no-print";
+    dlg.style.width = "min(95vw, 940px)";
+    dlg.innerHTML =
+      '<div class="modal-head">' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+          '<h2>Xem trước tệp đính kèm</h2>' +
+          '<span id="ai6-lb-badge" class="tag tag-blue"></span>' +
+          '<span id="ai6-lb-size" class="muted" style="font-size:13px;font-weight:700"></span>' +
+        '</div>' +
+        '<div class="tools" style="gap:8px">' +
+          '<button id="ai6-lb-dl" type="button" class="btn sm yellow" title="Tải tệp về máy">' + SVG.download + '<span>Tải về</span></button>' +
+          '<form method="dialog"><button class="btn sm line icon-only" type="submit" title="Đóng" aria-label="Đóng">' + SVG.close + '</button></form>' +
+        '</div>' +
+      '</div>' +
+      '<div id="ai6-lb-body" class="ws-lightbox-body"></div>';
+    document.body.append(dlg);
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    return dlg;
+  }
+
+  function openLightbox(f) {
+    const src = resolveSources(f);
+    if (!src.hasSource) return;
+    const info = detectKind(f);
+    const dlg = ensureLightbox();
+    document.getElementById("ai6-lb-badge").textContent = info.ext;
+    document.getElementById("ai6-lb-size").textContent = f?.size ? formatBytes(f.size) : "";
+    const dlBtn = document.getElementById("ai6-lb-dl");
+    dlBtn.onclick = () => triggerDownload(f);
+
+    const body = document.getElementById("ai6-lb-body");
+    if (info.kind === "image" && (src.thumbUrl || src.viewUrl)) {
+      body.innerHTML = '<img class="ws-lightbox-img" src="' + esc(src.thumbUrl || src.viewUrl) + '" alt="Xem trước ảnh đính kèm">';
+    } else if (info.kind === "video") {
+      body.innerHTML = '<video class="ws-lightbox-img" controls autoplay src="' + esc(src.viewUrl) + '"></video>';
+    } else if (info.kind === "audio") {
+      body.innerHTML = '<audio controls autoplay style="width:min(540px,100%)" src="' + esc(src.viewUrl) + '"></audio>';
+    } else if (info.kind === "pdf" && src.frameUrl) {
+      body.innerHTML = '<iframe class="ws-lightbox-frame" src="' + esc(src.frameUrl) + '" title="Xem trước PDF"></iframe>';
+    } else if (info.kind === "text" && src.dataUrl) {
+      body.innerHTML = '<pre style="width:100%;max-height:60vh;overflow:auto;background:#fff;padding:16px;border-radius:10px;white-space:pre-wrap;word-break:break-word;margin:0;font-size:13.5px">' + esc(decodeTextSnippet(src.dataUrl)) + '</pre>';
+    } else if (src.isExternal && src.frameUrl) {
+      body.innerHTML = '<iframe class="ws-lightbox-frame" src="' + esc(src.frameUrl) + '" title="Xem trước tệp"></iframe>';
+    } else {
+      body.innerHTML =
+        '<div class="ws-file-doc-preview" style="max-width:440px;border-radius:14px;padding:28px 20px">' +
+          SVG.file +
+          '<strong style="font-size:16px">Định dạng ' + esc(info.ext) + ' (' + esc(formatBytes(f?.size)) + ')</strong>' +
+          '<span class="muted">Trình duyệt không hỗ trợ xem trực tiếp định dạng này. Bấm nút <strong>Tải về</strong> ở góc trên để mở trên máy.</span>' +
+        '</div>';
+    }
+    dlg.showModal();
+  }
+
+  function renderFileCardHtml(f, idx) {
+    const info = detectKind(f);
+    const src = resolveSources(f);
+    let previewHtml = "";
+    if (!src.hasSource && f?.chunkFileId) {
+      previewHtml = '<div class="ws-file-missing">Đang tải bản xem trước...</div>';
+    } else if (!src.hasSource) {
+      previewHtml = '<div class="ws-file-missing">Tệp cũ chưa lưu lên Drive/Sheets (&gt;46 KB trước khi nâng cấp)</div>';
+    } else if (info.kind === "image" && (src.thumbUrl || src.viewUrl)) {
+      previewHtml = '<img class="ws-file-thumb" data-file-action="view" data-file-idx="' + idx + '" src="' + esc(src.thumbUrl || src.viewUrl) + '" alt="Xem trước ảnh" title="Bấm để phóng to">';
+    } else if (info.kind === "video") {
+      previewHtml = '<video class="ws-file-thumb" controls preload="metadata" src="' + esc(src.viewUrl) + '"></video>';
+    } else if (info.kind === "audio") {
+      previewHtml = '<div class="ws-file-audio-box"><span class="muted" style="font-size:12px;font-weight:700">Nghe thử âm thanh</span><audio controls style="width:100%" src="' + esc(src.viewUrl) + '"></audio></div>';
+    } else if (info.kind === "pdf" && src.frameUrl) {
+      previewHtml = '<iframe class="ws-file-embed" src="' + esc(src.frameUrl) + '" title="Xem trước PDF"></iframe>';
+    } else if (info.kind === "text" && src.dataUrl) {
+      previewHtml = '<div class="ws-file-text-snippet" data-file-action="view" data-file-idx="' + idx + '" title="Bấm để xem toàn bộ">' + esc(decodeTextSnippet(src.dataUrl) || "(Tệp văn bản)") + '</div>';
+    } else if (src.isExternal && src.frameUrl) {
+      previewHtml = '<iframe class="ws-file-embed" src="' + esc(src.frameUrl) + '" title="Xem trước tệp"></iframe>';
+    } else {
+      previewHtml =
+        '<div class="ws-file-doc-preview" data-file-action="view" data-file-idx="' + idx + '" title="Bấm để xem / tải">' +
+          SVG.file +
+          '<span style="font-weight:800;font-size:13px">Xem trước tệp ' + esc(info.ext) + '</span>' +
+        '</div>';
+    }
+
+    return '<div class="ws-file-card">' +
+      '<div class="ws-file-preview">' + previewHtml + '</div>' +
+      '<div class="ws-file-row">' +
+        '<span class="ws-file-meta">' +
+          '<span class="tag tag-blue" style="padding:2px 9px">' + esc(info.ext) + '</span>' +
+          (f?.size ? '<small class="muted">' + esc(formatBytes(f.size)) + '</small>' : '') +
+        '</span>' +
+        '<div class="ws-file-actions">' +
+          (src.hasSource ? '<button type="button" class="btn sm blue icon-only no-print" data-file-action="view" data-file-idx="' + idx + '" title="Xem tệp" aria-label="Xem tệp">' + SVG.eye + '</button>' : '') +
+          (src.hasSource ? '<button type="button" class="btn sm yellow icon-only no-print" data-file-action="download" data-file-idx="' + idx + '" title="Tải tệp" aria-label="Tải tệp">' + SVG.download + '</button>' : '') +
+          '<slot-remove></slot-remove>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderFileList(listEl, files, opts = {}) {
+    if (!listEl) return;
+    const arr = Array.isArray(files) ? files : [];
+    listEl._ai6Files = arr;
+    listEl._ai6Opts = opts;
+    if (!arr.length) {
+      listEl.innerHTML = '<div class="muted" style="font-size:13px">' + esc(opts.emptyText || "Chưa chọn tệp nào.") + '</div>';
+      return;
+    }
+
+    listEl.innerHTML = arr.map((f, idx) => {
+      const remHtml = opts.editable
+        ? '<button type="button" class="btn sm coral icon-only no-print" data-remove-file="' + idx + '" title="Xóa tệp" aria-label="Xóa tệp">' + SVG.trash + '</button>'
+        : '';
+      return renderFileCardHtml(f, idx).replace("<slot-remove></slot-remove>", remHtml);
+    }).join("");
+
+    if (!listEl._ai6Bound) {
+      listEl._ai6Bound = true;
+      listEl.addEventListener("click", (e) => {
+        const actEl = e.target.closest("[data-file-action]");
+        if (!actEl) return;
+        const idx = Number(actEl.dataset.fileIdx);
+        const f = (listEl._ai6Files || [])[idx];
+        if (!f) return;
+        if (actEl.dataset.fileAction === "view") openLightbox(f);
+        else if (actEl.dataset.fileAction === "download") triggerDownload(f);
+      });
+    }
+
+    // Tự động tải dữ liệu các tệp lưu chunk trong Kho_Tep_Minh_Chung nếu có
+    arr.forEach((f) => {
+      if (f && f.chunkFileId && !f.dataUrl && !chunkCache.has(f.chunkFileId)) {
+        fetchChunkedFile(f.chunkFileId).then((dUrl) => {
+          if (dUrl && listEl._ai6Files === arr) {
+            renderFileList(listEl, arr, opts);
+          }
+        });
+      }
+    });
+  }
+
+  return { formatBytes, detectKind, resolveSources, renderFileList, openLightbox, triggerDownload };
+})();

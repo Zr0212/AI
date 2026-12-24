@@ -2715,21 +2715,12 @@
           if (!store || !listEl) return;
           let files = [];
           try { files = JSON.parse(store.value || "[]"); } catch { }
-          if (!Array.isArray(files) || !files.length) {
-            listEl.innerHTML = '<div class="muted" style="font-size:13px">Không có tệp đính kèm.</div>';
-            return;
+          if (window.AI6_FILES) {
+            window.AI6_FILES.renderFileList(listEl, Array.isArray(files) ? files : [], {
+              editable: false,
+              emptyText: "Không có tệp đính kèm."
+            });
           }
-          listEl.innerHTML = files.map((f) => {
-            const isImg = String(f.type || "").startsWith("image/") && f.dataUrl;
-            const src = f.dataUrl || f.url || "";
-            return '<div class="ws-file-card">' +
-              (isImg ? '<a href="' + esc(src) + '" target="_blank" rel="noopener"><img class="ws-file-thumb" src="' + esc(src) + '" alt="' + esc(f.name) + '"></a>' : '') +
-              '<div class="ws-file-row">' +
-                '<span class="ws-file-name">' + esc(f.name || "Tệp đính kèm") + '</span>' +
-                (src ? '<a class="btn sm line" href="' + esc(src) + '" download="' + esc(f.name || "minh-chung") + '" target="_blank" rel="noopener" title="Xem / Tải tệp">' + ICONS.download + '<span>Tải</span></a>' : '') +
-              '</div>' +
-            '</div>';
-          }).join("");
         });
         els.forEach((el) => {
           if (el.classList.contains("ws-files-store")) return;

@@ -19,6 +19,7 @@ const TEACHER_KEY = "gv6ai";
 const SHEET_MASTER  = "Tong_Hop_Phieu";
 const SHEET_CLASSES = "Quan_Ly_Lop";
 const SHEET_GROUPS  = "Quan_Ly_Nhom";
+const SHEET_FILES   = "Kho_Tep_Minh_Chung";
 
 const SUB_HEADERS = [
   "Mã nộp",
@@ -42,6 +43,10 @@ const GROUP_HEADERS = [
   "Thành viên", "Nhóm trưởng", "Ghi chú", "Cập nhật",
   "Trạng thái khóa", "Mã thành viên (JSON)", "Chi tiết thành viên (JSON)",
   "Yêu cầu sửa (JSON)", "Thời điểm khóa"
+];
+const FILE_HEADERS = [
+  "Mã tệp", "Thời gian", "Lớp", "Nhóm", "Mã phiếu",
+  "Tên tệp", "Loại MIME", "Kích thước", "Phần số", "Tổng phần", "Dữ liệu (Chunk)"
 ];
 
 function safeCell(v) {
@@ -298,6 +303,15 @@ function doGet(e) {
       });
     }
 
+    // Tải lại tệp minh chứng được lưu theo từng phần trong Kho_Tep_Minh_Chung (khi chưa dùng Drive)
+    if (action === "file_data") {
+      const fid = String(p.fid || "").trim();
+      if (!fid) return jsonOut({ ok: false, error: "Thiếu mã tệp (fid)." });
+      const fileRes = readChunkedFileFromSheet(ss, fid);
+      if (!fileRes) return jsonOut({ ok: false, error: "Không tìm thấy tệp minh chứng." });
+      return jsonOut({ ok: true, id: fid, name: fileRes.name, type: fileRes.type, size: fileRes.size, dataUrl: fileRes.dataUrl });
+    }
+
     // Các thao tác giáo viên đều yêu cầu TEACHER_KEY
     if (String(p.key || "") !== TEACHER_KEY) {
       return jsonOut({ ok: false, error: "Sai mã giáo viên (TEACHER_KEY)." });
@@ -325,7 +339,66 @@ function doGet(e) {
   }
 }
 
-function saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu) {
+function saveChunkedFileToSheet(ss, fileObj, lop, nhom, maPhieu, idxHint) {
+  if (!ss || !fileObj || !fileObj.dataUrl) return null;
+  const sh = ensureSheet(ss, SHEET_FILES, FILE_HEADERS);
+  const raw = String(fileObj.dataUrl);
+  const chunkSize = 45000;
+  const total = Math.max(1, Math.ceil(raw.length / chunkSize));
+  const fid = "F-" + Date.now() + "-" + String(idxHint || 0) + "-" + Math.floor(Math.random() * 1000);
+  const ts = nowStr();
+  const rows = [];
+  for (let i = 0; i < total; i++) {
+    rows.push([
+      fid, ts, safeCell(lop), safeCell(nhom), safeCell(maPhieu),
+      safeCell(fileObj.name || "minh-chung"),
+      safeCell(fileObj.type || "application/octet-stream"),
+      Number(fileObj.size || 0),
+      i + 1,
+      total,
+      raw.slice(i * chunkSize, (i + 1) * chunkSize)
+    ]);
+  }
+  const startRow = sh.getLastRow() + 1;
+  sh.getRange(startRow, 1, rows.length, FILE_HEADERS.length).setValues(rows);
+  return {
+    name: fileObj.name,
+    type: fileObj.type || "application/octet-stream",
+    size: fileObj.size || 0,
+    chunkFileId: fid
+  };
+}
+
+function readChunkedFileFromSheet(ss, fid) {
+  const sh = ss.getSheetByName(SHEET_FILES);
+  if (!sh || sh.getLastRow() < 2) return null;
+  const lastRow = sh.getLastRow();
+  const ids = sh.getRange(2, 1, lastRow - 1, 1).getValues();
+  const parts = [];
+  let meta = null;
+  for (let i = 0; i < ids.length; i++) {
+    if (String(ids[i][0] || "") !== fid) continue;
+    const r = sh.getRange(i + 2, 1, 1, FILE_HEADERS.length).getValues()[0];
+    if (!meta) {
+      meta = {
+        name: String(r[5] || "minh-chung"),
+        type: String(r[6] || "application/octet-stream"),
+        size: Number(r[7] || 0)
+      };
+    }
+    parts.push({ idx: Number(r[8] || 1), chunk: String(r[10] || "") });
+  }
+  if (!parts.length) return null;
+  parts.sort((a, b) => a.idx - b.idx);
+  return {
+    name: meta.name,
+    type: meta.type,
+    size: meta.size,
+    dataUrl: parts.map(p => p.chunk).join("")
+  };
+}
+
+function saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu, ss) {
   if (!Array.isArray(fieldsArr)) return fieldsArr;
   let folder = null;
   function getFolder() {
@@ -336,9 +409,9 @@ function saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu) {
     return folder;
   }
 
-  return fieldsArr.map(f => {
+  return fieldsArr.map((f, fIdx) => {
     if (!f || f.type !== "files" || !Array.isArray(f.value)) return f;
-    const nextFiles = f.value.map(fileObj => {
+    const nextFiles = f.value.map((fileObj, iIdx) => {
       if (!fileObj || !fileObj.dataUrl || String(fileObj.dataUrl).indexOf("data:") !== 0) return fileObj;
       try {
         const m = String(fileObj.dataUrl).match(/^data:([^;]+);base64,(.+)$/);
@@ -349,15 +422,25 @@ function saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu) {
           const blob = Utilities.newBlob(bytes, mime, prefix + (fileObj.name || "minh-chung"));
           const saved = getFolder().createFile(blob);
           try { saved.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+          const fid = saved.getId();
           return {
             name: fileObj.name,
             type: mime,
             size: fileObj.size || bytes.length,
-            url: saved.getUrl()
+            fileId: fid,
+            url: saved.getUrl(),
+            downloadUrl: "https://drive.google.com/uc?export=download&id=" + fid,
+            thumbUrl: mime.indexOf("image/") === 0 ? ("https://drive.google.com/thumbnail?id=" + fid + "&sz=w1200") : ""
           };
         }
       } catch (err) {
-        // Nếu chưa cấp quyền DriveApp: giữ nguyên nếu kích thước còn nhỏ
+        // Nếu chưa cấp quyền DriveApp: lưu dự phòng theo từng phần vào sheet Kho_Tep_Minh_Chung để không mất dữ liệu
+        if (ss && String(fileObj.dataUrl).length > 32000) {
+          try {
+            const chunked = saveChunkedFileToSheet(ss, fileObj, lop, nhom, maPhieu, fIdx + "_" + iIdx);
+            if (chunked) return chunked;
+          } catch (e2) {}
+        }
       }
       return fileObj;
     });
@@ -391,15 +474,23 @@ function doPost(e) {
         return jsonOut({ ok: false, error: "Thiếu thông tin Lớp hoặc Mã phiếu." });
       }
 
-      fieldsArr = saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu);
+      fieldsArr = saveUploadedFilesToDrive(fieldsArr, lop, nhom, maPhieu, ss);
       let fieldsJson = typeof data.fields === "string" ? data.fields : JSON.stringify(fieldsArr);
-      // Bảo vệ giới hạn 50.000 ký tự / ô của Google Sheets nếu chưa cấp quyền Drive
+      // Bảo vệ giới hạn 50.000 ký tự / ô của Google Sheets: chuyển các dataUrl còn lại sang Kho_Tep_Minh_Chung
       if (fieldsJson.length > 46000) {
-        fieldsArr = fieldsArr.map(f => {
+        fieldsArr = fieldsArr.map((f, fIdx) => {
           if (!f || f.type !== "files" || !Array.isArray(f.value)) return f;
           return {
             index: f.index, type: "files", label: f.label,
-            value: f.value.map(x => ({ name: x.name, type: x.type, size: x.size, url: x.url || "" }))
+            value: f.value.map((x, iIdx) => {
+              if (x && x.dataUrl) {
+                try {
+                  const chunked = saveChunkedFileToSheet(ss, x, lop, nhom, maPhieu, fIdx + "_" + iIdx);
+                  if (chunked) return chunked;
+                } catch (e3) {}
+              }
+              return { name: x.name, type: x.type, size: x.size, fileId: x.fileId || "", chunkFileId: x.chunkFileId || "", url: x.url || "", downloadUrl: x.downloadUrl || "", thumbUrl: x.thumbUrl || "" };
+            })
           };
         });
         fieldsJson = JSON.stringify(fieldsArr);
